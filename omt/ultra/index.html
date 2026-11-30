@@ -259,6 +259,9 @@ header .wrap .lang{margin-left:0}
 body.scrolled .totop{opacity:1;pointer-events:auto}
 .totop:hover{color:var(--ink)}
 @media (max-width:440px){.back span{display:none}.back{padding:4px 9px}}
+
+  /* reading: headings balance their lines, paragraphs avoid a lone last word */
+  h1,h2,h3,h4{text-wrap:balance}p,li,dd,blockquote,figcaption{text-wrap:pretty}
 </style>
 </head>
 <body class="min">

@@ -20,7 +20,9 @@
     ".omt-sheet iframe{display:block;width:min(100%,1040px);height:calc(100% - 40px);border:0;border-radius:18px 18px 0 0;background:#090B14;" +
     "box-shadow:0 -20px 60px rgba(0,0,0,.45);transform:translateY(28px);transition:transform .55s cubic-bezier(.2,.7,.2,1)}" +
     ".omt-sheet.on iframe{transform:none}" +
-    "@media(prefers-reduced-motion:reduce){.omt-sheet,.omt-sheet iframe{transition:none}}";
+    "@media(prefers-reduced-motion:reduce){.omt-sheet,.omt-sheet iframe{transition:none}}" +
+    /* reading: headings balance their lines, paragraphs avoid a lone last word */
+    "h1,h2,h3,h4{text-wrap:balance}p,li,dd,blockquote,figcaption{text-wrap:pretty}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   document.addEventListener("toggle", function (e) {
