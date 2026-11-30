@@ -262,6 +262,12 @@
   }
   .ab-hum{font-size:.78rem !important;letter-spacing:.14em;color:var(--haze) !important;margin-top:2.2rem !important;font-style:italic;opacity:.75}
   body.lang-zh .ab-hum{font-style:normal;letter-spacing:.28em}
+  /* Opening words: the title holds as one line; each sentence below gets its own line */
+  .veil-line{max-width:none}
+  .veil-line .flow{white-space:nowrap;font-size:min(clamp(1.2rem,.85rem + 2.4vw,2.3rem),5.2vw)}
+  .veil-line .l2{max-width:none;margin-top:.75em}
+  .veil-line .l2 [data-i18n]{display:block;white-space:nowrap}
+  @media(max-width:360px){.veil-line .flow{font-size:1.05rem}.veil-line .l2 [data-i18n]{white-space:normal}}
 </style>
 </head>
 <body>
