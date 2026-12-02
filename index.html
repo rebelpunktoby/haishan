@@ -444,6 +444,15 @@
 
   .title.has-cover > .album-demo{grid-column:2;justify-self:start;display:inline-block;margin-top:.5rem;font-family:var(--sans);font-size:.82rem;letter-spacing:.03em;color:var(--haze);white-space:nowrap}
   .album-demo:hover{color:var(--mist,#ECEAF4)}
+
+  /* More work: a quiet expand under Selected Work */
+  .more-work{margin-top:1.6rem;grid-column:-2 / -1;min-width:0}
+  .more-work > summary{list-style:none;display:inline-block}
+  .more-work > summary::-webkit-details-marker{display:none}
+  .more-work .more-list{margin-top:1.2rem}
+  .more-work .row{flex-wrap:wrap}
+  .more-work .mw-video{flex-basis:100%;width:100%;max-width:46rem;margin-top:1rem;border-radius:6px;background:#05060a;aspect-ratio:16/9}
+  .more-work .mw-title{cursor:default}
 </style>
 <style>
 
@@ -971,6 +980,20 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
           <div class="meta"><span class="yr" data-i18n="work6_yr">Unreleased</span></div>
         </div>
       </div>
+      <details class="more-work" data-reveal>
+        <summary class="perf-toggle"><span data-i18n="more_work">More work</span> · <span data-i18n="expand">Expand</span></summary>
+        <div class="more-list">
+          <div class="row">
+            <div class="title has-cover">
+              <span class="cover" aria-hidden="true"><img src="covers/greenroom-live.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
+              <span class="work-link mw-title">The Green Room, live</span>
+              <span class="role" data-i18n="mw1_role">Live session · feat. Ean, Hana, Evan</span>
+            </div>
+            <div class="meta"><span class="yr">11.2025</span></div>
+            <video class="mw-video" controls preload="none" playsinline poster="media/greenroom-live-poster.jpg" src="media/greenroom-live-2025-11-01.mp4"></video>
+          </div>
+        </div>
+      </details>
       <p class="mentor" data-reveal><span class="lbl" data-i18n="lbl_listen">Listen</span><b><a href="https://soundcloud.com/tobyhysan" target="_blank" rel="noopener" class="work-link">SoundCloud <span class="arr">↗</span></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://oceanmountain.bandcamp.com/music" target="_blank" rel="noopener" class="work-link">Bandcamp <span class="arr">↗</span></a></b></p>
     </div>
   </section>
@@ -1247,6 +1270,9 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
       work5_role:{en:"Feature composition with Eric Leo",zh:"Feature composition with Eric Leo"},
       work6_role:{en:"Indie rock quintet · feature composition",zh:"獨立搖滾五重奏 · 合作創作"},
       work6_yr:{en:"Unreleased",zh:"未發行"},
+      expand:{en:'Expand',zh:'展開'},
+      more_work:{en:'More work',zh:'更多作品'},
+      mw1_role:{en:'Live session · feat. Ean, Hana, Evan',zh:'現場演出 · 與 Ean、Hana、Evan'},
       album1_role:{en:'Contemporary R&B · with Eric Leo',zh:'當代 R&B · 與 Eric Leo'},
       album1_state:{en:'Unreleased album',zh:'未發行專輯'},
       album1_demo:{en:'Listen to the demo collection',zh:'聆聽試聽合輯'},
