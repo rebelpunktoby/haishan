@@ -451,8 +451,6 @@
   .more-work > summary::-webkit-details-marker{display:none}
   .more-work .more-list{margin-top:1.2rem}
   .more-work .row{flex-wrap:wrap}
-  .more-work .mw-video{flex-basis:100%;width:100%;max-width:46rem;margin-top:1rem;border-radius:6px;background:#05060a;aspect-ratio:16/9}
-  .more-work .mw-title{cursor:default}
 </style>
 <style>
 
@@ -985,12 +983,18 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
         <div class="more-list">
           <div class="row">
             <div class="title has-cover">
-              <span class="cover" aria-hidden="true"><img src="covers/greenroom-live.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
-              <span class="work-link mw-title">The Green Room, live</span>
+              <a class="cover" href="https://on.soundcloud.com/ZVRYnaE3raApNMQku0" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/live-room-i.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></a>
+              <a href="https://on.soundcloud.com/ZVRYnaE3raApNMQku0" target="_blank" rel="noopener" class="work-link">i <span class="arr">↗</span></a>
+              <span class="role" data-i18n="mw2_role">Live room · feat. Elsa Nilsson</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="title has-cover">
+              <a class="cover" href="https://on.soundcloud.com/HgM7X6OQTOALEw0tVU" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/greenroom-live.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></a>
+              <a href="https://on.soundcloud.com/HgM7X6OQTOALEw0tVU" target="_blank" rel="noopener" class="work-link">The Green Room live <span class="arr">↗</span></a>
               <span class="role" data-i18n="mw1_role">Live session · feat. Hana, Ean, Evan</span>
             </div>
             <div class="meta"><span class="yr">11.2025</span></div>
-            <video class="mw-video" controls preload="none" playsinline poster="media/greenroom-live-poster.jpg" src="media/greenroom-live-2025-11-01.mp4"></video>
           </div>
         </div>
       </details>
@@ -1273,6 +1277,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
       expand:{en:'Expand',zh:'展開'},
       more_work:{en:'More work',zh:'更多作品'},
       mw1_role:{en:'Live session · feat. Hana, Ean, Evan',zh:'現場演出 · 與 Hana、Ean、Evan'},
+      mw2_role:{en:'Live room · feat. Elsa Nilsson',zh:'現場即興 · 與 Elsa Nilsson'},
       album1_role:{en:'Contemporary R&B · with Eric Leo',zh:'當代 R&B · 與 Eric Leo'},
       album1_state:{en:'Unreleased album',zh:'未發行專輯'},
       album1_demo:{en:'Listen to the demo collection',zh:'聆聽試聽合輯'},
