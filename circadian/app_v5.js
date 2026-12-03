@@ -309,12 +309,14 @@ async function initialize() {
     readDials(true);
     engine.start();
     clockTimer = setInterval(pushClock, 30_000);
+    if (timerIdx) setTimer(timerIdx);      // a timer chosen before Begin counts from now
 
     fadeMaster(1, 0.9);                   // breathe in over ~3 s
     playing = true; wake();
-    document.body.classList.add("on");
     document.body.classList.remove("paused");
     veil.classList.add("gone");
+    document.body.classList.add("leaving");                     // the readout and the choices fade, move to their places, and return
+    setTimeout(() => { document.body.classList.add("on"); document.body.classList.remove("leaving"); }, 750);
     consoleEl.removeAttribute("hidden");
     status("");
     if (!rafStarted) { rafStarted = true; requestAnimationFrame(drawWave); }
@@ -401,7 +403,8 @@ function endTimer() {
   renderTimer();
 }
 timerBtn.addEventListener("click", () => setTimer((timerIdx + 1) % TIMER_OPTIONS.length));
-setInterval(() => { if (timerIdx && Date.now() >= timerEnd) endTimer(); else renderTimer(); }, 2000);
+setInterval(() => { if (timerIdx && !engine) timerEnd = Date.now() + TIMER_OPTIONS[timerIdx] * 60000;   // chosen before Begin: the count starts with the sound
+  if (timerIdx && Date.now() >= timerEnd) endTimer(); else renderTimer(); }, 2000);
 renderTimer();
 function setMode(spk) {
   speakers = spk;

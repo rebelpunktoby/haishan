@@ -171,6 +171,19 @@
   .sw:hover,.sw:focus-visible{color:var(--haze)}
   .msg{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:var(--faint);min-height:1em;text-align:center}
 
+  /* before Begin: one quiet column — the reading of the hour, the words and Begin, then the choices.
+     Only the sound and the motion wait for Begin. */
+  body:not(.on) .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.1rem,3.6vh,2.4rem)}
+  body:not(.on) .moment,body:not(.on) .console{position:relative;top:auto;bottom:auto;left:auto;transform:none}
+  body:not(.on) .moment{order:1;opacity:1;filter:blur(0);transition-delay:2.2s}
+  body:not(.on) .veil{order:2;gap:1.3rem}
+  body:not(.on) .console{order:3;opacity:1;filter:blur(0);visibility:visible;transition:opacity 1.8s var(--ease) 2.8s,filter 1.8s var(--ease) 2.8s,visibility 0s}
+  body:not(.on) #powerBtn{display:none}
+  /* at Begin the readout and the choices step out for a breath, then return in their places around the horizon */
+  body.leaving .moment,body.leaving .console{opacity:0!important;filter:blur(6px)!important;transition:opacity .7s var(--ease),filter .7s var(--ease)!important}
+  @media(max-height:820px){body:not(.on) .veil-line .l2,body:not(.on) .veil-hint{display:none}}
+  @media(max-height:700px),(max-width:600px){body:not(.on) .dials{display:none}}
+
   /* ---------- about ---------- */
   .about{position:absolute;inset:0;z-index:6;display:flex;justify-content:center;overflow-y:auto;padding:2rem 1.5rem;
     background:rgba(9,11,20,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -378,6 +391,6 @@
 
 <script src="/omt/knob.js"></script>
 <script>OMTKnob.addCloser(function(){var a=document.getElementById("about");if(a&&a.classList.contains("open")){document.getElementById("aboutClose").click();return true}return false});</script>
-<script type="module" src="app_v5.js?v=6"></script>
+<script type="module" src="app_v5.js?v=8"></script>
 </body>
 </html>
