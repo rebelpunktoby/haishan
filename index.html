@@ -56,7 +56,7 @@
   a{color:inherit;text-decoration:none;}
   ::selection{background:rgba(143,227,210,.22);color:#fff;}
 
-  body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.035;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 
   .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.4rem,5vw,4.5rem);}
@@ -658,10 +658,9 @@ body.lang-zh .seclabel .tag{display:none;}
 @media(prefers-reduced-motion:reduce){section.block::before,.seclabel .tx,.room-index,.room-index a .lbl,.room-index a .mk{transition:none;}section.block::before{opacity:1;}.seclabel .tx{opacity:.26;filter:none;}}
 
 /* ================= Merge · fluid rooms with an architectural spine ================= */
-html{scroll-snap-type:y proximity;}
-section.block{scroll-snap-align:start;scroll-snap-stop:always;border-top:0;align-items:flex-start;}
-/* every room is a stop: a fast flick or trackpad glide pauses at each room instead of sailing past it */
-.hero{scroll-snap-align:start;}
+/* no CSS scroll-snap: it pulled short trackpad scrolls back to the room above (the 'glitch' going down).
+   Rooms still hold a fast glide — the Room hold script below does that on its own. */
+section.block{border-top:0;align-items:flex-start;}
 section.block#omt,section.block.edu,section.block.other,section.block#contact{align-items:center;}
 .block + .block{border-top:0;}
 /* B: wide blurred light that bleeds across rooms */
@@ -762,6 +761,9 @@ body.lang-zh .omt-item .zh{letter-spacing:.5em;}
   #omt .omt-item.eng .go{right:34%;}
 }
 
+
+/* decorative loops rest while their room is off screen (saves the GPU while scrolling elsewhere) */
+.idle,.idle *{animation-play-state:paused!important}
 /* interlude between Work and OMT: one character, a held breath, then a line down into the room */
 .interlude{position:relative;height:150svh;}
 .il-in{position:sticky;top:0;height:100svh;display:grid;place-items:center;align-content:center;gap:1.6rem;overflow:hidden;}
@@ -1522,7 +1524,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
     root.style.scrollSnapType='none';
     function step(now){
       var k=dur?Math.min(1,(now-t0)/dur):1, ease=1-Math.pow(1-k,3);
-      window.scrollTo(0, from+dist*ease);
+      window.scrollTo({top:from+dist*ease, behavior:'instant'});   // instant: html's smooth scroll-behavior must not animate each step again
       if(k<1){ anim=requestAnimationFrame(step); } else { root.style.scrollSnapType=''; }
     }
     anim=requestAnimationFrame(step);
@@ -1545,6 +1547,13 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
   },{passive:false});
 })();
 
+
+/* rest the hero light and the interlude when they're off screen */
+(function(){ if(!('IntersectionObserver' in window)) return;
+  var els=[document.querySelector('.hero .field'),document.querySelector('.interlude .il-in')].filter(Boolean);
+  var io=new IntersectionObserver(function(es){ es.forEach(function(en){ en.target.classList.toggle('idle',!en.isIntersecting); }); },{rootMargin:'200px 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
 </script>
 </body>
 </html>
