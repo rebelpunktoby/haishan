@@ -183,9 +183,16 @@
      Only the sound and the motion wait for Begin. */
   body:not(.on) .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.1rem,3.6vh,2.4rem)}
   body:not(.on) .moment,body:not(.on) .console{position:relative;top:auto;bottom:auto;left:auto;transform:none}
-  body:not(.on) .moment{order:1;opacity:1;filter:blur(0);transition-delay:2.2s}
-  body:not(.on) .veil{order:2;gap:1.3rem}
-  body:not(.on) .console{order:3;opacity:1;filter:blur(0);visibility:visible;transition:opacity 1.8s var(--ease) 2.8s,filter 1.8s var(--ease) 2.8s,visibility 0s}
+  /* the column reads top to bottom: the work's name, then the hour as it is now (between two hairlines), then Begin, then the choices */
+  body:not(.on) .veil{display:contents}
+  body:not(.on) .veil-line{order:1}
+  body:not(.on) .moment{order:2;opacity:1;filter:blur(0);transition-delay:1.6s;width:min(86vw,28rem);gap:.45rem;padding:1.15rem 0 1.25rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  body:not(.on) .mo-hour{font-size:clamp(1.3rem,1rem + 1.2vw,1.85rem)}
+  body:not(.on) .mo-line{font-size:clamp(.98rem,.9rem + .35vw,1.12rem)}
+  body:not(.on) .init-btn{order:3}
+  body:not(.on) .veil-hint{order:4;margin-top:-.4rem}
+  body.leaving .veil > *{opacity:0!important;filter:blur(6px);transition:opacity .7s var(--ease),filter .7s var(--ease)}
+  body:not(.on) .console{order:5;opacity:1;filter:blur(0);visibility:visible;transition:opacity 1.8s var(--ease) 2.8s,filter 1.8s var(--ease) 2.8s,visibility 0s}
   body:not(.on) #powerBtn{display:none}
   /* at Begin the readout and the choices step out for a breath, then return in their places around the horizon */
   body.leaving .moment,body.leaving .console{opacity:0!important;filter:blur(6px)!important;transition:opacity .7s var(--ease),filter .7s var(--ease)!important}
