@@ -586,6 +586,7 @@ function drawClock(sky = skyNow()) {
   const snd = engine ? engine.env.sounding : [];
   $("skySounding").textContent = snd.length ? snd.map(d => L === "zh" ? d.zh : d.en).join(" · ") : (L === "zh" ? "聲部而已" : "the voices alone");
   $("locBtn").hidden = place.mine; if (place.mine) $("skyPlace").textContent = `${t("s_mine")} · ${Math.abs(place.lat).toFixed(1)}°${place.lat >= 0 ? "N" : "S"} ${Math.abs(place.lon).toFixed(1)}°${place.lon >= 0 ? "E" : "W"}`;
+  mirrorGhost(svg);
   svg.setAttribute("aria-label", `Now: ${sc.zh} ${sc.en} hour, ${sky.term.en}, sun at ${(Math.round(lamS) % 360)} degrees in ${sign.en}, ${ph.name.en.toLowerCase()}, sunrise ${hhmm(times.rise)}, sunset ${hhmm(times.set)}, ${placeName}.`);
 }
 // tap or hover a 節氣 tick: name it for a moment
@@ -749,3 +750,15 @@ window.addEventListener("orientationchange", () => setTimeout(sizeCanvas, 250));
 sizeCanvas();
 readDials(true);
 pushClock();
+
+// ---------- the clock, in layers, behind the reading before Begin; it fades as the sound comes in ----------
+function mirrorGhost(svg) {
+  const gh = $("ghost"); if (!gh || document.body.classList.contains("on")) return;
+  const first = !gh.firstChild;
+  const parts = [...svg.children].map(n => n.cloneNode(true));
+  parts.forEach(p => p.querySelectorAll(".hit,title").forEach(x => x.remove()));
+  gh.replaceChildren(...parts);
+  if (!first) gh.classList.add("ready");
+}
+try { drawClock(); } catch (e) { console.warn(e); }
+const ghostTimer = setInterval(() => { if (document.body.classList.contains("on")) { clearInterval(ghostTimer); return; } try { drawClock(); } catch (e) {} }, 60000);
