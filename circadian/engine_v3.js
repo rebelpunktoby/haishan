@@ -17,6 +17,7 @@
 
 import { CircadianEngine } from "./engine_core.js?v=2";
 import { Environment } from "./env.js?v=1";
+import { Room } from "./room.js?v=1";
 
 // the core's own tables, read-only, so the stage knows what the core is playing
 export const ICHING = [[110,0.1,0,0],[110,0.1,0,0],[165,0.1,0,0],[165,0.15,0,0],[110,0.1,0,0],[220,0.3,0,1],[220,0.4,0,1],[275,0.5,1,1],[330,0.5,1,1],[330,0.6,1,1],[275,0.4,1,1],[440,0.8,1,1],[440,1.0,1,1],[550,1.2,1,1],[550,1.0,1,1],[440,0.9,1,1],[440,0.7,1,1],[165,0.4,1,1],[165,0.3,0,1],[110,0.3,0,1],[110,0.2,0,1],[165,0.2,0,0],[110,0.15,0,0],[110,0.1,0,0]];
@@ -119,6 +120,9 @@ export class OceanMountainV3 {
 
     this.buildTexture();
     this.env = new Environment(ctx, this.sum, { seed: this.seed + 17 });
+    // v4: the room as the instrument — harmonic-series modes rung by the breath's air (see room.js)
+    this.room = new Room(ctx, this.sum, { seed: this.seed, sympathySource: core.output });
+    this.room.tune(this.moment.hour, this.moment.month, SEASON_OCT[this.moment.month] ?? 1);
     this.setRoom(DEFAULTS.room, true);
   }
 
@@ -147,6 +151,7 @@ export class OceanMountainV3 {
   }
   setWeather(w) { this.weatherOverride = w; }               // the hook: {density, turbulence, brightness, grain} or null
   setEnvironment(on) { this.env.setEnabled(on); }
+  setRoomVoice(on) { this.room.setEnabled(on); }
   get breathPeriod() { return this.lean.breathPeriod * this.state.breath / 10; }
 
   // ---------- the moment: what the clock and the sun say ----------
@@ -214,6 +219,7 @@ export class OceanMountainV3 {
     this.ansLp.frequency.setTargetAtTime(Math.max(400, fc * 6), t, tc);
     this.chord = chord; this.carrier = fc;
     if (this.env) this.env.tune(chord, fc);
+    if (this.room) this.room.tune(this.moment.hour, this.moment.month, SEASON_OCT[this.moment.month] ?? 1);
   }
   // a neighbour voice holds a common tone quietly beneath the lead (counterpoint, not a pad)
   applyNeighbour() {
@@ -239,7 +245,9 @@ export class OceanMountainV3 {
     b.rest = lean.restEvery ? (b.index % lean.restEvery === lean.restEvery - 1) : false;
     b.weather = this.weatherOverride || this.weather;
     b.lean = lean;
+    this.room.plan(b, lean, b.weather);
     this.chooseAnswer(b);
+    if (b.room && b.room.glint) b.answer = null;              // when the room glints, the answering tone waits
     this.env.plan(b, this.moment, lean, b.weather);
     this.planned.push(b); this.applyBreath(b); this.nextT = b.t3;
   }
@@ -280,6 +288,7 @@ export class OceanMountainV3 {
       this.ansEnv.gain.setTargetAtTime(0, b.t3 + 0.2, b.inhale * 0.45);
     }
     this.env.apply(b);
+    this.room.apply(b);
   }
   // a knob moved: re-apply the planned breaths that haven't started yet with the new values
   reschedule() {
