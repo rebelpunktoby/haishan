@@ -97,7 +97,7 @@
   
   .field{position:absolute;inset:0;z-index:2;overflow:hidden;}
   .orb-wrap{position:absolute;inset:0;transition:transform .8s var(--ease);will-change:transform;}
-  .orb{position:absolute;border-radius:50%;filter:blur(58px);mix-blend-mode:screen;will-change:transform;}
+  .orb{position:absolute;border-radius:50%;mix-blend-mode:screen;will-change:transform;}  /* gradients already fade to nothing; no 58px blur on 70vmax layers */
   .o1{width:72vmax;height:72vmax;top:-22%;left:-14%;opacity:.55;background:radial-gradient(circle at 50% 50%,var(--violet) 0%,rgba(124,107,179,0) 62%);animation:driftA 46s var(--ease) infinite;}
   .o2{width:66vmax;height:66vmax;bottom:-26%;right:-16%;opacity:.5;background:radial-gradient(circle at 50% 50%,var(--teal) 0%,rgba(63,168,156,0) 60%);animation:driftB 58s var(--ease) infinite;}
   .o3{width:48vmax;height:48vmax;top:6%;right:8%;opacity:.42;background:radial-gradient(circle at 50% 50%,var(--rose) 0%,rgba(206,126,142,0) 62%);animation:driftC 51s var(--ease) infinite;}
@@ -674,7 +674,8 @@ section.block{border-top:0;align-items:flex-start;}
 section.block#omt,section.block.edu,section.block.other,section.block#contact{align-items:center;}
 .block + .block{border-top:0;}
 /* B: wide blurred light that bleeds across rooms */
-section.block::before{inset:-45% -20%;filter:blur(40px);background:radial-gradient(ellipse 55% 50% at var(--lx,30%) var(--ly,40%),var(--light) 0%,rgba(9,11,20,0) 72%);}
+/* the light is already soft as a gradient; a 40px blur on a layer this big was the main cost of every scroll frame */
+section.block::before{inset:-45% -20%;background:radial-gradient(ellipse 60% 55% at var(--lx,30%) var(--ly,40%),var(--light) 0%,color-mix(in srgb,var(--light) 35%,transparent) 32%,rgba(9,11,20,0) 78%);}
 @media(min-width:980px){
   main{counter-reset:room;}
   /* A: room number above the tag */
