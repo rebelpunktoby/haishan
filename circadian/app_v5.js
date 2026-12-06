@@ -248,47 +248,29 @@ const I18N = {
   s_sun:{en:"Sun",zh:"日"}, s_moon:{en:"Moon",zh:"月"}, s_day:{en:"Day",zh:"晝"}, s_sector:{en:"sector",zh:"宮"},
   v_k:{en:"In pictures",zh:"圖讀"},
   v1k:{en:"The sun draws the pitch",zh:"日畫音高"},
-  v1:{en:"Higher sun, higher A.\nLow through the night, highest after noon.",zh:"日越高，A越高。\n夜裡低，午後最高。"},
+  v1:{en:"Higher sun, higher A.",zh:"日越高，A越高。"},
   v2k:{en:"The breath rings the room",zh:"息鳴空間"},
-  v2:{en:"Nothing is played.\nEach breath moves air, and the room’s own notes bloom and fade.",zh:"無人演奏。\n每一口呼吸推動空氣，空間自己的音隨之開落。"},
+  v2:{en:"Nothing is played: the breath moves air, and the room’s own notes ring.",zh:"無人演奏：息動氣，室自鳴。"},
   v3k:{en:"The year sets the depth",zh:"年定深淺"},
-  v3:{en:"Winter an octave lower,\nsummer an octave higher.",zh:"冬低一個八度，\n夏高一個八度。"},
+  v3:{en:"Winter an octave lower, summer an octave higher.",zh:"冬低一個八度，夏高一個八度。"},
   v4k:{en:"The place joins in",zh:"此地相和"},
-  v4:{en:"One or two at a time,\nwhen the season and the hour call them.",zh:"時節與時辰召喚時，\n一次一兩種。"},
+  v4:{en:"One or two at a time, as the season and the hour call.",zh:"應時節與時辰，一次一兩種。"},
   v0k:{en:"Body · Time · Space",zh:"身・時・空"},
   v0:{en:"The hour sets the breath; the breath fills the room; the room holds you.",zh:"時定息，息滿室，室容你。"},
   v5k:{en:"A day",zh:"一日"},
   v5:{en:"Night: slow breaths, a small room.\nDay: quicker breaths, an open room.",zh:"夜：息慢，室小。\n晝：息快，室開。"},
-  hy_k:{en:"Body, time and space",zh:"身・時・空"},
-  hy1:{en:"In the old reading, each 時辰 was felt through the body. Here the body enters one way only: through the breath.",zh:"古人以身體感受每一時辰。此處，身體只以一種方式進入：呼吸。"},
-  hy2:{en:"Time decides how slow the breath is and how open the room is: slow and close at night, quicker and wide by day.",zh:"時間決定呼吸多慢、空間多開：夜裡慢而近，白天快而寬。"},
-  hy4:{en:"The breath is slow enough to breathe along with, if you want to. Nothing asks you to.",zh:"呼吸慢得足以讓你跟著吸吐，若你願意。沒有什麼要求你這樣做。"},
   h_sum:{en:"How the engine listens",zh:"聲境如何聆聽"},
   h1k:{en:"What it measures",zh:"所量"},
-  h1:{en:"The sun’s real position where you are: true solar time, sunrise and sunset, and the sun’s place on its yearly path, which gives the 節氣. The moon’s phase is shown, not sounded. No microphone; your location only if you allow it, and it stays on this page.",zh:"你所在之處，太陽的真實位置：真太陽時、日出與日落，以及太陽在一年之路上的位置——節氣由此而來。月相只顯示，不發聲。不用麥克風；位置只在你允許時使用，且只留在此頁。"},
+  h1:{en:"The sun where you are: true solar time, sunrise and sunset, and its place on the yearly path, which gives the 節氣. The moon is shown, not sounded. No microphone; location only if you allow it, and it never leaves this page.",zh:"你所在之處的太陽：真太陽時、日出日落，以及它在一年之路上的位置——節氣由此而來。月相只顯示，不發聲。不用麥克風；位置只在你允許時使用，且不離開此頁。"},
   h2k:{en:"What the tradition says",zh:"傳統所言"},
-  h2:{en:"The day is twelve double-hours, the 時辰; the year is twenty-four solar terms, the 節氣. In the old reading, yang is born at midnight and turns at noon, and each hour was read through the body. The engine borrows this as a way of listening, not as medicine, and not as a claim about you.",zh:"一日十二時辰，一年二十四節氣。古人以為子時一陽始生，至午而轉，並以身體讀每一時辰。此處只借之為一種聆聽方式——非醫療，亦非對你的論斷。"},
-  hs_k:{en:"From the sky to the sound",zh:"從天到聲"},
-  hs1:{en:"The sun, not the clock, sets the hour.",zh:"定時辰的是太陽，不是時鐘。"},
-  hs2:{en:"Higher sun, higher A: low at night, highest after noon, back down by dusk.",zh:"日越高，A越高：夜裡低，午後最高，黃昏回落。"},
-  hs3:{en:"Winter sits an octave lower, summer an octave higher.",zh:"冬低一個八度，夏高一個八度。"},
-  hs4:{en:"Each quarter of the day has its own colour: hushed before dawn, bright in the morning, open in the afternoon, soft in the evening.",zh:"一日四色：破曉前靜，上午亮，午後開，入夜柔。"},
-  hs5:{en:"With the light the room opens; after dark it closes.",zh:"天亮，空間打開；天黑，空間合上。"},
-  hb_k:{en:"How it moves",zh:"如何流動"},
-  hb1:{en:"One slow breath shapes everything: about 9 seconds by day, 16 at night. At night, some breaths rest.",zh:"一口慢呼吸帶動一切：白天約9秒，深夜約16秒。夜裡，有些呼吸是停歇。"},
-  hb2:{en:"Nothing is played. The breath moves air, and the room rings its own notes.",zh:"無人演奏。呼吸推動空氣，空間鳴出自己的音。"},
-  hb3:{en:"Every few breaths one note fades and a neighbour opens. That is how the harmony moves.",zh:"每隔幾息，一個音淡去，鄰近的一個打開。和聲就這樣移動。"},
-  hb4:{en:"Over a few minutes the room swells and settles.",zh:"幾分鐘之間，空間漲起，又落下。"},
-  hb5:{en:"A single note shines only when something causes it.",zh:"單一個音，只在有原因時才亮起。"},
-  he_k:{en:"What is around it",zh:"四周"},
-  he0:{en:"A few sounds of the place, one or two at a time:",zh:"此地的聲音，一次一兩種："},
-  he1:{en:"Wind: autumn and winter evenings.",zh:"風：秋冬的黃昏與夜。"},
-  he2:{en:"Rain: the rainy seasons.",zh:"雨：多雨的時節。"},
-  he3:{en:"Water: near sunrise and sunset.",zh:"水：日出日落前後。"},
-  he4:{en:"Insects: warm-season evenings.",zh:"蟲：暖季的傍晚。"},
-  he5:{en:"Birds: at sunrise, most in spring.",zh:"鳥：日出時，春天最多。"},
-  he6:{en:"A far city: daytime only.",zh:"遠城：只在白天。"},
-  he7:{en:"Room tone: always there, so a rest is still a room.",zh:"室音：一直都在，所以停歇仍是一個空間。"},
+  h2:{en:"The day is twelve 時辰, the year twenty-four 節氣. In the old reading, yang is born at midnight and turns at noon, and each hour was felt through the body. Here the body enters one way only, through the breath: a way of listening, not medicine, and not a claim about you.",zh:"一日十二時辰，一年二十四節氣。古人以為子時一陽始生，至午而轉，並以身體感受每一時辰。此處身體只以呼吸進入：是一種聆聽，非醫療，亦非對你的論斷。"},
+  hc_k:{en:"What is composed",zh:"所作"},
+  r1:{en:"Hour: true solar time picks the 時辰, and the A climbs the harmonics of 110 Hz with the sun.",zh:"時辰：以真太陽時定時辰，A音隨日沿110Hz的泛音升降。"},
+  r2:{en:"Season: winter an octave down, summer an octave up.",zh:"季節：冬低一個八度，夏高一個八度。"},
+  r3:{en:"Colour: four quarters of the day, hushed before dawn, bright in the morning, open in the afternoon, soft in the evening.",zh:"色彩：一日四分，破曉前靜，上午亮，午後開，入夜柔。"},
+  r4:{en:"Breath: about 9 seconds by day, 16 at night, and at night some breaths rest. Slow enough to breathe along with, if you like.",zh:"呼吸：白天約9秒，深夜約16秒，夜裡有些呼吸是停歇。慢得足以跟著呼吸，若你願意。"},
+  r5:{en:"Room: it opens with the light and closes after dark. Its own harmonics ring on the breath; every few breaths one fades and a neighbour opens; a single note shines only with a cause.",zh:"空間：隨光而開，入夜而合。自身的泛音隨息而鳴；每隔幾息，一音淡去，鄰音打開；單一個音只在有因時亮起。"},
+  r6:{en:"Place: wind, rain, water, insects, birds, a far city, room tone, called by the 節氣 and the hour, one or two at a time.",zh:"此地：風、雨、水、蟲、鳥、遠城、室音，依節氣與時辰而來，一次一兩種。"},
   h4k:{en:"What is still open",zh:"未定"},
   h4:{en:"Whether a listener can hear the hour without being told. That is the question this work is built to ask.",zh:"聽者能否在無人告知時聽出時辰。這正是此作所要提出的問題。"},
   k1:{en:"The outer ring:\nthe year, the sun walking its twenty-four terms.",zh:"外環為年，\n日行二十四節。"},
@@ -794,3 +776,32 @@ function mirrorGhost(svg) {
 }
 try { drawClock(); } catch (e) { console.warn(e); }
 const ghostTimer = setInterval(() => { if (document.body.classList.contains("on")) { clearInterval(ghostTimer); return; } try { drawClock(); } catch (e) {} }, 60000);
+
+// ---------- the reading rises with the scroll: each part eases in over the lower part of the screen, a little behind the finger ----------
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const SEL = ".about-inner > p, .about-inner > .ab-rule, #wheel, .key p, .concept > *, details.how > summary, .how-in section, .detail, .ab-close";
+  let items = [], raf = 0;
+  const collect = () => { items = [...aboutBox.querySelectorAll(SEL)].map(el => { el.classList.add("rise"); return { el, shown: el.__shown ?? 0 }; }); };
+  const ease = t => t * t * (3 - 2 * t);
+  function frame() {
+    raf = 0; if (!aboutBox.classList.contains("open")) return;
+    const vh = aboutBox.clientHeight, zone = vh * 0.5; let moving = false;
+    for (const it of items) {
+      const r = it.el.getBoundingClientRect(); if (!r.height) continue;
+      const target = ease(Math.max(0, Math.min(1, (vh - r.top) / zone)));
+      it.shown += (target - it.shown) * 0.075;                    // the lag that stretches the motion
+      if (Math.abs(target - it.shown) > 0.002) moving = true; else it.shown = target;
+      it.el.__shown = it.shown;
+      it.el.style.opacity = (0.04 + 0.96 * it.shown).toFixed(3);
+      it.el.style.transform = `translateY(${((1 - it.shown) * 34).toFixed(1)}px)`;
+    }
+    if (moving) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  aboutBox.addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", kick);
+  aboutBox.addEventListener("toggle", () => { collect(); kick(); }, true);   // a fold opened or closed
+  new MutationObserver(() => { if (aboutBox.classList.contains("open")) { collect(); kick(); } }).observe(aboutBox, { attributes: true, attributeFilter: ["class"] });
+  collect();
+})();
