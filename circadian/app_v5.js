@@ -246,25 +246,13 @@ const I18N = {
   g3:{en:"Between them, the band of daylight from real sunrise to sunset; the room opens with it and closes after dark.",zh:"兩圈之間是晝。自日出至日落，室隨之開，入夜漸閉。"},
   g4:{en:"At the centre, the tide: the day's shape of pitch, drawn from the piece's own hour table. The moon is shown, and does not enter the sound.",zh:"中心是潮——音高一日之形，出自本曲時辰之表。月在其位，不入聲。"},
   s_sun:{en:"Sun",zh:"日"}, s_moon:{en:"Moon",zh:"月"}, s_day:{en:"Day",zh:"晝"}, s_sector:{en:"sector",zh:"宮"},
-  v_k:{en:"The system",zh:"系統"},
   v0k:{en:"Body · Time · Space",zh:"身・時・空"},
-  v0:{en:"The hour sets the breath; the breath fills the room; the room holds you.",zh:"時定息，息滿室，室容你。"},
-  map_k:{en:"From sky to sound",zh:"從天到聲"},
-  c1:{en:"The hour, by the sun",zh:"依日而定的時辰"},
-  m1:{en:"Pitch: rises and falls along the harmonics of a low A (55 Hz)",zh:"音高：沿低A（55Hz）的泛音升降"},
-  c2:{en:"The month",zh:"月份"},
-  m2:{en:"Register: winter an octave down, summer an octave up",zh:"音域：冬低一個八度，夏高一個八度"},
-  c3:{en:"Quarter of the day",zh:"一日四分"},
-  m3:{en:"Colour: four chords, hushed to soft",zh:"色彩：四個和弦，由靜至柔"},
-  c4:{en:"Day and night",zh:"晝夜"},
-  m4:{en:"Breath: about 9 s at midday, 16 s in the deep night, with rests at night",zh:"呼吸：正午約9秒，深夜約16秒，夜裡間有停歇"},
-  c5:{en:"Each breath",zh:"每一息"},
-  m5:{en:"The room rings its own notes; one glints only with a cause",zh:"空間自鳴；單音只在有因時亮起"},
-  c6:{en:"The light",zh:"天光"},
-  m6:{en:"The room opens by day and closes at night",zh:"空間晝開夜合"},
-  c7:{en:"Solar term and hour",zh:"節氣・時辰"},
-  m7:{en:"The place joins, one or two at a time",zh:"此地相和，一次一兩種"},
-  end:{en:"You, inside it.",zh:"在其中。"},
+  rl1:{en:"The hour sets the breath: slow, with rests, at night; quicker by day.",zh:"時定息：夜裡慢，間有停歇；白天較快。"},
+  rl2:{en:"Each breath moves air, and the room rings its own notes.",zh:"息動氣，室鳴其音。"},
+  rl3:{en:"The light opens the room by day and closes it at night.",zh:"光開室：晝開，夜合。"},
+  rl4:{en:"The room holds you as you listen.",zh:"室容你，在聆聽之中。"},
+  hc_k:{en:"What sounds",zh:"所響"},
+  hc:{en:"The hour, by the sun, sets the pitch along the harmonics of a low A (55 Hz). The month sets the depth: winter an octave down, summer an octave up. Each quarter of the day has its own chord. Wind, rain, water, insects, birds, a far city and room tone join by 節氣 and hour, one or two at a time.",zh:"依日而定的時辰決定音高，沿低A（55Hz）的泛音升降。月份決定深淺：冬低一個八度，夏高一個八度。一日四分，各有其和弦。風、雨、水、蟲、鳥、遠城、室音，依節氣與時辰而來，一次一兩種。"},
   h_sum:{en:"How the engine listens",zh:"聲境如何聆聽"},
   h1k:{en:"What it measures",zh:"所量"},
   h1:{en:"The sun where you are: true solar time, sunrise and sunset, and its place on the yearly path, which gives the 節氣. Without your location, a city from your time zone stands in. The moon is shown, not sounded. No microphone; location only if you allow it, and it never leaves this page.",zh:"你所在之處的太陽：真太陽時、日出日落，以及它在一年之路上的位置——節氣由此而來。未提供位置時，以你時區的城市代替。月相只顯示，不發聲。不用麥克風；位置只在你允許時使用，且不離開此頁。"},
@@ -779,7 +767,7 @@ const ghostTimer = setInterval(() => { if (document.body.classList.contains("on"
 // ---------- the reading rises with the scroll: each part eases in over the lower part of the screen, a little behind the finger ----------
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const SEL = ".about-inner > p, .about-inner > .ab-rule, #wheel, .key p, .concept > p, .concept > figure:not(.map), .map > figcaption, .map .row, .map-end, details.how > summary, .how-in section, .detail, .ab-close";
+  const SEL = ".about-inner > p, .about-inner > .ab-rule, #wheel, .key p, .concept > p, .concept > figure:not(.map), .rel li, details.how > summary, .how-in section, .detail, .ab-close";
   let items = [], raf = 0;
   const collect = () => { items = [...aboutBox.querySelectorAll(SEL)].map(el => { el.classList.add("rise"); return { el, shown: el.__shown ?? 0 }; }); };
   const ease = t => t * t * (3 - 2 * t);
