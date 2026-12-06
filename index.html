@@ -56,8 +56,7 @@
   a{color:inherit;text-decoration:none;}
   ::selection{background:rgba(143,227,210,.22);color:#fff;}
 
-  body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.035;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.04;background:url(noise.png) 0 0/128px 128px}
 
   .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.4rem,5vw,4.5rem);}
   .skip{position:absolute;left:-999px;top:0;z-index:300;background:var(--lumen);color:#04201b;
@@ -67,8 +66,8 @@
 
   /* NAV */
   header.nav{position:fixed;top:0;left:0;right:0;z-index:100;
-    transition:background .5s var(--ease),border-color .5s var(--ease),backdrop-filter .5s;border-bottom:1px solid transparent;}
-  header.nav.scrolled{background:rgba(9,11,20,.72);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line);}
+    transition:background .5s var(--ease),border-color .5s var(--ease);border-bottom:1px solid transparent;}
+  header.nav.scrolled{background:rgba(9,11,20,.94);border-bottom:1px solid var(--line);}
   .nav-row{display:flex;align-items:center;justify-content:space-between;padding-top:1.1rem;padding-bottom:1.1rem;gap:1rem;}
   .brand{font-family:var(--mono);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);}
   .brand b{color:var(--lumen);font-weight:400;}
@@ -97,8 +96,8 @@
   
   .field{position:absolute;inset:0;z-index:2;overflow:hidden;}
   .orb-wrap{position:absolute;inset:0;transition:transform .8s var(--ease);will-change:transform;}
-  .orb{position:absolute;border-radius:50%;mix-blend-mode:screen;will-change:transform;}  /* gradients already fade to nothing; no 58px blur on 70vmax layers */
-  .o1{width:72vmax;height:72vmax;top:-22%;left:-14%;opacity:.55;background:radial-gradient(circle at 50% 50%,var(--violet) 0%,rgba(124,107,179,0) 62%);animation:driftA 46s var(--ease) infinite;}
+  .orb{position:absolute;border-radius:50%;will-change:transform;}  /* gradients already fade to nothing; no 58px blur on 70vmax layers */
+  .o1{width:72vmax;height:72vmax;top:-22%;left:-14%;opacity:.62;background:radial-gradient(circle at 50% 50%,var(--violet) 0%,rgba(124,107,179,0) 62%);animation:driftA 46s var(--ease) infinite;}
   .o2{width:66vmax;height:66vmax;bottom:-26%;right:-16%;opacity:.5;background:radial-gradient(circle at 50% 50%,var(--teal) 0%,rgba(63,168,156,0) 60%);animation:driftB 58s var(--ease) infinite;}
   .o3{width:48vmax;height:48vmax;top:6%;right:8%;opacity:.42;background:radial-gradient(circle at 50% 50%,var(--rose) 0%,rgba(206,126,142,0) 62%);animation:driftC 51s var(--ease) infinite;}
   .o4{width:52vmax;height:52vmax;bottom:2%;left:14%;opacity:.4;background:radial-gradient(circle at 50% 50%,var(--indigo) 0%,rgba(86,100,198,0) 62%);animation:driftD 63s var(--ease) infinite;}
@@ -135,7 +134,7 @@
   /* 海山 — ink on paper behind the words */
   .ink{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
   .ink-c{position:absolute;font-family:var(--zh-font);font-weight:300;line-height:1;font-size:clamp(13rem,44vmin,28rem);
-    color:rgba(214,210,232,.055);filter:blur(.9px);user-select:none;animation:inkBreathe 16s ease-in-out infinite;}
+    color:rgba(214,210,232,.05);user-select:none;animation:inkBreathe 16s ease-in-out infinite;}
   .ink-c.i1{top:4%;left:3%;}
   .ink-c.i2{bottom:3%;left:27%;animation-delay:-8s;}
   @keyframes inkBreathe{0%,100%{opacity:.75;transform:translateY(0)}50%{opacity:1;transform:translateY(-8px)}}
@@ -670,7 +669,7 @@ body.lang-zh .seclabel .tag{display:none;}
 
 /* ================= Merge · fluid rooms with an architectural spine ================= */
 /* no CSS scroll-snap: it pulled short trackpad scrolls back to the room above (the 'glitch' going down).
-   Rooms still hold a fast glide — the Room hold script below does that on its own. */
+   Fast glides now move freely too: no script holds the wheel.
 section.block{border-top:0;align-items:flex-start;}
 section.block#omt,section.block.edu,section.block.other,section.block#contact{align-items:center;}
 .block + .block{border-top:0;}
@@ -1537,44 +1536,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
   window.addEventListener('scroll',showIdx,{passive:true}); showIdx();
 })();
 
-/* Room hold: a fast wheel or trackpad glide stops at the start of the next room
-   instead of sailing past it; the rest of that glide is absorbed, the next one moves on. */
-(function(){
-  var hold=0, dir=0, GAP=260, anim=0, root=document.documentElement;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  function stops(){
-    var out=[0];
-    document.querySelectorAll('section.block:not([hidden])').forEach(function(s){ out.push(Math.round(s.getBoundingClientRect().top+window.scrollY)); });
-    return out;
-  }
-  function glide(to){
-    cancelAnimationFrame(anim);
-    var from=window.scrollY, dist=to-from, t0=performance.now(), dur=reduce.matches?0:520;
-    root.style.scrollSnapType='none';
-    function step(now){
-      var k=dur?Math.min(1,(now-t0)/dur):1, ease=1-Math.pow(1-k,3);
-      window.scrollTo({top:from+dist*ease, behavior:'instant'});   // instant: html's smooth scroll-behavior must not animate each step again
-      if(k<1){ anim=requestAnimationFrame(step); } else { root.style.scrollSnapType=''; }
-    }
-    anim=requestAnimationFrame(step);
-  }
-  window.addEventListener('wheel',function(e){
-    if(e.ctrlKey||e.defaultPrevented||!e.deltaY) return;
-    if(document.querySelector('.omt-sheet')) return;
-    var d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?window.innerHeight:1);
-    var s=d>0?1:-1, now=performance.now();
-    if(now<hold && s===dir){ e.preventDefault(); hold=now+GAP; return; }
-    var y=window.scrollY, to=y+d, list=stops(), b=null;
-    for(var i=0;i<list.length;i++){
-      var p=list[i];
-      if(s>0 && p>y+2 && p<=to){ b=p; break; }
-      if(s<0 && p<y-2 && p>=to){ b=p; }
-    }
-    if(b===null) return;
-    e.preventDefault(); dir=s; hold=now+GAP;
-    glide(b);
-  },{passive:false});
-})();
+/* (Room hold removed: it caught the trackpad on every wheel event and made scrolling feel stuck.) */
 
 
 /* rest the hero light and the interlude when they're off screen */
