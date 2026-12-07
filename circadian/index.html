@@ -485,6 +485,14 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07  0 0 0 0 .08  0 0 0 0 .12  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#FBF8F1 0%,#EFE8DA 58%,#D9D0BF 100%);
     background-size:160px 160px,100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
     text-shadow:none;filter:drop-shadow(0 0 16px rgba(9,11,20,.9)) drop-shadow(0 0 26px rgba(246,242,232,.07))}
+  /* the slogan stretches wider */
+  .veil-line .flow > span:nth-child(1){letter-spacing:.34em;text-indent:.34em}
+  .veil-line .flow > span:nth-child(2){letter-spacing:.5em;text-indent:.5em}
+  .veil-line .flow > span:nth-child(3){letter-spacing:.5em;text-indent:.5em}
+  @media(min-width:701px){.veil-line .flow > span:nth-child(1){letter-spacing:.44em;text-indent:.44em}
+    .veil-line .flow > span:nth-child(2){letter-spacing:.62em;text-indent:.62em}
+    .veil-line .flow > span:nth-child(3){letter-spacing:.66em;text-indent:.66em}}
+  @media(max-width:360px){.veil-line .flow > span:nth-child(3){letter-spacing:.38em;text-indent:.38em}}
 </style>
 </head>
 <body>
