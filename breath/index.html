@@ -31,6 +31,11 @@ h1{font:300 clamp(40px,7vw,84px)/1 Fraunces,Georgia,serif;margin:0}h1 span{color
 button,.chip{font:500 15px "Space Grotesk",sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--rule);
   background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 button:hover,.chip:hover{border-color:var(--mute)}button:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[data-en],#pPlay{display:inline-grid;place-items:center}
+button[data-en]>span,#pPlay>span{grid-area:1/1}
+html[lang=en] button .lz,html[lang|=zh] button .le,#pPlay>span+span{visibility:hidden}
+#bLang{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:8;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;
+  font:500 13px/1 "Space Grotesk",sans-serif;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px)}
 button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(40px,8vh,90px)}
 .tile{display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;border-radius:4px;min-height:clamp(120px,20vh,190px);text-decoration:none;color:var(--ink);
@@ -105,11 +110,11 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
 <body>
-<a class="home" href="/#work" aria-label="Back" title="Back" onclick="return goBack()">←</a>
+<button id="bLang" aria-label="Switch language">中</button><a class="home" href="/#work" aria-label="Back" title="Back" onclick="return goBack()">←</a>
 <header class="pg" id="top">
   <h1>Breath <span>息</span></h1>
   <p class="sub" data-en="Still Air · four movements for any instruments and a breathing room" data-zh="靜氣 · 為任何樂器與呼吸的房間而寫的四個樂章"></p>
-  <div class="ctl"><button class="go" id="bSuite" data-en="Perform the suite" data-zh="演出全曲"></button><button id="bLang" aria-label="Switch language">中</button></div>
+  <div class="ctl"><button class="go" id="bSuite" data-en="Perform the suite" data-zh="演出全曲"></button></div>
   <nav class="idx" id="idx" aria-label="Movements"></nav>
 </header>
 <main id="mvs"></main>
@@ -136,7 +141,7 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   <div class="pb">
     <div class="prog" id="pbar"></div>
     <div class="pc">
-      <button id="pPlay">Start</button><button id="pNext">Next ›</button><button id="pTone">Tone</button><button id="pExit">Exit</button>
+      <button id="pPlay"><span>Start</span><span aria-hidden="true">Resume</span></button><button id="pNext">Next ›</button><button id="pTone">Tone</button><button id="pExit">Exit</button>
     </div>
   </div>
 </div>
@@ -416,7 +421,11 @@ $("key").innerHTML = ["in", "hold", "out", "rest"].map(p => `<span><i class="d $
 
 function setLang(l) {
   lang = l; document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
-  document.querySelectorAll("[data-en]").forEach(e => e.textContent = e.dataset[l]);
+  document.querySelectorAll("[data-en]").forEach(e => {
+    if (e.tagName !== "BUTTON") { e.textContent = e.dataset[l]; return; }
+    // buttons hold both labels in one cell, so the width never changes with the language
+    if (!e.dataset.dual) { e.innerHTML = `<span class="le">${e.dataset.en}</span><span class="lz">${e.dataset.zh}</span>`; e.dataset.dual = "1"; }
+  });
   $("bLang").textContent = l === "en" ? "中" : "EN";
 }
 setLang("en");
@@ -431,7 +440,7 @@ function envOf(src, pos) {
   return { name: ph[0], v: ph[0] === "free" ? 0.45 + 0.25 * Math.sin(2 * Math.PI * P.el / 5) : ph[0] === "in" ? (sigh ? .8 : 1) * ease(f) : ph[0] === "top-up" ? .8 + .2 * ease(f) : ph[0] === "hold" ? 1 : ph[0] === "out" ? 1 - ease(f) : 0 };
 }
 function enter(i) {
-  if (i >= P.secs.length) { P.playing = false; P.i = P.secs.length - 1; P.done = true; $("pPlay").textContent = "Start"; return; }
+  if (i >= P.secs.length) { P.playing = false; P.i = P.secs.length - 1; P.done = true; $("pPlay").firstChild.textContent = "Start"; return; }
   P.i = i; P.breath = 1; P.pos = 0; P.el = 0; P.pending = false; P.beat = -1; P.uc = 0;
   $("pbar").innerHTML = P.secs.map((s, k) => `<span class="${k < i ? "done" : k === i ? "on" : ""}"></span>`).join("");
 }
@@ -474,7 +483,7 @@ function frame(now) {
 async function openPerform(k) {
   const pc = TLB.PIECES[k]; P.secs = pc.sections; P.title = pc.title.replace("Still Air ", "");
   P.done = false; P.playing = false; P.cue = ["pre"]; P.cueAt = 0; enter(0);
-  $("pPlay").textContent = "Start"; $("pf").hidden = false;
+  $("pPlay").firstChild.textContent = "Start"; $("pf").hidden = false;
   try {
     if (!P.ac) {
       P.ac = new AudioContext(); P.g = P.ac.createGain(); P.g.gain.value = 0; P.g.connect(P.ac.destination);
@@ -498,7 +507,7 @@ function closePerform() {
 }
 function play() {
   if (P.done) { P.done = false; enter(0); }
-  P.playing = !P.playing; $("pPlay").textContent = P.playing ? "Pause" : "Resume";
+  P.playing = !P.playing; $("pPlay").firstChild.textContent = P.playing ? "Pause" : "Resume";
 }
 function next() { if (P.playing) P.pending = true; }
 $("bSuite").onclick = () => openPerform("stillair");
