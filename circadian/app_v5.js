@@ -2,7 +2,8 @@
 // The core (engine_core.js) stays the truth. engine_v3.js surrounds it with one breath,
 // a room that follows the sun, texture and an environment. This file reads the clock and
 // the sky, feeds the stage, and draws the page.
-import { OceanMountainV3, DEFAULTS } from "./engine_v3.js?v=3";
+import { OceanMountainV3, DEFAULTS, ICHING, SEASON_OCT, leanOf, defaultWeather } from "./engine_v3.js?v=3";
+import { GRAMMAR } from "./env.js?v=1";
 import { sunLongitude, moonLongitude, moonPhase, sunTimes, solarHours, jieqiIndexOf, zodiacOf, DEFAULT_PLACE } from "./sky.js?v=1";
 
 // ---------- where: a place for the sun (never stored). The device's time zone picks a city; a tap picks the real spot ----------
@@ -791,4 +792,53 @@ const ghostTimer = setInterval(() => { if (document.body.classList.contains("on"
   aboutBox.addEventListener("toggle", () => { collect(); kick(); }, true);   // a fold opened or closed
   new MutationObserver(() => { if (aboutBox.classList.contains("open")) { collect(); kick(); } }).observe(aboutBox, { attributes: true, attributeFilter: ["class"] });
   collect();
+})();
+
+// ---------- tap the hour or the term: what it is doing to the sound right now (values read from the engine's own tables) ----------
+(() => {
+  const card = $("nowCard"), body = card.querySelector(".nc-body");
+  const NOTE = { 2: "A", 3: "E", 4: "A", 5: "C♯", 6: "E", 8: "A", 10: "C♯" };
+  const Q = [["hushed, before dawn", "靜，破曉前"], ["bright, the morning", "亮，上午"], ["open, the afternoon", "開，午後"], ["soft, the evening", "柔，入夜"]];
+  const t = (en, zh) => lang === "zh" ? zh : en;
+  const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  function hourCard() {
+    const m = momentNow(), L = leanOf(m), oct = SEASON_OCT[m.month] ?? 1, base = (ICHING[m.hour] ?? ICHING[0])[0], n = base / 55, f = base * oct;
+    const start = +Object.keys(SHICHEN).find(k => SHICHEN[k] === m.sc), range = `${start}–${(start + 2) % 24}`;
+    const octTxt = oct < 1 ? t(", an octave down for winter", "，冬降一個八度") : oct > 1 ? t(", an octave up for summer", "，夏升一個八度") : "";
+    const roomTxt = L.day > 0.6 ? t("open and bright", "開而亮") : L.day > 0.2 ? t("opening or closing with the light", "隨光開合之間") : t("closed and dark", "合而暗");
+    return { k: t("Now · the hour", "此刻・時辰"), title: `${m.sc.zh}時 <i>${lang === "zh" ? "" : m.sc.en}</i>`,
+      sub: solarMode ? t(`${range} by the sun where you are`, `依你所在之處的太陽，${range}時`) : t(`${range} by your clock`, `依你的時鐘，${range}時`),
+      rows: row(t("Pitch", "音高"), `${NOTE[n] ?? "A"} · ${f % 1 ? f.toFixed(1) : f} Hz` + t(` — harmonic ${n} of the low A${octTxt}`, `——低A的第${n}泛音${octTxt}`))
+          + row(t("Colour", "色彩"), t(Q[Math.floor(m.hour / 6)][0], Q[Math.floor(m.hour / 6)][1]))
+          + row(t("Breath", "呼吸"), t(`about ${Math.round(L.breathPeriod)} s` + (L.restEvery ? `, one in ${L.restEvery} rests` : ""), `約${Math.round(L.breathPeriod)}秒` + (L.restEvery ? `，每${L.restEvery}息一歇` : "")))
+          + row(t("Room", "空間"), roomTxt + t(` · rings ${L.roomSize.toFixed(1)} s`, `・餘響${L.roomSize.toFixed(1)}秒`)),
+      foot: t("The hour sets the breath; the breath fills the room.", "時定息，息滿室。") };
+  }
+  function termCard() {
+    const m = momentNow(), L = leanOf(m), w = defaultWeather(L, m), oct = SEASON_OCT[m.month] ?? 1, next = JIEQI_24[(m.jieqi + 1) % 24];
+    const days = Math.max(1, Math.round((15 - (((m.lamS - 315) % 15) + 15) % 15) / 0.9856));
+    const around = GRAMMAR.filter(g => !g.floor).map(g => [g, g.affinity(m, L, w)]).filter(([, v]) => v >= 0.2).sort((x, y) => y[1] - x[1]).slice(0, 2).map(([g]) => t(g.en, g.zh));
+    around.push(t("room tone", "室音"));
+    const reg = oct < 1 ? t("winter: an octave down", "冬：降一個八度") : oct > 1 ? t("summer: an octave up", "夏：升一個八度") : t("spring or autumn: the middle", "春秋：居中");
+    return { k: t("Now · the season", "此刻・節氣"), title: `${m.term.zh} <i>${lang === "zh" ? "" : m.term.en}</i>`,
+      sub: t(`The sun at ${Math.round(m.lamS)}° on its yearly path`, `日在黃經${Math.round(m.lamS)}°`),
+      rows: row(t("Register", "音域"), reg)
+          + row(t("Around you", "四周"), around.join(t(", ", "、")))
+          + row(t("Next", "下一節氣"), t(`${next.zh} ${next.en}, in about ${days} day${days > 1 ? "s" : ""}`, `${next.zh}，約${days}天後`)),
+      foot: t("Measured: the sun. Composed: what it does to the sound.", "所量：太陽。所作：它如何改變聲音。") };
+  }
+  let opener = null;
+  function open(kind, el) {
+    const c = kind === "hour" ? hourCard() : termCard(); opener = el;
+    body.innerHTML = `<p class="nc-k">${c.k}</p><h3 class="nc-t">${c.title}</h3><p class="nc-s">${c.sub}</p><dl class="nc-rows">${c.rows}</dl><p class="nc-f">${c.foot}</p>`;
+    card.hidden = false; requestAnimationFrame(() => card.classList.add("show")); card.querySelector(".nc-x").focus({ preventScroll: true });
+  }
+  function close() { card.classList.remove("show"); setTimeout(() => { card.hidden = true; }, 450); opener?.focus?.({ preventScroll: true }); }
+  for (const [el, kind] of [[moHour, "hour"], [moTerm, "term"]]) {
+    el.setAttribute("role", "button"); el.tabIndex = 0; el.classList.add("tap");
+    el.addEventListener("click", () => open(kind, el));
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(kind, el); } });
+  }
+  card.addEventListener("click", e => { if (e.target === card || e.target.closest(".nc-x")) close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) close(); });
 })();
