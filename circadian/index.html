@@ -518,6 +518,28 @@
   .moment .mo-pairline{grid-area:w}
   .mo-hour{position:relative}
   .mo-hour::after{content:"";position:absolute;left:calc(100% + 1.15rem - .28em);top:.18em;height:.95em;width:1px;background:var(--line-2);opacity:.9;pointer-events:none}
+  /* ---------- reading-comfort audit ---------- */
+  /* About: a steady, unmasked backdrop so nothing behind shows through the text; only the words fade at the edges */
+  .about{background:transparent}
+  .about-veil{position:absolute;inset:0;z-index:5;background:rgba(9,11,20,.94);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.2s var(--ease),visibility 0s linear 1.2s}
+  .about.open ~ .about-veil{opacity:1;visibility:visible;transition:opacity 1.2s var(--ease),visibility 0s}
+  /* the time row readable */
+  .mt-t,.mt-d{color:var(--haze)!important;opacity:.85!important;font-size:.64rem!important}
+  body:not(.on) .mo-time{opacity:1}
+  /* the pair is one thing: same light before and after Begin; when the screen settles, both rest together */
+  body:not(.on) .mo-term,body:not(.on) .mo-hour{opacity:1}
+  body.settled .mo-term,body.settled .mo-hour{opacity:.5}
+  body.settled .mo-time{opacity:.45}
+  body.settled .console{opacity:.45}
+  /* the choices: readable, with comfortable tap height */
+  body:not(.on) .console{opacity:.85}
+  .console .sw,.console .quiet,.console .pill{font-size:.66rem}
+  .sw[aria-pressed="false"] .b,.sw[aria-pressed="true"] .a{color:var(--haze)}
+  .console .quiet{color:var(--haze)}
+  .console .sw,.console .quiet{min-height:40px;display:inline-flex;align-items:center}
+  .dial label{color:var(--mist);opacity:.8}
+  .colophon span{color:var(--haze)}
+  .console .sw,.console .quiet{column-gap:.6em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -637,6 +659,7 @@ here, only a way of listening.</p>
       <button class="pill ab-close" id="aboutClose" type="button"><span data-i18n="close">Close</span></button>
     </div>
   </aside>
+  <div class="about-veil" aria-hidden="true"></div>
 
   <p class="sysmsg" id="sysmsg" role="status" aria-live="polite"></p>
 </main>
