@@ -460,6 +460,22 @@
   @media(min-width:701px){body:not(.on) .moment{margin-top:clamp(2rem,6vh,4rem)}
     .veil-line .flow > span:nth-child(1){letter-spacing:.3em;text-indent:.3em}
     .veil-line .flow > span:nth-child(3){letter-spacing:.46em;text-indent:.46em}}
+  /* art layout: the name sits on the clock's centre; the hour, Begin and the choices gather small beneath it */
+  body:not(.on) .stage{justify-content:flex-end;padding-top:0;padding-bottom:clamp(1.2rem,4vh,2.6rem);gap:clamp(1rem,2.6vh,1.7rem)}
+  body:not(.on) .veil-line{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:94vw;margin:0;z-index:3}
+  .veil-line .flow > span:nth-child(1){font-size:clamp(2.9rem,2.2rem + 2.8vw,4.3rem)}
+  .veil-line .flow > span:nth-child(3){font-size:clamp(1.12rem,.9rem + 1vw,1.75rem)}
+  body:not(.on) .moment{margin-top:0;padding-top:1rem}
+  @media(min-width:701px){body:not(.on) .moment{margin-top:0}}
+  body:not(.on) .moment::before{top:0}
+  /* poster: hour as a small caption above, the name on the clock's centre, Begin and the choices below */
+  body:not(.on) .stage{justify-content:flex-start;padding-bottom:0}
+  body:not(.on) .stage::before{content:"";order:0;flex:0 0 calc(50% + clamp(3.9rem,3rem + 2.6vw,6.2rem))}
+  body:not(.on) .veil-line{top:50%;left:0;right:0;margin:0 auto;transform:none;translate:0 -50%}
+  body:not(.on) .moment{position:absolute;left:50%;top:auto;translate:-50% 0;transform:none;bottom:calc(50% + clamp(4.4rem,3.4rem + 2.4vw,6rem));padding-top:0;margin:0}
+  body:not(.on) .moment::before{display:none}
+  body:not(.on) .moment::after{content:"";display:block;width:22px;height:1px;background:var(--lumen);opacity:.55;margin:.9rem auto 0;order:9}
+  body:not(.on) .mo-line{order:5}
 </style>
 </head>
 <body>
