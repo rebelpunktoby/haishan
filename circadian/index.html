@@ -403,6 +403,18 @@
   body:not(.on) .mo-term{font-size:.76rem;margin-top:0}
   body:not(.on) .mo-line{font-size:clamp(.9rem,.85rem + .25vw,1rem);color:var(--haze);opacity:1;margin-top:.55rem}
   body.lang-zh:not(.on) .mo-line{font-size:.9rem;letter-spacing:.12em}
+  /* more contrast at the entry: FLOW carries the light, everything else steps back */
+  body:not(.on) #ghost{opacity:.32}
+  .veil-line .flow > span:nth-child(1){font-size:clamp(3.1rem,2.3rem + 3.4vw,4.8rem);color:#F6F2E8;text-shadow:0 0 38px rgba(246,242,232,.10),0 0 22px rgba(9,11,20,.95)}
+  .veil-line .flow > span:nth-child(2){font-size:clamp(.82rem,.76rem + .25vw,.95rem);color:var(--faint);margin:.85em 0 .45em}
+  .veil-line .flow > span:nth-child(3){font-size:clamp(.72rem,.66rem + .3vw,.86rem);letter-spacing:.52em;text-indent:.52em;color:var(--haze);opacity:1}
+  body:not(.on) .mo-time{font-size:.52rem;opacity:.45}
+  body:not(.on) .mo-hour{font-size:clamp(.98rem,.9rem + .35vw,1.15rem);color:var(--haze)}
+  body:not(.on) .mo-term{font-size:.72rem;opacity:.8}
+  body:not(.on) .mo-line{font-size:clamp(.86rem,.82rem + .2vw,.95rem);color:var(--haze);opacity:.85}
+  body.lang-zh:not(.on) .mo-line{font-size:.84rem}
+  body:not(.on) .init-btn{font-size:.68rem;padding:.85rem 2.1rem}
+  body:not(.on) .console{opacity:.55}
 </style>
 </head>
 <body>
