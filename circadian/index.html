@@ -452,6 +452,14 @@
   body:not(.on) .init-btn{margin-top:0}
   /* wide screens: more air between the name and the hour */
   @media(min-width:701px){body:not(.on) .moment{margin-top:clamp(3rem,9vh,6rem)}body:not(.on) .moment::before{top:-.4rem}}
+  /* the name sits a little lower and opens wider */
+  .veil-line .flow > span:nth-child(1){letter-spacing:.24em;text-indent:.24em}
+  .veil-line .flow > span:nth-child(2){letter-spacing:.32em;text-indent:.32em}
+  .veil-line .flow > span:nth-child(3){letter-spacing:.36em;text-indent:.36em}
+  body:not(.on) .stage{padding-top:clamp(1rem,5vh,3.2rem)}
+  @media(min-width:701px){body:not(.on) .moment{margin-top:clamp(2rem,6vh,4rem)}
+    .veil-line .flow > span:nth-child(1){letter-spacing:.3em;text-indent:.3em}
+    .veil-line .flow > span:nth-child(3){letter-spacing:.46em;text-indent:.46em}}
 </style>
 </head>
 <body>
