@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Untouched · Room Live with Bella — Reserve vinyl or CD</title>
-<meta name="description" content="Untouched: upright piano and drums, recorded live to a phone in one room. Reserve a vinyl LP or CD. No payment now.">
-<meta property="og:title" content="Untouched · Room Live with Bella">
+<title>Untouched — Reserve vinyl or CD · Toby Hysan</title>
+<meta name="description" content="Untouched: Avondale, FLOW and Room Live, recorded live and left as they were. Reserve a vinyl LP or CD. No payment now.">
+<meta property="og:title" content="Untouched · Toby Hysan">
 <meta property="og:description" content="Reserve a vinyl LP or CD. No payment now.">
 <meta property="og:image" content="https://oceanmountainlai.art/covers/room-live-bella.webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -28,7 +28,12 @@ h1{font:300 clamp(48px,7vw,86px)/1 Fraunces,Georgia,serif;margin:.35em 0 .1em}
 .listen{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .chip{display:inline-flex;align-items:center;gap:.4em;min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:20px;text-decoration:none;font-size:14px}
 .chip:hover{border-color:var(--mute)}
-.note{margin:36px 0 0;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--mute);font-size:14px}
+.tl{list-style:none;counter-reset:t;margin:30px 0 0;padding:0;border-top:1px solid var(--rule)}
+.tl li{counter-increment:t;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tl li::before{content:counter(t,decimal-leading-zero);font-size:12px;color:var(--mute);width:2em}
+.tl b{font:300 21px/1.2 Fraunces,serif}.tl a{text-decoration:none}.tl a:hover b{color:var(--acc)}
+.tl small{color:var(--mute);font-size:13px;margin-left:auto}
+.note{margin:0;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--mute);font-size:14px}
 .note b{color:var(--ink);font-weight:500}
 form{margin-top:30px;display:grid;gap:18px}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -58,17 +63,20 @@ body.zh .en,body:not(.zh) .zh{display:none}
 <main>
   <div>
     <img class="cover" src="/covers/room-live-bella.webp" alt="Untouched cover" width="600" height="600">
-    <div class="listen">
-      <a class="chip" href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener"><span class="en">Listen · i</span><span class="zh">試聽 · i</span> ↗</a>
-      <a class="chip" href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener"><span class="en">Listen · ii</span><span class="zh">試聽 · ii</span> ↗</a>
-    </div>
+
   </div>
   <div>
     <div class="k"><span class="en">Reserve · Vinyl &amp; CD</span><span class="zh">預訂 · 黑膠與 CD</span></div>
     <h1>Untouched</h1>
-    <p class="by"><span class="en">Toby Hysan with Bella · Room Live, 12.2026</span><span class="zh">Toby Hysan 與 Bella · 現場房間錄音，2026.12</span></p>
-    <p class="about"><span class="en">A broken upright piano and a drum kit, one room, one phone on the floor. Free, and left as it was.</span><span class="zh">一台壞掉的直立鋼琴、一套鼓、一個房間、地上一部手機。自由即興，保留原樣。</span></p>
+    <p class="by"><span class="en">Toby Hysan · live recordings</span><span class="zh">Toby Hysan · 現場錄音</span></p>
+    <p class="about"><span class="en">Three rooms, played live and caught as they happened. Nothing fixed afterwards: left as it was.</span><span class="zh">三個房間，現場演奏，當下錄下。事後不修飾：保留原樣。</span></p>
 
+    <ol class="tl">
+      <li><b>Avondale</b><small class="en">Live</small><small class="zh">現場</small></li>
+      <li><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener"><b>FLOW / 04032026</b> ↗</a><small class="en">Free jazz trio · 04.2026</small><small class="zh">自由爵士三重奏 · 2026.04</small></li>
+      <li><a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener"><b>Room Live · i</b> ↗</a><small class="en">Piano &amp; drums, with Bella · 12.2026</small><small class="zh">直立鋼琴與鼓，與 Bella · 2026.12</small></li>
+      <li><a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener"><b>Room Live · ii</b> ↗</a><small class="en">with Bella · 12.2026</small><small class="zh">與 Bella · 2026.12</small></li>
+    </ol>
     <p class="note"><span class="en"><b>No payment now.</b> This holds a copy for you. When the pressing is confirmed I'll email you a link to pay and choose shipping. You can change or cancel any time before that.</span><span class="zh"><b>現在無需付款。</b>此表單只為你保留一份。壓片確定後，我會以電郵寄上付款與運送連結；在此之前可隨時更改或取消。</span></p>
 
     <form id="f" action="https://formsubmit.co/Tobycantonese@gmail.com" method="POST">
