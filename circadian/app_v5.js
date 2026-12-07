@@ -247,11 +247,11 @@ const I18N = {
   g3:{en:"Between them, the band of daylight from real sunrise to sunset; the room opens with it and closes after dark.",zh:"兩圈之間是晝。自日出至日落，室隨之開，入夜漸閉。"},
   g4:{en:"At the centre, the tide: the day's shape of pitch, drawn from the piece's own hour table. The moon is shown, and does not enter the sound.",zh:"中心是潮——音高一日之形，出自本曲時辰之表。月在其位，不入聲。"},
   s_sun:{en:"Sun",zh:"日"}, s_moon:{en:"Moon",zh:"月"}, s_day:{en:"Day",zh:"晝"}, s_sector:{en:"sector",zh:"宮"},
-  v0k:{en:"Body · Time · Space",zh:"身・時・空"},
-  rl1:{en:"The hour sets the breath: slow at night, with rests; quicker by day.",zh:"時定息：夜裡慢，間有停歇；白天較快。"},
+  v0k:{en:"Sound · Body · Space",zh:"聲・身・空"},
+  rl1:{en:"The sound breathes: slow at night, with rests; quicker by day. Breathe with it, if you like.",zh:"聲有息：夜慢，間有停歇；晝較快。可隨之呼吸。"},
   rl2:{en:"Each breath moves air, and the room rings its own notes.",zh:"息動氣，室鳴其音。"},
-  rl3:{en:"The light opens the room by day and closes it at night.",zh:"光開室：晝開，夜合。"},
-  rl4:{en:"The room holds you as you listen.",zh:"室容你，在聆聽之中。"},
+  rl3:{en:"What the room rings is the sound you hear, and it holds you as you listen.",zh:"室之所鳴，即你所聞；室容你，在聆聽之中。"},
+  rl4:{en:"At the centre, the hour turns all three: the sun sets the pitch, the light opens the room, the night slows the breath.",zh:"中心是時：日定音高，光開空間，夜緩呼吸。"},
   hc_k:{en:"What sounds",zh:"所響"},
   hc:{en:"The hour, by the sun, sets the pitch along the harmonics of a low A (55 Hz). The month sets the depth: winter an octave down, summer an octave up. Each quarter of the day has its own chord. Wind, rain, water, insects, birds, a far city and room tone join by 節氣 and hour, one or two at a time.",zh:"依日而定的時辰決定音高，沿低A（55Hz）的泛音升降。月份決定深淺：冬低一個八度，夏高一個八度。一日四分，各有其和弦。風、雨、水、蟲、鳥、遠城、室音，依節氣與時辰而來，一次一兩種。"},
   h_sum:{en:"How the engine listens",zh:"聲境如何聆聽"},
@@ -276,7 +276,7 @@ const I18N = {
   t_std:{en:"Clock",zh:"時鐘"}, t_iching:{en:"時辰",zh:"時辰"}, c_breath_hint:{en:"a breath",zh:"一息"},
   pause:{en:"Pause",zh:"暫停"}, play:{en:"Play",zh:"繼續"},
   render:{en:"Take this moment with you",zh:"帶走此刻"}, about:{en:"About",zh:"關於"}, close:{en:"Close",zh:"關閉"},
-  colophon:{en:"breath · tide · hour · season",zh:"呼吸 · 潮汐 · 時辰 · 節氣"}
+  colophon:{en:"sound · body · space",zh:"聲 · 身 · 空"}
 };
 function applyLang(next) {
   lang = next;
