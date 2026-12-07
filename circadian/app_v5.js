@@ -125,10 +125,10 @@ function pushClock() {
   const m = momentNow();
   if (engine) { engine.setMoment({ hourF: m.hourF, riseH: m.riseH, setH: m.setH, month: m.month, hour: m.hour, jieqi: m.jieqi }); readDials(); }
   const { now, sc, term } = m;
-  moTime.textContent = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")} · ${String(now.getMonth() + 1).padStart(2,"0")}.${String(now.getDate()).padStart(2,"0")}`;
+  moTime.innerHTML = `<span class="mt-t">${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}</span><span class="mt-d">${String(now.getMonth() + 1).padStart(2,"0")}.${String(now.getDate()).padStart(2,"0")}</span>`;
   moHour.textContent = `${sc.zh}時`;
   moLine.textContent = lang === "zh" ? sc.line_zh : sc.line_en;
-  moTerm.replaceChildren(Object.assign(document.createElement("b"), { textContent: term.zh }), document.createTextNode(lang === "zh" ? "" : "· " + term.en));
+  moTerm.textContent = term.zh; moTerm.title = term.en;
   paintSky(m, skyBucket < 0);
 }
 
