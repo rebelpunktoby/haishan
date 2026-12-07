@@ -506,6 +506,18 @@
   body:not(.on) .moment::after{grid-area:auto;grid-column:1 / -1;justify-self:center}
   body.on .moment::after{display:none}
   body .moment::before,body:not(.on) .moment::before{content:""!important;display:block!important;grid-area:v!important;position:static!important;width:1px!important;height:auto!important;align-self:stretch!important;margin:.15rem 0!important;background:var(--line-2)!important;opacity:.9!important;transform:none!important;translate:none!important;left:auto!important;top:auto!important}
+  /* the readout, reordered and re-proportioned: time | date — the hour's line — 時辰 | 節氣 */
+  .moment{grid-template-areas:"t v d" "l l l" "h w s"!important;grid-template-columns:1fr 1px 1fr!important;column-gap:1.15rem!important;row-gap:0!important}
+  body .moment::before,body:not(.on) .moment::before{grid-area:1 / 2 / 2 / 3!important;margin:.1rem 0!important}
+  .moment > .mo-hour + .mo-line{}
+  .mt-t,.mt-d{font-size:.6rem!important;letter-spacing:.32em}
+  .mo-line{grid-area:l!important;font-size:clamp(.86rem,.82rem + .2vw,.96rem)!important;margin:.65rem 0 .7rem!important;color:var(--haze)!important}
+  body.lang-zh .mo-line{font-size:.86rem!important}
+  .mo-hour,.mo-term{font-size:clamp(1.12rem,1.02rem + .45vw,1.32rem)!important;color:var(--mist)!important;letter-spacing:.28em}
+  .mo-hour{grid-area:h!important}.mo-term{grid-area:s!important}
+  .moment .mo-pairline{grid-area:w}
+  .mo-hour{position:relative}
+  .mo-hour::after{content:"";position:absolute;left:calc(100% + 1.15rem - .28em);top:.18em;height:.95em;width:1px;background:var(--line-2);opacity:.9;pointer-events:none}
 </style>
 </head>
 <body>
