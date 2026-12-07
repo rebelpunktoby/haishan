@@ -67,16 +67,16 @@ body.zh .en,body:not(.zh) .zh{display:none}
 
   </div>
   <div>
-    <div class="k"><span class="en">Vinyl &amp; CD · Summer 2027</span><span class="zh">黑膠與 CD · 2027 夏</span></div>
+    <div class="k"><span class="en">Reserve · Vinyl &amp; CD · Summer 2027</span><span class="zh">預訂 · 黑膠與 CD · 2027 夏</span></div>
     <h1>untouched.</h1>
     <p class="by"><span class="en">OceanMountain · an EP series in three rooms</span><span class="zh">OceanMountain · 三個房間的 EP 系列</span></p>
     <p class="about"><span class="en">@Avondale Ave, FLOW and Room Live. Three rooms, played live and left as they were.</span><span class="zh">@Avondale Ave、FLOW、Room Live。三個房間，現場演奏，保留原樣。</span></p>
 
 
-    <p class="note"><span class="en"><b>No payment now.</b> Out this summer. Leave your email and I'll write when it's pressed.</span><span class="zh"><b>現在無需付款。</b>今年夏天發行。留下電郵，壓片完成時通知你。</span></p>
+    <p class="note"><span class="en"><b>No payment now.</b> Out Summer 2027. Reserve now; when it's ready you'll get an email with the payment page.</span><span class="zh"><b>現在無需付款。</b>2027 夏發行。現在預訂；準備好時會以電郵寄上付款頁面。</span></p>
 
     <form id="f" action="https://formsubmit.co/Tobycantonese@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="untouched. — new request">
+      <input type="hidden" name="_subject" value="untouched. — new reservation">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
@@ -94,7 +94,7 @@ body.zh .en,body:not(.zh) .zh{display:none}
         <label><span class="en">Copies</span><span class="zh">數量</span><input type="number" name="copies" min="1" max="10" value="1" required inputmode="numeric"></label>
         <label><span class="en">City, country</span><span class="zh">城市、國家</span><input type="text" name="location" required autocomplete="address-level2"></label>
       </div>
-      <button type="submit"><span class="en">Hold me a copy</span><span class="zh">為我留一份</span></button>
+      <button type="submit"><span class="en">Reserve my copy</span><span class="zh">預訂我的一份</span></button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <p class="fine"><span class="en">Your details are only used for this release.</span><span class="zh">資料只用於此發行。</span></p>
     </form>
@@ -112,7 +112,7 @@ body.zh .en,body:not(.zh) .zh{display:none}
     e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;m.className='msg';m.textContent='';
     fetch('https://formsubmit.co/ajax/Tobycantonese@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0})})
-      .then(function(){f.reset();m.textContent=zh()?'已收到，謝謝。壓片確定後會以電郵通知你。':'Got it — thank you. I’ll email you when it’s pressed.'})
+      .then(function(){f.reset();m.textContent=zh()?'已預訂，謝謝。準備好時會以電郵寄上付款頁面。':'Reserved — thank you. You’ll get an email with the payment page when it’s ready.'})
       .catch(function(){m.className='msg err';m.textContent=zh()?'未能送出，請稍後再試，或電郵 Tobycantonese@gmail.com。':'That didn’t go through. Try again, or email Tobycantonese@gmail.com.'})
       .then(function(){btn.disabled=false});
   });
