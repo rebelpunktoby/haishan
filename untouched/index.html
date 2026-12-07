@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Untouched — Reserve vinyl or CD · Toby Hysan</title>
-<meta name="description" content="Untouched: Avondale, FLOW and Room Live, recorded live and left as they were. Reserve a vinyl LP or CD. No payment now.">
-<meta property="og:title" content="Untouched · Toby Hysan">
+<title>untouched. — Reserve vinyl or CD · OceanMountain</title>
+<meta name="description" content="untouched.: @Avondale Ave, FLOW and Room Live, an EP series recorded live and left as it was. Reserve a vinyl LP or CD. No payment now.">
+<meta property="og:title" content="untouched. · OceanMountain">
 <meta property="og:description" content="Reserve a vinyl LP or CD. No payment now.">
 <meta property="og:image" content="https://oceanmountainlai.art/covers/room-live-bella.webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -41,6 +41,7 @@ legend,label>span{display:block;font-size:12px;letter-spacing:.12em;text-transfo
 .opt input{position:absolute;opacity:0}
 .opt span{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--rule);border-radius:4px;cursor:pointer;min-height:76px}
 .opt b{font:300 22px/1.1 Fraunces,serif}.opt small{color:var(--mute)}
+.vols .opt span{min-height:0;padding:12px 14px}.vols .opt b{font-size:18px}
 .opt input:checked+span{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .opt input:focus-visible+span{outline:2px solid var(--warm);outline-offset:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -62,32 +63,38 @@ body.zh .en,body:not(.zh) .zh{display:none}
 <div class="top"><a href="/" aria-label="Home">←</a><button id="lang" type="button" aria-label="中文 / English">繁</button></div>
 <main>
   <div>
-    <img class="cover" src="/covers/room-live-bella.webp" alt="Untouched cover" width="600" height="600">
+    <img class="cover" src="/covers/room-live-bella.webp" alt="untouched. cover" width="600" height="600">
 
   </div>
   <div>
     <div class="k"><span class="en">Reserve · Vinyl &amp; CD</span><span class="zh">預訂 · 黑膠與 CD</span></div>
-    <h1>Untouched</h1>
-    <p class="by"><span class="en">Toby Hysan · a three-song EP</span><span class="zh">Toby Hysan · 三首 EP</span></p>
-    <p class="about"><span class="en">Three songs, three rooms, played live and caught as they happened. Nothing fixed afterwards: left as it was.</span><span class="zh">三首歌、三個房間，現場演奏，當下錄下。事後不修飾：保留原樣。</span></p>
+    <h1>untouched.</h1>
+    <p class="by"><span class="en">OceanMountain · an EP series in three rooms</span><span class="zh">OceanMountain · 三個房間的 EP 系列</span></p>
+    <p class="about"><span class="en">Three rooms, played live and caught as they happened. Nothing fixed afterwards: left as it was.</span><span class="zh">三個房間，現場演奏，當下錄下。事後不修飾：保留原樣。</span></p>
 
     <ol class="tl">
-      <li><b>Avondale</b><small class="en">Live</small><small class="zh">現場</small></li>
+      <li><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener"><b>@Avondale Ave</b> ↗</a><small class="en">4 tracks · 05.2025 · on Bandcamp</small><small class="zh">四首 · 2025.05 · Bandcamp</small></li>
       <li><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener"><b>FLOW / 04032026</b> ↗</a><small class="en">Free jazz trio · 04.2026</small><small class="zh">自由爵士三重奏 · 2026.04</small></li>
       <li><span><b>Room Live</b> <a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener">i ↗</a> <a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener">ii ↗</a></span><small class="en">Piano &amp; drums, with Bella · 12.2026</small><small class="zh">鋼琴與鼓，與 Bella · 2026.12</small></li>
     </ol>
     <p class="note"><span class="en"><b>No payment now.</b> This holds a copy for you. When the pressing is confirmed I'll email you a link to pay and choose shipping. You can change or cancel any time before that.</span><span class="zh"><b>現在無需付款。</b>此表單只為你保留一份。壓片確定後，我會以電郵寄上付款與運送連結；在此之前可隨時更改或取消。</span></p>
 
     <form id="f" action="https://formsubmit.co/Tobycantonese@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Untouched — new reservation">
+      <input type="hidden" name="_subject" value="untouched. — new reservation">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <fieldset class="vols">
+        <legend><span class="en">Which (choose any)</span><span class="zh">哪幾張（可多選）</span></legend>
+        <label class="opt"><input type="checkbox" name="ep" value="@Avondale Ave"><span><b>@Avondale Ave</b></span></label>
+        <label class="opt"><input type="checkbox" name="ep" value="FLOW"><span><b>FLOW</b></span></label>
+        <label class="opt"><input type="checkbox" name="ep" value="Room Live"><span><b>Room Live</b></span></label>
+      </fieldset>
       <fieldset>
         <legend><span class="en">Format</span><span class="zh">格式</span></legend>
-        <label class="opt"><input type="radio" name="format" value="Vinyl LP" required><span><b class="en">Vinyl LP</b><b class="zh">黑膠 LP</b><small>12″</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="Vinyl LP" required><span><b class="en">Vinyl</b><b class="zh">黑膠</b><small class="en">10″ · 45 rpm</small><small class="zh">10 吋 · 45 轉</small></span></label>
         <label class="opt"><input type="radio" name="format" value="CD"><span><b>CD</b><small class="en">Digipak</small><small class="zh">紙盒裝</small></span></label>
-        <label class="opt"><input type="radio" name="format" value="Vinyl + CD"><span><b class="en">Both</b><b class="zh">兩者</b><small>LP + CD</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="Vinyl + CD"><span><b class="en">Both</b><b class="zh">兩者</b><small>Vinyl + CD</small></span></label>
       </fieldset>
       <div class="two">
         <label><span class="en">Name</span><span class="zh">姓名</span><input type="text" name="name" required autocomplete="name"></label>
@@ -113,7 +120,7 @@ body.zh .en,body:not(.zh) .zh{display:none}
   l.onclick=function(){set(!b.classList.contains('zh'))};
   var f=document.getElementById('f'),m=document.getElementById('msg'),zh=function(){return b.classList.contains('zh')};
   f.addEventListener('submit',function(e){
-    e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;m.className='msg';m.textContent='';
+    e.preventDefault();if(!f.querySelector('input[name=ep]:checked')){m.className='msg err';m.textContent=zh()?'請至少選一張。':'Choose at least one EP.';return}var btn=f.querySelector('button');btn.disabled=true;m.className='msg';m.textContent='';
     fetch('https://formsubmit.co/ajax/Tobycantonese@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0})})
       .then(function(){f.reset();m.textContent=zh()?'已收到，謝謝。壓片確定後會以電郵通知你。':'Reserved — thank you. I’ll email you when the pressing is confirmed.'})
