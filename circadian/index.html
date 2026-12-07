@@ -450,6 +450,8 @@
   /* the column centres on the clock behind it */
   body:not(.on) .moment{margin-top:.4rem}
   body:not(.on) .init-btn{margin-top:0}
+  /* wide screens: more air between the name and the hour */
+  @media(min-width:701px){body:not(.on) .moment{margin-top:clamp(3rem,9vh,6rem)}body:not(.on) .moment::before{top:-.4rem}}
 </style>
 </head>
 <body>
