@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untouched · Room Live with Bella — Reserve vinyl or CD</title>
+<meta name="description" content="Untouched: upright piano and drums, recorded live to a phone in one room. Reserve a vinyl LP or CD. No payment now.">
+<meta property="og:title" content="Untouched · Room Live with Bella">
+<meta property="og:description" content="Reserve a vinyl LP or CD. No payment now.">
+<meta property="og:image" content="https://oceanmountainlai.art/covers/room-live-bella.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--ink:#ece8df;--mute:#8e948e;--rule:#252a31;--acc:#8fe3d2;--warm:#e5b49c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+a{color:inherit}
+.top{position:fixed;inset:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) auto max(14px,env(safe-area-inset-left));display:flex;justify-content:space-between;z-index:5;pointer-events:none}
+.top>*{pointer-events:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:rgba(11,13,18,.92);color:var(--ink);display:grid;place-items:center;text-decoration:none;font:500 13px/1 "Space Grotesk",sans-serif;cursor:pointer}
+.top>*:hover{border-color:var(--mute)}
+main{max-width:1080px;margin:0 auto;padding:clamp(80px,12vh,130px) max(6vw,20px) 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
+.cover{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.k{font:500 11px/1 "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+h1{font:300 clamp(48px,7vw,86px)/1 Fraunces,Georgia,serif;margin:.35em 0 .1em}
+.by{color:var(--mute);margin:0}
+.about{font:italic 300 clamp(19px,1.9vw,23px)/1.45 Fraunces,Georgia,serif;margin:28px 0 0;max-width:34ch}
+.listen{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:.4em;min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:20px;text-decoration:none;font-size:14px}
+.chip:hover{border-color:var(--mute)}
+.note{margin:36px 0 0;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--mute);font-size:14px}
+.note b{color:var(--ink);font-weight:500}
+form{margin-top:30px;display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+legend,label>span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--rule);border-radius:4px;cursor:pointer;min-height:76px}
+.opt b{font:300 22px/1.1 Fraunces,serif}.opt small{color:var(--mute)}
+.opt input:checked+span{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.opt input:focus-visible+span{outline:2px solid var(--warm);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;font:16px "Space Grotesk",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:8px 0;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--acc)}
+textarea{resize:vertical;min-height:44px}
+button[type=submit]{justify-self:start;min-height:48px;padding:0 28px;border-radius:24px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px "Space Grotesk",sans-serif;cursor:pointer}
+button[type=submit]:disabled{opacity:.5;cursor:wait}
+.msg{min-height:1.6em;color:var(--acc);margin:0}
+.msg.err{color:var(--warm)}
+.fine{color:var(--mute);font-size:13px;margin:0}
+.hp{position:absolute;left:-9999px}
+body.zh .en,body:not(.zh) .zh{display:none}
+@media(max-width:760px){main{grid-template-columns:1fr;padding-top:76px}.cover{max-width:420px}fieldset{grid-template-columns:1fr}.opt span{min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/" aria-label="Home">←</a><button id="lang" type="button" aria-label="中文 / English">繁</button></div>
+<main>
+  <div>
+    <img class="cover" src="/covers/room-live-bella.webp" alt="Untouched cover" width="600" height="600">
+    <div class="listen">
+      <a class="chip" href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener"><span class="en">Listen · i</span><span class="zh">試聽 · i</span> ↗</a>
+      <a class="chip" href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener"><span class="en">Listen · ii</span><span class="zh">試聽 · ii</span> ↗</a>
+    </div>
+  </div>
+  <div>
+    <div class="k"><span class="en">Reserve · Vinyl &amp; CD</span><span class="zh">預訂 · 黑膠與 CD</span></div>
+    <h1>Untouched</h1>
+    <p class="by"><span class="en">Toby Hysan with Bella · Room Live, 12.2026</span><span class="zh">Toby Hysan 與 Bella · 現場房間錄音，2026.12</span></p>
+    <p class="about"><span class="en">A broken upright piano and a drum kit, one room, one phone on the floor. Free, and left as it was.</span><span class="zh">一台壞掉的直立鋼琴、一套鼓、一個房間、地上一部手機。自由即興，保留原樣。</span></p>
+
+    <p class="note"><span class="en"><b>No payment now.</b> This holds a copy for you. When the pressing is confirmed I'll email you a link to pay and choose shipping. You can change or cancel any time before that.</span><span class="zh"><b>現在無需付款。</b>此表單只為你保留一份。壓片確定後，我會以電郵寄上付款與運送連結；在此之前可隨時更改或取消。</span></p>
+
+    <form id="f" action="https://formsubmit.co/Tobycantonese@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Untouched — new reservation">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <fieldset>
+        <legend><span class="en">Format</span><span class="zh">格式</span></legend>
+        <label class="opt"><input type="radio" name="format" value="Vinyl LP" required><span><b class="en">Vinyl LP</b><b class="zh">黑膠 LP</b><small>12″</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="CD"><span><b>CD</b><small class="en">Digipak</small><small class="zh">紙盒裝</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="Vinyl + CD"><span><b class="en">Both</b><b class="zh">兩者</b><small>LP + CD</small></span></label>
+      </fieldset>
+      <div class="two">
+        <label><span class="en">Name</span><span class="zh">姓名</span><input type="text" name="name" required autocomplete="name"></label>
+        <label><span class="en">Email</span><span class="zh">電郵</span><input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <div class="two">
+        <label><span class="en">Copies</span><span class="zh">數量</span><input type="number" name="copies" min="1" max="10" value="1" required inputmode="numeric"></label>
+        <label><span class="en">City, country</span><span class="zh">城市、國家</span><input type="text" name="location" required autocomplete="address-level2"></label>
+      </div>
+      <label><span class="en">Note (optional)</span><span class="zh">留言（選填）</span><textarea name="note" rows="2"></textarea></label>
+      <button type="submit"><span class="en">Reserve my copy</span><span class="zh">保留我的一份</span></button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="fine"><span class="en">Your details are only used for this release.</span><span class="zh">資料只用於此發行。</span></p>
+    </form>
+  </div>
+</main>
+<script>
+(function(){
+  var b=document.body,l=document.getElementById('lang');
+  function set(z){b.classList.toggle('zh',z);document.documentElement.lang=z?'zh-Hant':'en';l.textContent=z?'EN':'繁';try{localStorage.setItem('lang',z?'zh':'en')}catch(e){}}
+  var saved;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved?saved==='zh':/^zh/i.test(navigator.language||''));
+  l.onclick=function(){set(!b.classList.contains('zh'))};
+  var f=document.getElementById('f'),m=document.getElementById('msg'),zh=function(){return b.classList.contains('zh')};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;m.className='msg';m.textContent='';
+    fetch('https://formsubmit.co/ajax/Tobycantonese@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0})})
+      .then(function(){f.reset();m.textContent=zh()?'已收到，謝謝。壓片確定後會以電郵通知你。':'Reserved — thank you. I’ll email you when the pressing is confirmed.'})
+      .catch(function(){m.className='msg err';m.textContent=zh()?'未能送出，請稍後再試，或電郵 Tobycantonese@gmail.com。':'That didn’t go through. Try again, or email Tobycantonese@gmail.com.'})
+      .then(function(){btn.disabled=false});
+  });
+})();
+</script>
+</body>
+</html>
