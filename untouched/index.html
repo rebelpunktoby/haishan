@@ -28,17 +28,18 @@ h1{font:300 clamp(48px,7vw,86px)/1 Fraunces,Georgia,serif;margin:.35em 0 .1em}
 .listen{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .chip{display:inline-flex;align-items:center;gap:.4em;min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:20px;text-decoration:none;font-size:14px}
 .chip:hover{border-color:var(--mute)}
-.tl{margin:28px 0 0;counter-reset:n}
-.tl-room{margin:18px 0 4px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.tl{margin:28px 0 0}
+.tl-room{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
 .tl-room:first-child{margin-top:0}
+.tl-vol{font:300 15px/1 Fraunces,serif;letter-spacing:0;color:var(--mute);min-width:2.2em}
+.tl-tot{margin-left:auto;color:var(--mute);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .tl ol{margin:0;padding:0;list-style:none}
-.tl li{counter-increment:n;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.tl li::before{content:counter(n,decimal-leading-zero);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.tl a{font:300 19px/1.25 Fraunces,serif;text-decoration:none}
+.tl li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 6.2em;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.tl-pos{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.tl a,.tl .tl-name{font:300 18px/1.25 Fraunces,serif;text-decoration:none}
 .tl a:hover{color:var(--acc)}
-.tl .tl-name{font:300 19px/1.25 Fraunces,serif}
-.tl-side{margin:10px 0 0;padding-left:calc(2.2em + 12px);font-size:12px;letter-spacing:.08em;color:var(--mute)}
-.tl time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.tl-len,.tl time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:420px){.tl li{grid-template-columns:2em minmax(0,1fr) auto;row-gap:0}.tl time{grid-column:2;text-align:left;font-size:12px}}
 .note{margin:0;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--mute);font-size:14px}
 .note b{color:var(--ink);font-weight:500}
 form{margin-top:30px;display:grid;gap:18px}
@@ -75,32 +76,29 @@ body.zh .en,body:not(.zh) .zh{display:none}
   <div>
     <div class="k"><span class="en">Reserve · Vinyl &amp; CD · Summer 2027</span><span class="zh">預訂 · 黑膠與 CD · 2027 夏</span></div>
     <h1>untouched.</h1>
-    <p class="by"><span class="en">OceanMountain · an EP series in three rooms</span><span class="zh">OceanMountain · 三個房間的 EP 系列</span></p>
+    <p class="by"><span class="en">OceanMountain · three records, three rooms</span><span class="zh">OceanMountain · 三張唱片，三個房間</span></p>
     <p class="about"><span class="en">@Avondale Ave, FLOW and Room Live. Three rooms, played live and left as they were.</span><span class="zh">@Avondale Ave、FLOW、Room Live。三個房間，現場演奏，保留原樣。</span></p>
 
 
     <div class="tl">
-      <p class="tl-room">@Avondale Ave</p>
+      <p class="tl-room"><span class="tl-vol">I</span>@Avondale Ave<span class="tl-tot">35:36</span></p>
       <ol>
-        <li value="1"><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">Avondale Ave 9</a><time>05.2025</time></li>
-        <li value="2"><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">Avondale Ave 4</a><time>05.2025</time></li>
-        <li value="3"><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">Avondale Ave 5</a><time>05.2025</time></li>
-        <li value="4"><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">ocean (draft)</a><time>05.2025</time></li>
+        <li><span class="tl-pos">A1</span><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">Avondale Ave 9</a><span class="tl-len">3:11</span><time>05.2025</time></li>
+        <li><span class="tl-pos">A2</span><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">Avondale Ave 4</a><span class="tl-len">12:45</span><time>05.2025</time></li>
+        <li><span class="tl-pos">B1</span><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">Avondale Ave 5</a><span class="tl-len">17:13</span><time>05.2025</time></li>
+        <li><span class="tl-pos">B2</span><a href="https://oceanmountain.bandcamp.com/album/untouched-avondale-ave" target="_blank" rel="noopener">ocean (draft)</a><span class="tl-len">2:27</span><time>05.2025</time></li>
       </ol>
-      <p class="tl-room">FLOW</p>
+      <p class="tl-room"><span class="tl-vol">II</span>FLOW<span class="tl-tot">34:00</span></p>
       <ol>
-        <li value="5"><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener">FLOW</a><time>04.03.2026</time></li>
+        <li><span class="tl-pos">A1</span><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener">FLOW · part one</a><span class="tl-len">≈17:00</span><time>04.03.2026</time></li>
+        <li><span class="tl-pos">B1</span><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener">FLOW · part two</a><span class="tl-len">≈17:00</span><time>04.03.2026</time></li>
       </ol>
-      <p class="tl-room">Room Live</p>
-      <p class="tl-side">Side A · <span class="en">with Bella</span><span class="zh">與 Bella</span></p>
+      <p class="tl-room"><span class="tl-vol">III</span>Room Live<span class="tl-tot">47:00</span></p>
       <ol>
-        <li><a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener">i</a><time>04.12.2026</time></li>
-        <li><a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener">ii</a><time>04.12.2026</time></li>
-      </ol>
-      <p class="tl-side">Side B · <span class="en">with Elsa Nilsson</span><span class="zh">與 Elsa Nilsson</span></p>
-      <ol>
-        <li><a href="https://on.soundcloud.com/ZVRYnaE3raApNMQku0" target="_blank" rel="noopener">i</a><time>12.2026</time></li>
-        <li><span class="tl-name">ii</span><time>12.2026</time></li>
+        <li><span class="tl-pos">A1</span><a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener">i · with Bella</a><span class="tl-len">24:38</span><time>04.12.2026</time></li>
+        <li><span class="tl-pos">B1</span><a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener">ii · with Bella</a><span class="tl-len">9:15</span><time>04.12.2026</time></li>
+        <li><span class="tl-pos">B2</span><a href="https://on.soundcloud.com/ZVRYnaE3raApNMQku0" target="_blank" rel="noopener">i · with Elsa Nilsson</a><span class="tl-len">6:34</span><time>12.2026</time></li>
+        <li><span class="tl-pos">B3</span><span class="tl-name">ii · with Elsa Nilsson</span><span class="tl-len">6:35</span><time>12.2026</time></li>
       </ol>
     </div>
     <p class="note"><span class="en"><b>No payment now.</b> Out Summer 2027. Reserve now; when it's ready you'll get an email with the payment page.</span><span class="zh"><b>現在無需付款。</b>2027 夏發行。現在預訂；準備好時會以電郵寄上付款頁面。</span></p>
@@ -115,8 +113,8 @@ body.zh .en,body:not(.zh) .zh{display:none}
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
       <fieldset>
         <legend><span class="en">Format</span><span class="zh">格式</span></legend>
-        <label class="opt"><input type="radio" name="format" value="Vinyl 10in" required><span><b class="en">Vinyl</b><b class="zh">黑膠</b><small class="en">10″ · 45 rpm</small><small class="zh">10 吋 · 45 轉</small></span></label>
-        <label class="opt"><input type="radio" name="format" value="CD"><span><b>CD</b><small class="en">Digipak</small><small class="zh">紙盒裝</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="Vinyl 12in x3" required><span><b class="en">Vinyl</b><b class="zh">黑膠</b><small class="en">12″ · 33⅓ · ×3</small><small class="zh">12 吋 · 33⅓ 轉 · 三張</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="CD"><span><b>CD</b><small class="en">Digipak · ×3</small><small class="zh">紙盒裝 · 三張</small></span></label>
         <label class="opt"><input type="radio" name="format" value="Vinyl + CD"><span><b class="en">Both</b><b class="zh">兩者</b><small>Vinyl + CD</small></span></label>
       </fieldset>
       <div class="two">
