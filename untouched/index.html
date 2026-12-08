@@ -4,34 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>untouched. — Vinyl &amp; CD, Summer 2027 · OceanMountain</title>
-<meta name="description" content="untouched.: @Avondale Ave, FLOW and Room Live, an EP series recorded live and left as it was. Vinyl and CD, Summer 2027. No payment now.">
+<meta name="description" content="untouched. by OceanMountain: four records, four rooms, played live and left as they were. Reserve the vinyl or CD set for Summer 2027. No payment now.">
 <meta property="og:title" content="untouched. · OceanMountain">
-<meta property="og:description" content="Vinyl &amp; CD, Summer 2027. No payment now.">
+<meta property="og:description" content="Four records, four rooms. Vinyl &amp; CD, Summer 2027. Reserve now, no payment yet.">
 <meta property="og:image" content="https://oceanmountainlai.art/covers/untouched.webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d12;--ink:#ece8df;--mute:#8e948e;--rule:#252a31;--acc:#8fe3d2;--warm:#e5b49c}
+:root{--bg:#0b0d12;--ink:#ece8df;--mute:#8e948e;--rule:#252a31;--acc:#8fe3d2;--warm:#e5b49c;--sun:#e8d47a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(900px 700px at 22% 0,rgba(232,212,122,.08),transparent 70%),radial-gradient(900px 700px at 90% 100%,rgba(143,227,210,.06),transparent 70%),var(--bg);min-height:100vh;color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
 a{color:inherit}
 .top{position:fixed;inset:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) auto max(14px,env(safe-area-inset-left));display:flex;justify-content:space-between;z-index:5;pointer-events:none}
 .top>*{pointer-events:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:rgba(11,13,18,.92);color:var(--ink);display:grid;place-items:center;text-decoration:none;font:500 13px/1 "Space Grotesk",sans-serif;cursor:pointer}
 .top>*:hover{border-color:var(--mute)}
 main{max-width:1080px;margin:0 auto;padding:clamp(80px,12vh,130px) max(6vw,20px) 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
-.cover{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.cover{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;box-shadow:0 24px 70px -30px rgba(232,212,122,.35)}
 .k{font:500 11px/1 "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
 h1{font:300 clamp(48px,7vw,86px)/1 Fraunces,Georgia,serif;margin:.35em 0 .1em}
 .by{color:var(--mute);margin:0}
+h1 .dot{color:var(--sun)}
 .about{font:italic 300 clamp(19px,1.9vw,23px)/1.45 Fraunces,Georgia,serif;margin:28px 0 0;max-width:34ch}
-.listen{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:.4em;min-height:40px;padding:0 16px;border:1px solid var(--rule);border-radius:20px;text-decoration:none;font-size:14px}
-.chip:hover{border-color:var(--mute)}
 .tl{margin:28px 0 0}
 .tl-room{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
 .tl-room:first-child{margin-top:0}
-.tl-vol{font:300 15px/1 Fraunces,serif;letter-spacing:0;color:var(--mute);min-width:2.2em}
+.tl-vol{font:300 15px/1 Fraunces,serif;letter-spacing:0;color:var(--sun);min-width:2.2em}
 .tl-tot{margin-left:auto;color:var(--mute);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .tl ol{margin:0;padding:0;list-style:none}
 .tl li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 6.2em;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
@@ -41,21 +39,23 @@ h1{font:300 clamp(48px,7vw,86px)/1 Fraunces,Georgia,serif;margin:.35em 0 .1em}
 .tl-len,.tl time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
 @media(max-width:420px){.tl li{grid-template-columns:2em minmax(0,1fr) auto;row-gap:0}.tl time{grid-column:2;text-align:left;font-size:12px}}
 .note{margin:0;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--mute);font-size:14px}
-.note b{color:var(--ink);font-weight:500}
+.note b{color:var(--sun);font-weight:500}
 form{margin-top:30px;display:grid;gap:18px}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 legend,label>span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .opt input{position:absolute;opacity:0}
 .opt span{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--rule);border-radius:4px;cursor:pointer;min-height:76px}
 .opt b{font:300 22px/1.1 Fraunces,serif}.opt small{color:var(--mute)}
-.vols .opt span{min-height:0;padding:12px 14px}.vols .opt b{font-size:18px}
-.opt input:checked+span{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.opt input:checked+span{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun);background:rgba(232,212,122,.06)}
+.opt input:checked+span b{color:var(--sun)}
+.opt span:hover{border-color:var(--mute)}
 .opt input:focus-visible+span{outline:2px solid var(--warm);outline-offset:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 input[type=text],input[type=email],input[type=number],textarea{width:100%;font:16px "Space Grotesk",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:8px 0;border-radius:0}
 input:focus,textarea:focus{outline:none;border-bottom-color:var(--acc)}
 textarea{resize:vertical;min-height:44px}
 button[type=submit]{justify-self:start;min-height:48px;padding:0 28px;border-radius:24px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px "Space Grotesk",sans-serif;cursor:pointer}
+button[type=submit]:hover{background:var(--sun);border-color:var(--sun)}
 button[type=submit]:disabled{opacity:.5;cursor:wait}
 .msg{min-height:1.6em;color:var(--acc);margin:0}
 .msg.err{color:var(--warm)}
@@ -71,15 +71,12 @@ body.zh .en,body:not(.zh) .zh{display:none}
 <main>
   <div>
     <img class="cover" src="/covers/untouched.webp" alt="untouched. cover" width="1000" height="1000">
-
   </div>
   <div>
     <div class="k"><span class="en">Reserve · Vinyl &amp; CD · Summer 2027</span><span class="zh">預訂 · 黑膠與 CD · 2027 夏</span></div>
-    <h1>untouched.</h1>
+    <h1>untouched<span class="dot">.</span></h1>
     <p class="by"><span class="en">OceanMountain · four records, four rooms</span><span class="zh">OceanMountain · 四張唱片，四個房間</span></p>
     <p class="about"><span class="en">@Avondale Ave, FLOW, Room Live and an acoustic room with Eric Leo. Played live and left as they were.</span><span class="zh">@Avondale Ave、FLOW、Room Live，以及與 Eric Leo 的原聲房間。現場演奏，保留原樣。</span></p>
-
-
     <div class="tl">
       <p class="tl-room"><span class="tl-vol">I</span>@Avondale Ave<span class="tl-tot">35:36</span></p>
       <ol>
@@ -93,7 +90,7 @@ body.zh .en,body:not(.zh) .zh{display:none}
         <li><span class="tl-pos">A1</span><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener">FLOW · part one</a><span class="tl-len">≈17:00</span><time>04.03.2026</time></li>
         <li><span class="tl-pos">B1</span><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener">FLOW · part two</a><span class="tl-len">≈17:00</span><time>04.03.2026</time></li>
       </ol>
-      <p class="tl-room"><span class="tl-vol">III</span>Room Live<span class="tl-tot">47:00</span></p>
+      <p class="tl-room"><span class="tl-vol">III</span>Room Live<span class="tl-tot">47:02</span></p>
       <ol>
         <li><span class="tl-pos">A1</span><a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener">i · with Bella</a><span class="tl-len">24:38</span><time>04.12.2026</time></li>
         <li><span class="tl-pos">B1</span><a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener">ii · with Bella</a><span class="tl-len">9:15</span><time>04.12.2026</time></li>
@@ -105,31 +102,31 @@ body.zh .en,body:not(.zh) .zh{display:none}
         <li><span class="tl-pos">A/B</span><span class="tl-name"><span class="en">Tracklist soon</span><span class="zh">曲目稍後公佈</span></span><span class="tl-len"></span><time></time></li>
       </ol>
     </div>
-    <p class="note"><span class="en"><b>No payment now.</b> Out Summer 2027. Reserve now; when it's ready you'll get an email with the payment page.</span><span class="zh"><b>現在無需付款。</b>2027 夏發行。現在預訂；準備好時會以電郵寄上付款頁面。</span></p>
+    <p class="note"><span class="en"><b>No payment now.</b> Reserve the full set of four. When it's ready, you'll get an email with the payment page.</span><span class="zh"><b>現在無需付款。</b>預訂四張一套。準備好時，會以電郵寄上付款頁面。</span></p>
 
     <form id="f" action="https://formsubmit.co/Tobycantonese@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="untouched. — new reservation">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_autoresponse" value="Thank you for reserving untouched. by OceanMountain (vinyl / CD, Summer 2027). Nothing to pay now. When it's ready, you'll get an email with the payment page. To change or cancel, just reply to this email. — Toby
+      <input type="hidden" name="_autoresponse" value="Thank you for reserving untouched. by OceanMountain, the set of four records (vinyl / CD, Summer 2027). Nothing to pay now. When it's ready, you'll get an email with the payment page. To change or cancel, just reply to this email. — Toby
 
-謝謝預訂 OceanMountain《untouched.》（黑膠 / CD，2027 夏）。現在無需付款，準備好時會以電郵寄上付款頁面。如需更改或取消，直接回覆此電郵即可。">
+謝謝預訂 OceanMountain《untouched.》四張一套（黑膠 / CD，2027 夏）。現在無需付款，準備好時會以電郵寄上付款頁面。如需更改或取消，直接回覆此電郵即可。">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
       <fieldset>
         <legend><span class="en">Format</span><span class="zh">格式</span></legend>
-        <label class="opt"><input type="radio" name="format" value="Vinyl 12in x4" required><span><b class="en">Vinyl</b><b class="zh">黑膠</b><small class="en">12″ · 33⅓ · ×4</small><small class="zh">12 吋 · 33⅓ 轉 · 四張</small></span></label>
-        <label class="opt"><input type="radio" name="format" value="CD"><span><b>CD</b><small class="en">Digipak · ×4</small><small class="zh">紙盒裝 · 四張</small></span></label>
-        <label class="opt"><input type="radio" name="format" value="Vinyl + CD"><span><b class="en">Both</b><b class="zh">兩者</b><small>Vinyl + CD</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="Vinyl set (4 x 12in)" required><span><b class="en">Vinyl</b><b class="zh">黑膠</b><small class="en">4 × 12″ · 33⅓</small><small class="zh">四張 12 吋 · 33⅓ 轉</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="CD set (4 x CD)"><span><b>CD</b><small class="en">4 × CD · Digipak</small><small class="zh">四張 CD · 紙盒裝</small></span></label>
+        <label class="opt"><input type="radio" name="format" value="Vinyl + CD sets"><span><b class="en">Both</b><b class="zh">兩者</b><small class="en">Vinyl + CD sets</small><small class="zh">黑膠與 CD 各一套</small></span></label>
       </fieldset>
       <div class="two">
         <label><span class="en">Name</span><span class="zh">姓名</span><input type="text" name="name" required autocomplete="name"></label>
         <label><span class="en">Email</span><span class="zh">電郵</span><input type="email" name="email" required autocomplete="email"></label>
       </div>
       <div class="two">
-        <label><span class="en">Copies</span><span class="zh">數量</span><input type="number" name="copies" min="1" max="10" value="1" required inputmode="numeric"></label>
+        <label><span class="en">Sets</span><span class="zh">套數</span><input type="number" name="sets" min="1" max="10" value="1" required inputmode="numeric"></label>
         <label><span class="en">City, country</span><span class="zh">城市、國家</span><input type="text" name="location" required autocomplete="address-level2"></label>
       </div>
-      <button type="submit"><span class="en">Reserve my copy</span><span class="zh">預訂我的一份</span></button>
+      <button type="submit"><span class="en">Reserve my set</span><span class="zh">預訂我的一套</span></button>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <p class="fine"><span class="en">Your details are only used for this release.</span><span class="zh">資料只用於此發行。</span></p>
     </form>
