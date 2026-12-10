@@ -2,7 +2,7 @@
 // The core (engine_core.js) stays the truth. engine_v3.js surrounds it with one breath,
 // a room that follows the sun, texture and an environment. This file reads the clock and
 // the sky, feeds the stage, and draws the page.
-import { OceanMountainV3, DEFAULTS, ICHING, SEASON_OCT, leanOf, defaultWeather } from "./engine_v3.js?v=3";
+import { OceanMountainV3, DEFAULTS, ICHING, SEASON_OCT, leanOf, defaultWeather } from "./engine_v3.js?v=4";
 import { GRAMMAR } from "./env.js?v=1";
 import { sunLongitude, moonLongitude, moonPhase, sunTimes, solarHours, jieqiIndexOf, zodiacOf, DEFAULT_PLACE } from "./sky.js?v=1";
 

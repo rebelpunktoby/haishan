@@ -115,11 +115,34 @@ export class OceanMountainV3 {
     this.send.connect(this.pre); this.pre.connect(this.convA); this.pre.connect(this.convB);
     this.convA.connect(this.convAg); this.convB.connect(this.convBg); this.convAg.connect(this.wet); this.convBg.connect(this.wet);
     this.dry.connect(this.roomSum); this.wet.connect(this.roomSum);
-    this.roomSum.connect(ceiling); ceiling.connect(ceiling2); ceiling2.connect(limiter); limiter.connect(trim); trim.connect(guard);
+    // mix v5: centre everything below ~120 Hz (a 2nd-order crossover with the high side inverted sums flat), let the low A's 2nd and 3rd harmonics carry its pitch on small speakers, then leave real headroom before the limiter
+    const xLo = ctx.createBiquadFilter(); xLo.type = "lowpass"; xLo.frequency.value = 120; xLo.Q.value = 0.5;
+    const xHi = ctx.createBiquadFilter(); xHi.type = "highpass"; xHi.frequency.value = 120; xHi.Q.value = 0.5;
+    const xInv = ctx.createGain(); xInv.gain.value = -1;
+    const monoSplit = ctx.createChannelSplitter(2), monoL = ctx.createGain(), monoR = ctx.createGain(), monoMerge = ctx.createChannelMerger(2), monoSum = ctx.createGain();
+    monoL.gain.value = 0.5; monoR.gain.value = 0.5;
+    const harm = ctx.createWaveShaper(); harm.curve = (() => { const n = 1024, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; c[i] = Math.tanh(x * 4) - x * 0.6; } return c; })(); harm.oversample = "2x";
+    const harmHp = ctx.createBiquadFilter(); harmHp.type = "highpass"; harmHp.frequency.value = 100; harmHp.Q.value = 0.6;
+    const harmLp = ctx.createBiquadFilter(); harmLp.type = "lowpass"; harmLp.frequency.value = 420; harmLp.Q.value = 0.6;
+    const harmGain = ctx.createGain(); harmGain.gain.value = 0.2;
+    const headroom = this.headroom = ctx.createGain(); headroom.gain.value = 0.2;    // ≈ −14 dB: the core runs hot; with this the limiter only catches emergencies
+    ceiling2.connect(xLo); ceiling2.connect(xHi); xHi.connect(xInv); xInv.connect(headroom);
+    xLo.connect(monoSplit); monoSplit.connect(monoL, 0); monoSplit.connect(monoR, 1); monoL.connect(monoSum); monoR.connect(monoSum);
+    monoSum.connect(monoMerge, 0, 0); monoSum.connect(monoMerge, 0, 1); monoMerge.connect(headroom);
+    monoSum.connect(harm); harm.connect(harmHp); harmHp.connect(harmLp); harmLp.connect(harmGain); harmGain.connect(monoMerge, 0, 0); harmGain.connect(monoMerge, 0, 1);
+    this.roomSum.connect(ceiling); ceiling.connect(ceiling2); headroom.connect(limiter); limiter.connect(trim); trim.connect(guard);
     this.output = guard;
 
     this.buildTexture();
-    this.env = new Environment(ctx, this.sum, { seed: this.seed + 17 });
+    this.env = new Environment(ctx, this.breathGain, { seed: this.seed + 17 });   // mix v5: the place is heard in its own light, not behind the tone filter
+    // mix v5: breath-air, a soft band of air (≈2–8 kHz) that rises on each inhale: the breath moving air, made audible
+    { const n = ctx.sampleRate * 4, buf = ctx.createBuffer(2, n, ctx.sampleRate), r = rng(this.seed + 99);
+      for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = r() * 2 - 1; }
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1900; hp.Q.value = 0.5;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 7600; lp.Q.value = 0.5;
+      this.breathAir = ctx.createGain(); this.breathAir.gain.value = 0;
+      src.connect(hp); hp.connect(lp); lp.connect(this.breathAir); this.breathAir.connect(this.breathGain); src.start(); }
     // v4: the room as the instrument — harmonic-series modes rung by the breath's air (see room.js)
     this.room = new Room(ctx, this.sum, { seed: this.seed, sympathySource: core.output });
     this.room.tune(this.moment.hour, this.moment.month, SEASON_OCT[this.moment.month] ?? 1);
@@ -265,9 +288,9 @@ export class OceanMountainV3 {
     const lean = b.lean, core = this.core, rb = this.roomBase;
     // level: rises through the inhale, settles through the exhale (±1.3 dB), a shade lower when resting
     this.breathGain.gain.setTargetAtTime(b.rest ? 0.86 : 1.0, b.t0, b.inhale / 2.6);
-    this.breathGain.gain.setTargetAtTime(b.rest ? 0.62 : 0.78, b.t2, b.exhale / 2.4);
+    this.breathGain.gain.setTargetAtTime(b.rest ? 0.62 : 0.78 - 0.2 * lean.day, b.t2, b.exhale / 2.4);   // mix v5: by day the exhale settles further, so the day breathes too
     // the core's own tide and swell ride the same breath (never to zero)
-    core.voices.forEach(v => { [v.breathGain.gain, v.breathGainR.gain].forEach(g => { g.setTargetAtTime(1.0, b.t0, b.inhale / 2.4); g.setTargetAtTime(0.82, b.t2, b.exhale / 2.2); }); });
+    core.voices.forEach(v => { [v.breathGain.gain, v.breathGainR.gain].forEach(g => { g.setTargetAtTime(1.0, b.t0, b.inhale / 2.4); g.setTargetAtTime(0.82 - 0.12 * lean.day, b.t2, b.exhale / 2.2); }); });
     core.swell.gain.setTargetAtTime(1.0, b.t0, b.inhale / 2.2); core.swell.gain.setTargetAtTime(lean.swellFloor, b.t2, b.exhale / 2.0);
     // light: opens on the inhale, closes on the exhale; brightness from the weather hook
     const c = this.cutoff * (0.85 + 0.3 * b.weather.brightness);
@@ -276,6 +299,7 @@ export class OceanMountainV3 {
     this.send.gain.setTargetAtTime(rb.send * 1.25, b.t0, b.inhale / 2.5); this.send.gain.setTargetAtTime(rb.send * 0.85, b.t2, b.exhale / 2.5);
     this.wet.gain.setTargetAtTime(rb.wet * 0.9, b.t0, b.inhale / 2.5); this.wet.gain.setTargetAtTime(rb.wet * 1.15, b.t2, b.exhale / 2.0);
     this.air.gain.setTargetAtTime(lean.airLevel * 1.6, b.t0, b.inhale / 2); this.air.gain.setTargetAtTime(lean.airLevel * 0.5, b.t2, b.exhale / 2);
+    { const a = (b.rest ? 0.4 : 1) * (lean.night ? 0.044 : 0.032); this.breathAir.gain.setTargetAtTime(a, b.t0, b.inhale / 2.4); this.breathAir.gain.setTargetAtTime(a * 0.12, b.t2, b.exhale / 2.6); }
     // a rest: the core sinks to near silence across the exhale and returns on the next inhale (the room tone stays)
     if (b.rest) {
       this.coreGain.gain.setTargetAtTime(0.18, b.t2, b.exhale / 2.2); this.coreGain.gain.setTargetAtTime(1.0, b.t3, b.inhale / 2.0);
@@ -293,7 +317,7 @@ export class OceanMountainV3 {
   // a knob moved: re-apply the planned breaths that haven't started yet with the new values
   reschedule() {
     const now = this.ctx.currentTime + 0.05, future = this.planned.filter(b => b.t0 > now); if (!future.length) return;
-    [this.breathGain.gain, this.send.gain, this.wet.gain, this.air.gain, this.tilt.frequency].forEach(p => p.cancelScheduledValues(now));
+    [this.breathGain.gain, this.send.gain, this.wet.gain, this.air.gain, this.breathAir.gain, this.tilt.frequency].forEach(p => p.cancelScheduledValues(now));
     future.forEach(b => this.applyBreath(b));
   }
 }
