@@ -546,6 +546,16 @@
   @media(min-width:701px){.veil-line .flow > span:nth-child(3){letter-spacing:1.9em;text-indent:1.9em;font-size:clamp(1.1rem,.7rem + .9vw,1.45rem)}}
   @media(min-width:1100px){.veil-line .flow > span:nth-child(3){letter-spacing:2.35em;text-indent:2.35em}}
   @media(max-width:360px){.veil-line .flow > span:nth-child(3){letter-spacing:.95em;text-indent:.95em;font-size:.92rem}}
+  /* 時辰 | 節氣: one identical setting so both sit on the same line; smaller, with more air between the characters and around the block */
+  .moment #moHour,.moment #moTerm{font-size:clamp(.92rem,.86rem + .3vw,1.06rem)!important;line-height:1!important;letter-spacing:.62em!important;padding:0 0 .38em!important;margin-top:0!important;margin-bottom:0!important;align-self:end!important;vertical-align:baseline}
+  .moment #moHour{margin-right:-.62em!important}
+  .moment #moTerm{margin-right:-.62em!important;margin-left:0!important}
+  .mo-hour::after{left:calc(100% + 1.15rem);top:.05em;height:1em}
+  .moment{column-gap:1.6rem!important}
+  .mo-hour::after{left:calc(100% + 1.6rem)!important}
+  .mo-line{margin:.85rem 0 1rem!important}
+  .mt-t,.mt-d{letter-spacing:.42em!important}
+  .moment .mo-hour::after{left:calc(100% + 1.6rem - .62em)!important}
 </style>
 </head>
 <body>
