@@ -59,8 +59,9 @@ The audit was run against `main` @ `94a5c8d`. The sky checks are numbers compute
 
 ```
 day  = smoothstep(alt, −6.5°, +10°)
-dawn = rising  ? exp(−alt² / (2·5²)) : 0      // the horizon glow is now tied to the sun's height,
-dusk = !rising ? exp(−alt² / (2·5²)) : 0      //   not to sunrise and sunset times (which are null at the poles)
+glow = exp(−(alt + 0.83°)² / (2·10.5²))     // the horizon glow is tied to the sun's height,
+dawn = before solar noon ? glow : 0         //   not to sunrise and sunset times (which are null at the poles)
+dusk = after solar noon  ? glow : 0         // width 10.5° fitted to the main page's dawn (built 13 Dec; first draft said 5°)
 ```
 
 **Why these numbers [M]/[D].** A fit over latitudes 0–60° and solstice/equinox days matches the current sunrise/sunset curve with an **average gap of 0.04**. At ordinary places this is effectively the same sound. The largest gap (0.33) is at 60° N in winter, where the new curve is **darker**, because the sun really is that low. That gap is the honesty, not an error.
@@ -215,6 +216,28 @@ This fits the existing pilot direction (*musical predictability and listener sta
 5. **Trace:** text only, or a voice note too?
 6. **Years as glints:** keep this as the year marker, or find another sign?
 7. **Pilot (T4):** prepare the hidden switch now, or wait?
+8. **Southern hemisphere:** keep the 節氣 as the sun's longitude everywhere (as now), or mirror the season's depth south of the equator?
+9. **Picker:** clock time for listed cities (as built), or sun time only?
+
+---
+
+## Status — run 1 (13 Dec): T0 and T1 built, **committed locally, not pushed**
+
+| Item | Built | Check |
+|---|---|---|
+| B1 seed | `seedFor(at, lat, lon)` in `travel/travel.js`: the seed is the link itself | Two visits to one link → identical breath plan. One minute later → a different plan. |
+| B2 | `env.js` field choice uses the seeded `rng` | — (the manifest is empty today) |
+| B3 virtual clock | The engine asks for the moment per breath through `engine.momentAt(t)`; the first breath is the moment itself; time then flows on the audio clock (pausing pauses the travelled time) | Same as B1 |
+| B4 honest polar | `sunAltitude()` in `sky.js`; `leanOf()` uses `m.alt` only when present | Tromsø 21 Dec noon: day 0.11, dawn 0.98 (old code: day 1.00). Tromsø 21 Jun midnight: day 0.62. Svalbard Dec noon: day 0. |
+| B5 place-day | `sunTimes(…, { placeDay: true })`; plus `dateFromSolar()` and `solarDayOf()` | Guangzhou seen from CDMX late evening → the right day |
+| C1/C3 stubs | `engine.holdRoom`, `engine.momentAt` (unset on the main page) | — |
+| Main page | Only version numbers changed (`engine_v3 ?v=7`, `env ?v=2`, `app_v5 ?v=32`) | Breath plans identical before/after for three test moments; levels identical; no console errors |
+| T1 page | `/circadian/travel/` — picker, link, two-hand wheel, moon shown, EN/繁中, honest sky colour, pause / another moment / copy link | No console errors at 1280×800 and 390×844 |
+
+**Three things that differ from the brief (author to confirm):**
+1. **The picker takes clock time for listed cities** and converts it with the browser's own time-zone history (daylight saving included), because people remember clock time, not sun time. The link still carries solar time, so B6's goal holds. "Where I am" uses the device's zone; a typed latitude/longitude uses sun time. [D]
+2. **Audio is not bit-identical** between two renders of the same seed on the *existing* engine (difference ≈ −100 dB, browser-level). The test is therefore "same breath plan", not "same audio hash". [M]
+3. **The southern hemisphere** hears northern seasons (節氣 follow the sun's longitude: Sydney in June gets summer depth). The main page already does this. Left as is; see open question 8. [T]/[D]
 
 ---
 

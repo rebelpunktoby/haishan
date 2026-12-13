@@ -76,8 +76,11 @@ export const jieqiIndexOf = lambda => Math.floor(norm(lambda - 315) / 15);
 
 // ---- sunrise, sunset, solar noon for a place, on the local calendar day of `date` ----
 // Returns Date objects (null when the sun does not rise or set that day).
-export function sunTimes(date, lat, lon) {
-  const utcMidnight = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()); // local date, as UTC day
+// opts.placeDay: take the calendar day at the place itself (by its longitude) instead of the device's — for a place far from the listener.
+export function sunTimes(date, lat, lon, opts = {}) {
+  const pd = opts.placeDay ? new Date(date.getTime() + lon * 240000) : null;        // 4 min of time per degree
+  const utcMidnight = pd ? Date.UTC(pd.getUTCFullYear(), pd.getUTCMonth(), pd.getUTCDate())
+                         : Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()); // local date, as UTC day
   const noonGuess = new Date(utcMidnight + (720 - 4 * lon) * 60000);               // mean solar noon, UTC
   const { dec, eot } = sunParts(centuries(julianDay(noonGuess)));
   const noonMin = 720 - 4 * lon - eot;                                              // minutes after UTC midnight
@@ -94,6 +97,26 @@ export function solarHours(date, lon) {
   const { eot } = sunParts(centuries(julianDay(date)));
   const utcH = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
   return ((utcH + lon / 15 + eot / 60) % 24 + 24) % 24;
+}
+
+// ---- the sun's height above the horizon, degrees (negative below) ----
+export function sunAltitude(date, lat, lon) {
+  const { dec } = sunParts(centuries(julianDay(date)));
+  const H = 15 * (solarHours(date, lon) - 12);
+  return Math.asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(H)) * R2D;
+}
+
+// ---- the instant when true solar time at a longitude reads Y-M-D h (decimal hours): the inverse of solarHours ----
+export function dateFromSolar(y, mo, d, h, lon) {
+  let t = Date.UTC(y, mo - 1, d) + (h - lon / 15) * 3600000;                       // mean solar time first
+  for (let i = 0; i < 3; i++) t = Date.UTC(y, mo - 1, d) + (h - lon / 15) * 3600000 - sunParts(centuries(julianDay(new Date(t)))).eot * 60000;
+  return new Date(t);
+}
+// the calendar day and solar hour at a place, for an instant
+export function solarDayOf(date, lon) {
+  const h = solarHours(date, lon), eot = sunParts(centuries(julianDay(date))).eot;
+  const p = new Date(date.getTime() + lon * 240000 + eot * 60000);
+  return { y: p.getUTCFullYear(), mo: p.getUTCMonth() + 1, d: p.getUTCDate(), h };
 }
 
 export const DEFAULT_PLACE = Object.freeze({ lat: 19.43, lon: -99.13, en: "Mexico City", zh: "墨西哥城" });

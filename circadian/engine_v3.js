@@ -16,7 +16,7 @@
 // Design choices here are Register 3. The hour, the sun and the season are measured inputs.
 
 import { CircadianEngine } from "./engine_core.js?v=2";
-import { Environment } from "./env.js?v=1";
+import { Environment } from "./env.js?v=2";
 import { Room } from "./room.js?v=3";
 
 // the core's own tables, read-only, so the stage knows what the core is playing
@@ -34,10 +34,13 @@ const smooth = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a
 // m: { hourF, riseH, setH, month, hour, jieqi }  — hourF/riseH/setH in one frame (solar or clock), decimal hours
 export function leanOf(m) {
   const h = ((m.hourF % 24) + 24) % 24, rise = m.riseH ?? 6.5, set = m.setH ?? 18.5;
-  const day = smooth(h, rise - 0.6, rise + 1.2) * (1 - smooth(h, set - 1.2, set + 0.6));
+  // m.alt (optional, degrees): the sun's height. When given (the travel entry), the light follows the sun itself,
+  // not the times of sunrise and sunset, so the polar night and the midnight sun are heard as they are.   R1 input, R3 mapping
+  const byAlt = m.alt != null, glow = byAlt ? Math.exp(-((m.alt + 0.833) ** 2) / (2 * 10.5 ** 2)) : 0;
+  const day = byAlt ? smooth(m.alt, -6.5, 10) : smooth(h, rise - 0.6, rise + 1.2) * (1 - smooth(h, set - 1.2, set + 0.6));
   const noon = 0.5 + 0.5 * Math.cos((h - 13) / 24 * 2 * Math.PI);
   const deep = (h >= 22 || h < 4) ? 1 : 0, night = day < 0.3 ? 1 : 0;
-  const dawn = Math.exp(-((h - rise) ** 2) / (2 * 1.1 ** 2)), dusk = Math.exp(-((h - set) ** 2) / (2 * 1.1 ** 2));
+  const dawn = byAlt ? (h < 12 ? glow : 0) : Math.exp(-((h - rise) ** 2) / (2 * 1.1 ** 2)), dusk = byAlt ? (h >= 12 ? glow : 0) : Math.exp(-((h - set) ** 2) / (2 * 1.1 ** 2));
   return {
     day, noon, deep, night, dawn, dusk,
     breathPeriod: 9 + 7 * (1 - noon),                       // 9 s at full day → 16 s at deep night
@@ -93,6 +96,8 @@ export class OceanMountainV3 {
     this.moment = { hourF: 12, riseH: 6.5, setH: 18.5, month: 6, hour: 12, jieqi: 9 };
     this.lean = leanOf(this.moment); this.weather = defaultWeather(this.lean, this.moment); this.weatherOverride = null;
     this.planned = []; this.nextT = null; this.timer = null;
+    this.momentAt = null;      // optional hook (the travel entry): t => moment, asked once per breath. Unset on the main page.
+    this.holdRoom = false;     // while true the room's tail is not rebuilt (a passage between two moments)
     this.lastTone = -1; this.dir = 1; this.held = 0;
 
     const core = this.core = new CircadianEngine(ctx);
@@ -201,6 +206,7 @@ export class OceanMountainV3 {
   // ---------- the room follows the sun: regenerate the IR when the lean moves, crossfade over 4 s ----------
   refreshRoom(first = false) {
     const size = Math.round(this.lean.roomSize * 4) / 4, bright = Math.round(this.lean.roomBright / 250) * 250, key = size + "/" + bright;
+    if (this.holdRoom && this.roomKey) return;
     if (key === this.roomKey) return; const firstRoom = !this.roomKey; this.roomKey = key;
     const ir = makeRoomIR(this.ctx, size, bright, this.seed + 11 + Math.round(size * 4));
     const t = this.ctx.currentTime;
@@ -267,6 +273,7 @@ export class OceanMountainV3 {
   tick() { const horizon = this.ctx.currentTime + 12; while (this.nextT < horizon) this.planOne(); this.planned = this.planned.filter(b => b.t3 > this.ctx.currentTime - 1); }
   scheduleAll(T) { this.nextT = 0.05; while (this.nextT < T + 20) this.planOne(); }
   planOne() {
+    if (this.momentAt) { const m = this.momentAt(this.nextT); if (m) this.setMoment(m); }
     this.walk = Math.max(-0.08, Math.min(0.08, this.walk + (this.r() - 0.5) * 0.04));
     const b = nextBreath(this.nextT, this.breathPeriod, this.r, this.walk);
     b.index = this.breathIndex++; const lean = this.lean;

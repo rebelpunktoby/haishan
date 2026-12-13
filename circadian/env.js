@@ -131,7 +131,7 @@ class Element {
   async loadField() {
     this.loading = true;
     try {
-      const file = this.fieldFiles[Math.floor(Math.random() * this.fieldFiles.length)];
+      const file = this.fieldFiles[Math.floor(rng(this.seed + 31)() * this.fieldFiles.length)];   // seeded: the same moment chooses the same recording
       const res = await fetch(file); if (!res.ok) throw new Error(res.status);
       const buf = await this.ctx.decodeAudioData(await res.arrayBuffer());
       const src = this.ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = 0; src.loopEnd = buf.duration;

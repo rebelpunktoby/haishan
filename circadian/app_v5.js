@@ -2,8 +2,8 @@
 // The core (engine_core.js) stays the truth. engine_v3.js surrounds it with one breath,
 // a room that follows the sun, texture and an environment. This file reads the clock and
 // the sky, feeds the stage, and draws the page.
-import { OceanMountainV3, DEFAULTS, ICHING, SEASON_OCT, leanOf, defaultWeather } from "./engine_v3.js?v=6";
-import { GRAMMAR } from "./env.js?v=1";
+import { OceanMountainV3, DEFAULTS, ICHING, SEASON_OCT, leanOf, defaultWeather } from "./engine_v3.js?v=7";
+import { GRAMMAR } from "./env.js?v=2";
 import { sunLongitude, moonLongitude, moonPhase, sunTimes, solarHours, jieqiIndexOf, zodiacOf, DEFAULT_PLACE } from "./sky.js?v=1";
 
 // ---------- where: a place for the sun (never stored). The device's time zone picks a city; a tap picks the real spot ----------
