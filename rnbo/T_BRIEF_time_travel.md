@@ -224,7 +224,7 @@ This fits the existing pilot direction (*musical predictability and listener sta
 You are building "Time Travel" for the OMT Engine (OceanMountain 山海 · 聲境) in the repo
 rebelpunktoby/haishan (site oceanmountainlai.art, GitHub Pages behind Cloudflare).
 
-Read first, in order: T_BRIEF_time_travel.md (this brief), rnbo/R2_BRIEF.md,
+Read first, in order: rnbo/T_BRIEF_time_travel.md (this brief), rnbo/R2_BRIEF.md,
 circadian/sky.js, circadian/app_v5.js, circadian/engine_v3.js, circadian/room.js, circadian/env.js.
 
 Base: main @ 1d0c5d2 or later (conductor and mix v6 are live). Fetch and rebase before every
