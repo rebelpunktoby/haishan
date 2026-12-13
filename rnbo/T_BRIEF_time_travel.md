@@ -22,7 +22,7 @@ Around this sits a **recall session**. Before travelling, the listener chooses a
 - Registers on every claim: **[M]** measured · **[T]** traditional · **[D]** design choice · **[H]** hypothesis.
 - Open gates stay unresolved: memory/forgetting, the fifth component, the moon gate (shown, never sounded), the I Ching hexagram derivation, the reflective-vs-spacious lapse target.
 - Wording is minimal and poetic. English and 繁中 are written separately, as two poems rather than translations.
-- **Base branch:** build on top of the **conductor commit** (sections, glint economy, answering line, R2 brief update). It was committed locally in the OMT engine session but **is not on `main`** yet: `main` = `94a5c8d` mix v5, 10 Dec. If it has not been pushed when the build starts, ask the author first. Do not rebuild it.
+- **Base:** `main` @ `1d0c5d2` (13 Dec, 12:00). This includes mix v6, the conductor, the R2 brief and the About text on the new form. **Fetch and rebase before every commit**, because other sessions edit this repo.
 
 ---
 
@@ -81,6 +81,23 @@ dusk = !rising ? exp(−alt² / (2·5²)) : 0      //   not to sunrise and sunse
 **Also check:** the conductor's glint budget uses `lean.night` and `lean.deep`, so a polar night correctly gets the night budget all day. `deep` stays tied to the solar hour (22h–4h), so the night still has its deeper middle.
 
 **Verdict:** the engine is **ready after fixes B1–B4**, which are small and local. B4 has been decided: honest polar light. B5 and B6 are folded into T1.
+
+### Audit 2 — against the conductor (13 Dec, `main` @ `1d0c5d2`)
+
+**B1–B6 are all still present, and all fixes still apply.** Current line references: seed `engine_v3.js:91`, `Math.random` `env.js:134`, the three `new Date()` defaults in `app_v5.js` (`momentNow` :112, `skyNow` :504, and through `drawClock` :512), engine created at `app_v5.js:311`, `leanOf` fallback `engine_v3.js:36`, `sunTimes` `sky.js:80`. `engine_core.js` is unchanged (last touched `f6db438`), and `render_test.html` is absent.
+
+**The conductor is deterministic.** Its section seed comes from `opts.seed`, so the B1 seed also makes the form reproducible. It reads `m.hourF`, the solar hour, so it works for any travelled moment unchanged. ✅
+
+**New findings for T2 (the glide). These matter: do not drive the glide by calling `setMoment()` quickly.**
+| # | Where | What would happen | Fix |
+|---|---|---|---|
+| **C1** | `engine_v3.js` `setMoment()` :187 → `core.update(..., true)` + `refreshRoom()` | Every hour or month change in a glide **rebuilds the core and regenerates the room IR** (a 2–4 s stereo buffer with a 4 s crossfade). Ten changes in a 90 s glide means overlapping crossfades: CPU spikes on phones and possible smearing or clicks. | **The glide is a passage, not many moments.** Freeze the room during the glide by adding a `holdRoom` flag that `refreshRoom()` respects. Allow at most **one** core update at the glide's midpoint. Then call `setMoment(target, true)` **once** on arrival. |
+| **C2** | `room.js` `conduct()` :~130 | Each section boundary crossed sets `pendingHome` and resets the glint budget, so a glide crossing 12+ sections jumps "home" almost every breath. That is the restless, form-less sound the conductor was built to remove. | **Conductor on hold during the glide** (it keeps its last section). On arrival it enters the target section fresh, so the **arrival is the new home**, with its "new hour" glint. |
+| **C3** | `engine_v3.js` `tick()` :267 (12 s horizon) and `planOne()` | The engine plans **one breath at a time, up to 12 s ahead**, and breaths last 9–16 s. A change pushed from the app therefore reaches the sound up to a breath late, and a 90 s glide is only **6–10 breaths**. | **Write the glide in breaths, not seconds:** about 8 breaths out (Going) and about 5 back (Return). The engine should *ask* for the moment through an optional hook `engine.momentAt(t)` used in `planOne()`, instead of the app pushing it. The main page doesn't set the hook, so nothing changes there. |
+| **C4** | `room.js` glints :200 (≥ 8 breaths apart) | Years-as-glints cannot use the room's glint path: 8 breaths apart allows about 1 glint per glide. | Make the **years** a small separate **passage voice** in `travel.js` (app layer), drawn from the room's open partials and spread along the glide curve, with at most 3 per breath. The room's glint is kept for the arrival. |
+| **C5** | `SEASON_OCT` jump in `core.update` | A season change shifts the register by an octave in a single step. | The passage voice carries the octave **glissando** during the glide. The core only changes octave once, hidden at the midpoint, under the held breath. |
+
+**Verdict 2:** **T0 and T1 can start now with no changes.** T2 needs C1–C5 designed in from the start. Without them the glide would be the noisiest moment of the piece.
 
 ---
 
@@ -156,7 +173,7 @@ This fits the existing pilot direction (*musical predictability and listener sta
 |---|---|---|
 | **T0 · Fixes** | B1 seed helper (travel only), B2 seeded field choice, B3 virtual clock, B4 altitude-driven day (travel only), B5 place-day. | Main page sounds and looks identical (rendered before/after comparison). Travel moment renders are deterministic. |
 | **T1 · Travel page** | `/circadian/travel/`, picker, URL parse/share, solar-only (B6), two-hand wheel, moon shown. | The page loads with no console errors on phone and desktop, and the URL round-trips. |
-| **T2 · Journey and Return** | Glide engine (section 4): `travelTo(moment, seconds)` and `returnNow(seconds)` in the app layer, driving `setMoment` per breath. No change to `engine_core.js`. | Compressed renders of a 1-year, a 10-year and a 30-year journey pass the level, click and limiter checks, and the author listens. |
+| **T2 · Journey and Return** | Glide as a passage (section 4 + C1–C5): `holdRoom`, the conductor on hold, the `engine.momentAt(t)` hook, and a passage voice in `travel.js` for years and the octave glissando. Written in breaths (about 8 out, about 5 back). One `setMoment(target, true)` on arrival. No change to `engine_core.js`. | Compressed renders of a 1-year, a 10-year and a 30-year journey pass the level, click and limiter checks, and the author listens. |
 | **T3 · Session and Trace** | The five movements, timer integration, the "return now" mark, the care line, and the trace form saved locally. | A full 20-min session runs end to end, and the trace survives a reload. |
 | **T3b · Real weather** *(optional, ask)* | Archive lookup → `setWeather()`, labelled [M]. | Off by default. Works offline-safe (falls back to defaults). |
 | **T4 · Pilot switch** *(later, ask)* | Hidden `?pilot=1` mode: the A/B sky shift, an export of the trace as CSV for the author's own sessions. **No data leaves the device.** | Used by the author only until consent and ethics are in place. |
@@ -210,10 +227,13 @@ rebelpunktoby/haishan (site oceanmountainlai.art, GitHub Pages behind Cloudflare
 Read first, in order: T_BRIEF_time_travel.md (this brief), rnbo/R2_BRIEF.md,
 circadian/sky.js, circadian/app_v5.js, circadian/engine_v3.js, circadian/room.js, circadian/env.js.
 
-Base: the conductor commit (sections / glint economy / answering line). If it is not on main,
-STOP and ask the author. Fetch and rebase before every commit — other sessions edit this repo.
+Base: main @ 1d0c5d2 or later (conductor and mix v6 are live). Fetch and rebase before every
+commit — other sessions edit this repo.
 
-Do phase T0 then T1 only in this run. Stop before T2 and report.
+Do phase T0 then T1 only in this run. Stop before T2 and report. B4 is decided: honest polar
+light via sun altitude (see "B4 spec"), travel mode only. Read Audit 2 (C1–C5) so nothing in
+T0/T1 blocks the T2 glide — e.g. add the engine.momentAt(t) hook and holdRoom flag as unused
+stubs in T0 if that is cleaner, without changing the main page.
 Hard rules:
 - /circadian/ main page must not change in sound or look (prove with before/after renders).
 - Do not modify engine_core.js. Delete render_test.html before committing.
