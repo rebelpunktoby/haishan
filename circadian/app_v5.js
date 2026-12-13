@@ -272,7 +272,7 @@ const I18N = {
   r3t:{en:"Colour · 四時",zh:"色 · 四時"}, r3:{en:"The day turns through four chords — morning, noon, dusk, night.",zh:"一日流轉四個和弦——晨、午、暮、夜。"},
   r4t:{en:"Breath · Light · Room",zh:"呼吸 · 光 · 空間"}, r4:{en:"Yours. How slowly it breathes, how bright, how large the space.",zh:"由你決定：呼吸多慢、多明亮、空間多大。"}, hint:{en:"Headphones recommended · Starts softly",zh:"建議使用耳機 · 聲音輕輕淡入"},
   c_breath:{en:"Breath",zh:"呼吸"}, c_light:{en:"Light",zh:"光"}, c_room:{en:"Room",zh:"空間"},
-  m_phones:{en:"Headphones",zh:"耳機"}, m_speakers:{en:"Speakers",zh:"喇叭"},
+  m_phones:{en:"Headphones",zh:"耳機"}, m_speakers:{en:"Speakers",zh:"外放"},
   t_std:{en:"Clock",zh:"時鐘"}, t_iching:{en:"時辰",zh:"時辰"}, c_breath_hint:{en:"a breath",zh:"一息"},
   pause:{en:"Pause",zh:"暫停"}, play:{en:"Play",zh:"繼續"},
   render:{en:"Take this moment with you",zh:"帶走此刻"}, about:{en:"About",zh:"關於"}, close:{en:"Close",zh:"關閉"},
