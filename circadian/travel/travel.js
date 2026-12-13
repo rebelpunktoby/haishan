@@ -112,27 +112,27 @@ function linkFor() { return `${location.origin}${location.pathname}?at=${atStr}&
 const I18N = {
   kick: { en: "Time travel", zh: "溯時" },
   veil: { en: "Choose a moment.<br> Hear its sky.", zh: "擇一時，<br>聽其天。" },
-  l_date: { en: "Date", zh: "日" }, l_time: { en: "Hour", zh: "時" }, l_place: { en: "Place", zh: "地" },
-  t_clock: { en: "by the clock there", zh: "依當地鐘時" }, t_sun: { en: "by the sun there", zh: "依當地日時" },
-  o_mine: { en: "Where I am", zh: "我所在" }, o_other: { en: "Another place…", zh: "他處…" },
-  l_lat: { en: "Latitude", zh: "緯" }, l_lon: { en: "Longitude", zh: "經" },
-  begin: { en: "Travel", zh: "啟程" }, hint: { en: "Headphones recommended · Starts softly", zh: "建議耳機 · 輕聲而起" },
+  l_date: { en: "Date", zh: "日期" }, l_time: { en: "Hour", zh: "時刻" }, l_place: { en: "Place", zh: "地點" },
+  t_clock: { en: "by the clock there", zh: "依當地時鐘" }, t_sun: { en: "by the sun there", zh: "依當地真太陽時" },
+  o_mine: { en: "Where I am", zh: "你的位置" }, o_other: { en: "Another place…", zh: "其他地點（經緯度）…" },
+  l_lat: { en: "Latitude", zh: "緯度" }, l_lon: { en: "Longitude", zh: "經度" },
+  begin: { en: "Travel", zh: "啟程" }, hint: { en: "Headphones recommended · Starts softly", zh: "建議使用耳機 · 聲音輕輕淡入" },
   pause: { en: "Pause", zh: "暫停" }, resume: { en: "Resume", zh: "繼續" }, again: { en: "Another moment", zh: "另擇一時" },
   phones: { en: "Headphones", zh: "耳機" }, spk: { en: "Speakers", zh: "喇叭" },
-  share: { en: "Copy this moment", zh: "複製此時" }, copied: { en: "Copied. The link carries the moment and the place.", zh: "已複製。連結帶著此時此地。" },
-  now: { en: "now", zh: "此時" }, sun: { en: "Sun", zh: "日" }, there: { en: "there", zh: "彼時" },
+  share: { en: "Copy this moment", zh: "複製彼時的連結" }, copied: { en: "Copied. The link carries the moment and the place.", zh: "已複製。連結記下了那一刻與那個地方。" },
+  now: { en: "now", zh: "此刻" }, sun: { en: "Sun", zh: "日" }, there: { en: "there", zh: "彼時" },
   pnight: { en: "polar night", zh: "永夜" }, pday: { en: "midnight sun", zh: "永晝" },
-  above: { en: "above", zh: "上" }, below: { en: "below", zh: "下" }, horizon: { en: "the horizon", zh: "地平" },
-  lit: { en: "lit", zh: "" }, range: { en: "Between 1900 and 2100.", zh: "一九〇〇至二一〇〇之間。" },
-  locno: { en: "Location unavailable.", zh: "無法取得位置。" }, waking: { en: "waking…", zh: "喚醒中…" },
-  sounding: { en: "Sounding", zh: "所鳴" }, voices: { en: "the voices alone", zh: "聲部而已" },
+  above: { en: "above", zh: "上" }, below: { en: "below", zh: "下" }, horizon: { en: "the horizon", zh: "地平線" },
+  lit: { en: "lit", zh: "" }, range: { en: "Between 1900 and 2100.", zh: "請選 1900 至 2100 年之間。" },
+  locno: { en: "Location unavailable.", zh: "無法取得位置" }, waking: { en: "waking…", zh: "喚醒中…" },
+  sounding: { en: "Sounding", zh: "正在響" }, voices: { en: "the voices alone", zh: "聲部而已" },
   a_sum: { en: "About", zh: "關於" },
-  a1: { en: "The engine does not remember.<br>You do.", zh: "引擎不記得。<br>記得的，是你。" },
-  a2: { en: "A date, an hour, a place. The sky of that moment is worked out again: the sun's height, the 時辰, the 節氣. The room rings it, and goes on from there.", zh: "一日，一時，一地。彼時之天，重新算出：日之高、時辰、節氣。室隨之而鳴，由此前行。" },
+  a1: { en: "The engine does not remember.<br>You do.", zh: "聲境不記得。<br>記得的，是你。" },
+  a2: { en: "A date, an hour, a place. The sky of that moment is worked out again: the sun's height, the 時辰, the 節氣. The room rings it, and goes on from there.", zh: "一日，一時，一地。彼時之天，重新推算：日之高低、時辰、節氣。室隨之而鳴，自此前行。" },
   a3: { en: "The same moment always sounds the same.", zh: "同一時刻，其聲如一。" },
-  a4: { en: "The hour is read by the sun at that place. The moon is shown, not sounded. Near the poles the light follows the sun's true height: a night can last all day.", zh: "時以當地之日為準。月，見而不鳴。近極之地，光隨日之真高：夜可終日。" },
-  a5: { en: "A way of listening, nothing more.", zh: "只是一種聽法。" },
-  back: { en: "The engine, now →", zh: "此時之聲境 →" },
+  a4: { en: "The hour is read by the sun at that place. The moon is shown, not sounded. Near the poles the light follows the sun's true height: a night can last all day, a day all night.", zh: "時，以當地之日為準。月，見而不鳴。近極之地，光隨日之高低：夜可終日，晝可通宵。" },
+  a5: { en: "A way of listening, nothing more.", zh: "只是一種聆聽。" },
+  back: { en: "The engine, now →", zh: "回到此刻的聲境 →" },
   colophon: { en: "sound · body · space", zh: "聲 · 身 · 空" }
 };
 const t = k => I18N[k][lang];
@@ -210,7 +210,7 @@ function drawWheel(m) {
   // two hands: now (faint), there (lit)
   const hands = g("hands"), nowH = solarHours(present, place.lon);
   const [qx, qy] = pt(angDay(nowH), R2 - 3), [lx, ly] = pt(angDay(nowH), 62);
-  if (Math.abs(m.now - present) > 20 * 60000) hands.append(mk("line", { x1: 0, y1: 0, x2: qx, y2: qy, class: "hand ghost" }), mk("circle", { cx: qx, cy: qy, r: 2.4, class: "dot ghost" }), mk("text", { x: lx, y: ly, class: "mark" + (lang === "zh" ? " zh" : "") }, lang === "zh" ? "此時" : "NOW"));
+  if (Math.abs(m.now - present) > 20 * 60000) hands.append(mk("line", { x1: 0, y1: 0, x2: qx, y2: qy, class: "hand ghost" }), mk("circle", { cx: qx, cy: qy, r: 2.4, class: "dot ghost" }), mk("text", { x: lx, y: ly, class: "mark" + (lang === "zh" ? " zh" : "") }, lang === "zh" ? "此刻" : "NOW"));
   const [hx, hy] = pt(angDay(m.hourF), R2 - 3);
   hands.append(mk("line", { x1: 0, y1: 0, x2: hx, y2: hy, class: "hand" }), mk("circle", { cx: hx, cy: hy, r: 3, class: "dot" }));
   svg.setAttribute("aria-label", `${SHICHEN[m.sc][0]} ${SHICHEN[m.sc][1]} hour, ${JIEQI[m.jieqi][1]}, ${ph.name.en.toLowerCase()}.`);
@@ -236,7 +236,7 @@ function render() {
   $("rMeta").textContent = `${dateTxt} · ${t("sun")} ${hm(m.hourF)} · ${placeName()}`;
   const altTxt = lang === "zh" ? `日在${t("horizon")}${m.alt >= 0 ? t("above") : t("below")} ${Math.abs(m.alt).toFixed(0)}°` : `sun ${Math.abs(m.alt).toFixed(0)}° ${m.alt >= 0 ? t("above") : t("below")} ${t("horizon")}`;
   const dayTxt = m.riseH != null ? `↑ ${hm(m.riseH)} · ↓ ${hm(m.setH)}` : (m.times.polar === "day" ? t("pday") : t("pnight"));
-  const moonTxt = lang === "zh" ? `${ph.name.zh} ${Math.round(ph.fraction * 100)}%` : `${ph.name.en.toLowerCase()} ${Math.round(ph.fraction * 100)}%`;
+  const moonTxt = lang === "zh" ? `月${ph.name.zh} · ${Math.round(ph.fraction * 100)}%` : `${ph.name.en.toLowerCase()} ${Math.round(ph.fraction * 100)}%`;
   $("rSky").textContent = `${dayTxt} · ${altTxt} · ${moonTxt}`;
   const snd = engine ? engine.env.sounding : null;
   $("rSound").textContent = snd ? `${t("sounding")} · ${snd.length ? snd.map(d => (lang === "zh" ? d.zh : d.en)).join(" · ") : t("voices")}` : "";
