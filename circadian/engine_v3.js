@@ -17,7 +17,7 @@
 
 import { CircadianEngine } from "./engine_core.js?v=2";
 import { Environment } from "./env.js?v=1";
-import { Room } from "./room.js?v=2";
+import { Room } from "./room.js?v=3";
 
 // the core's own tables, read-only, so the stage knows what the core is playing
 export const ICHING = [[110,0.1,0,0],[110,0.1,0,0],[165,0.1,0,0],[165,0.15,0,0],[110,0.1,0,0],[220,0.3,0,1],[220,0.4,0,1],[275,0.5,1,1],[330,0.5,1,1],[330,0.6,1,1],[275,0.4,1,1],[440,0.8,1,1],[440,1.0,1,1],[550,1.2,1,1],[550,1.0,1,1],[440,0.9,1,1],[440,0.7,1,1],[165,0.4,1,1],[165,0.3,0,1],[110,0.3,0,1],[110,0.2,0,1],[165,0.2,0,0],[110,0.15,0,0],[110,0.1,0,0]];
@@ -273,20 +273,35 @@ export class OceanMountainV3 {
     b.rest = lean.restEvery ? (b.index % lean.restEvery === lean.restEvery - 1) : false;
     b.weather = this.weatherOverride || this.weather;
     b.lean = lean;
+    this.room.conduct(this.moment, lean);
     this.room.plan(b, lean, b.weather);
     this.chooseAnswer(b);
     if (b.room && b.room.glint) b.answer = null;              // when the room glints, the answering tone waits
     this.env.plan(b, this.moment, lean, b.weather);
     this.planned.push(b); this.applyBreath(b); this.nextT = b.t3;
   }
+  // the answering voice (v5): sparse, and a line — it moves by step along the partials the room holds open,
+  // rising through the first half of the 時辰 and falling through the second, one leap allowed per phrase   R3
   chooseAnswer(b) {
     if (b.rest) { b.answer = null; return; }
-    this.held = (this.held + 1) % 3; let tone;
-    if (this.held === 0 && this.lastTone >= 0) tone = this.lastTone;
-    else { const c = [0, 1, 2].filter(k => k !== this.lastTone); tone = c[Math.floor(this.r() * c.length)]; this.dir = -this.dir; }
-    const low = this.carrier < 100, octave = low ? (this.dir > 0 ? 4 : 2) : (this.dir > 0 ? 1 : 0.5);
-    b.answer = { f: this.chord[tone] * octave, level: this.lean.answerLevel * (0.7 + 0.5 * this.r()) };
-    this.lastTone = tone;
+    this.ansWait = (this.ansWait ?? 0) - 1;
+    if (this.ansWait > 0) { b.answer = null; return; }
+    const lean = this.lean;
+    this.ansWait = (lean.deep ? 9 : lean.night ? 6 : 4) + Math.floor(this.r() * 3);
+    const room = this.room, cands = [];
+    if (room && room.modes.length) room.modes.forEach(m => { if (room.open.has(m.n)) { let f = m.f; while (f < 200) f *= 2; while (f > 700) f /= 2; cands.push(f); } });
+    if (cands.length < 2) this.chord.forEach(f => { while (f < 200) f *= 2; while (f > 700) f /= 2; cands.push(f); });
+    const ladder = [...new Set(cands.map(f => Math.round(f * 10) / 10))].sort((x, y) => x - y);
+    const up = (room?.phase ?? 0.5) < 0.5 ? 1 : -1;
+    let i = this.ansPrev != null ? ladder.reduce((bi, f, k) => Math.abs(Math.log2(f / this.ansPrev)) < Math.abs(Math.log2(ladder[bi] / this.ansPrev)) ? k : bi, 0) : Math.floor(ladder.length / 2);
+    this.ansCount = ((this.ansCount ?? 0) + 1) % 5; if (this.ansCount === 0) this.ansLeap = false;
+    let step = up;
+    if (!this.ansLeap && this.r() < 0.15) { step = up * 2; this.ansLeap = true; }
+    else if (this.r() < 0.2) step = 0;                         // sometimes the voice holds its note
+    let j = i + step; if (j < 0 || j >= ladder.length) j = i - step;
+    j = Math.max(0, Math.min(ladder.length - 1, j));
+    const f = ladder[j]; this.ansPrev = f;
+    b.answer = { f, level: lean.answerLevel * (0.7 + 0.5 * this.r()) };
   }
   // everything that breathes, scheduled at absolute times; idempotent per breath
   applyBreath(b) {

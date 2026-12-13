@@ -38,10 +38,12 @@ function resonatorCoeffs(f, t60, sr) {
 
 export class Room {
   constructor(ctx, dest, opts = {}) {
-    this.ctx = ctx; this.r = rng((opts.seed ?? 7) + 303); this.enabled = true;
+    this.ctx = ctx; this.r = rng((opts.seed ?? 7) + 303); this.enabled = true; this.seed0 = (opts.seed ?? 7) + 707;
     this.oct = 0; this.idx = -1; this.modes = []; this.weights = {}; this.open = new Set();
     this.arcLen = 24 + Math.floor(this.r() * 12); this.arcPos = Math.floor(this.arcLen * (0.2 + 0.25 * this.r()));
     this.intensity = 0.4; this.age = 0; this.lastGlint = -9; this.justOpened = null;
+    // the conductor (v5): each 時辰 is a section with a home, a direction (depart → far point → return) and a budget of glints
+    this.section = -1; this.home = new Set(); this.secPool = []; this.path = []; this.phase = 0; this.wallEvery = 6; this.budget = 0; this.reachedFar = false; this.homeCount = 0;
 
     this.out = ctx.createGain(); this.out.gain.value = 1; this.out.connect(dest);
     this.bus = ctx.createGain(); this.bus.gain.value = 1; this.bus.connect(this.out);
@@ -78,14 +80,16 @@ export class Room {
 
   // ---------- the room's tuning: rebuilt only when the season's octave changes ----------
   tune(hour, month, oct) {
-    const idx = Math.floor(hour / 6) % 4;
     if (oct !== this.oct) this.build(oct);
-    if (idx !== this.idx) {
-      this.idx = idx; const P = POOLS[idx];
-      this.open = new Set(P.core); const first = P.pool.slice(0, 2); first.forEach(n => this.open.add(n));
-      this.modes.forEach(m => { this.weights[m.n] = this.open.has(m.n) ? (P.core.includes(m.n) ? 0.8 : 0.6) : 0; });
-    }
+    if (this.idx < 0) this.setQuarter(Math.floor(((hour + 1) % 24) / 6) % 4);   // first tuning only; after that the conductor turns the quarters with the 時辰
   }
+  // quarters follow the 時辰: 子丑寅 before dawn · 卯辰巳 morning · 午未申 afternoon · 酉戌亥 evening
+  setQuarter(idx) {
+    this.idx = idx; const P = POOLS[idx];
+    this.open = new Set(P.core); P.pool.slice(0, 2).forEach(n => this.open.add(n));
+    this.modes.forEach(m => { this.weights[m.n] = this.open.has(m.n) ? (P.core.includes(m.n) ? 0.8 : 0.6) : 0; });
+  }
+
   build(oct) {
     const ctx = this.ctx, sr = ctx.sampleRate; this.oct = oct;
     this.modes.forEach(m => { try { m.inG.disconnect(); m.res.disconnect(); m.outG.disconnect(); } catch (_) {} });
@@ -109,6 +113,40 @@ export class Room {
     if (this.idx >= 0) { const k = this.idx; this.idx = -1; this.tune(k * 6, 0, oct); }
   }
 
+
+  // ---------- the conductor: the 時辰 as a section ----------
+  //   home      core (root + fifth) + one partial chosen for this 時辰 from its quarter's pool          R3
+  //   pool      3–5 partials of the quarter's pool, different for each 時辰: the hour's own colour      R3
+  //   direction the walls move away from home to a far point at mid-section and retrace the same
+  //             path back, arriving home at the section's end: the cadence is a return               R3
+  //   economy   glints are budgeted per section (day 5, night 2, deep 1) and spent on causes:
+  //             the far point, the arrival home, the new hour                                        R3
+  conduct(m, lean) {
+    if (this.idx < 0) return;
+    const hf = ((m.hourF ?? m.hour ?? 0) + 1) % 24, sec = Math.floor(hf / 2) % 12;
+    this.phase = (hf % 2) / 2;
+    if (sec === this.section) return;
+    this.section = sec;
+    const q = Math.floor(sec / 3) % 4; if (q !== this.idx) { const keep = new Set(this.open); this.setQuarter(q); this.open = keep; }
+    const r = rng(this.seed0 + 97 * (sec + 1) + 13 * this.idx), P = POOLS[this.idx];
+    const size = lean.deep ? 3 : lean.night ? 3 : 4 + (r() < 0.5 ? 1 : 0);
+    const shuffled = [...P.pool].sort(() => r() - 0.5);
+    this.secPool = shuffled.slice(0, Math.min(size, P.pool.length)).sort((a, b) => a - b);
+    const h = this.secPool[Math.floor(r() * Math.min(2, this.secPool.length))];
+    this.home = new Set([...P.core, h]);
+    this.wallEvery = (lean.deep ? 12 : lean.night ? 9 : 6) + Math.floor(r() * 3);
+    this.budget = lean.deep ? 1 : lean.night ? 2 : 5;
+    this.reachedFar = false; this.path = [];
+    // arrive at the new home by the nearest route: one wall move, announced
+    this.pendingHome = true;
+  }
+  distance() { let d = 0; const all = new Set([...this.open, ...this.home]); all.forEach(n => { if (this.open.has(n) !== this.home.has(n)) d++; }); return d; }
+  target(lean) {
+    const maxD = lean.deep ? 1 : lean.night ? 2 : 3;
+    if (this.phase > 0.9) return 0;
+    return Math.round(maxD * Math.pow(Math.sin(Math.PI * Math.min(1, this.phase / 0.9)), 1.1));
+  }
+
   // ---------- the arc ----------
   advanceArc(lean) {
     this.arcPos += 1; const prev = this.intensity;
@@ -119,21 +157,33 @@ export class Room {
   }
 
   // ---------- a wall moves: close one open pool mode, open a neighbour partial ----------
-  moveWall() {
-    const P = POOLS[this.idx]; const openPool = P.pool.filter(n => this.open.has(n)), closed = P.pool.filter(n => !this.open.has(n));
-    const want = 1 + Math.round(this.intensity * (P.pool.length - 1));
-    let opened = null;
-    if (openPool.length && openPool.length >= want) {
-      const k = openPool[Math.floor(this.r() * openPool.length)]; this.open.delete(k);
+  moveWall(lean) {
+    const P = POOLS[this.idx], pool = this.secPool.length ? this.secPool : P.pool;
+    const near = (c, set) => Math.min(...[...set].map(o => Math.abs(Math.log2(c / o))));
+    let opened = null, kind = null;
+    if (this.pendingHome) {                                   // a new 時辰: walk to its home in one move
+      this.pendingHome = false;
+      const extra = [...this.open].filter(n => !this.home.has(n) && !P.core.includes(n)), missing = [...this.home].filter(n => !this.open.has(n));
+      extra.forEach(n => this.open.delete(n)); missing.forEach(n => this.open.add(n));
+      opened = missing.find(n => !P.core.includes(n)) ?? null; kind = "new"; this.path = [];
+    } else {
+      const d = this.distance(), t = this.target(lean);
+      if (d < t) {                                            // depart: open the nearest pool partial not yet sounding
+        const cand = pool.filter(n => !this.open.has(n));
+        if (cand.length) { cand.sort((a, b) => near(a, this.open) - near(b, this.open)); opened = cand[0]; this.open.add(opened); this.path.push(opened); kind = "depart"; }
+      } else if (d > t) {                                     // return: retrace the path, last opened first
+        const back = this.path.pop();
+        if (back != null) { this.open.delete(back); kind = this.distance() === 0 ? "home" : "return"; }
+        else { [...this.home].forEach(n => this.open.add(n)); kind = "home"; }
+      } else if (d > 0 && this.r() < 0.5) {                   // at the far point: a lateral step, the same distance
+        const last = this.path[this.path.length - 1], cand = pool.filter(n => !this.open.has(n));
+        if (last != null && cand.length) { cand.sort((a, b) => Math.abs(Math.log2(a / last)) - Math.abs(Math.log2(b / last))); this.open.delete(last); opened = cand[0]; this.open.add(opened); this.path[this.path.length - 1] = opened; kind = "turn"; }
+      }
+      if (kind === "depart" && this.distance() >= (lean.deep ? 1 : lean.night ? 2 : 3)) kind = "far";   // the section's farthest point
     }
-    if (closed.length && P.pool.filter(n => this.open.has(n)).length < want) {
-      // prefer the nearest closed partial to one that is open (walls move a little, not across the room)
-      const ref = [...this.open]; let best = closed[0], bd = 1e9;
-      closed.forEach(c => { const dd = Math.min(...ref.map(o => Math.abs(Math.log2(c / o)))) + this.r() * 0.3; if (dd < bd) { bd = dd; best = c; } });
-      this.open.add(best); opened = best;
-    }
-    this.modes.forEach(m => { this.weights[m.n] = this.open.has(m.n) ? (P.core.includes(m.n) ? 0.8 : 0.35 + 0.5 * this.r()) : 0; });
-    return opened;
+    if (kind === "home") this.homeCount++;
+    this.modes.forEach(m => { this.weights[m.n] = this.open.has(m.n) ? (P.core.includes(m.n) ? 0.8 : this.home.has(m.n) ? 0.7 : 0.35 + 0.5 * this.r()) : 0; });
+    return kind ? { opened, kind } : null;
   }
 
   // ---------- once per breath ----------
@@ -141,23 +191,24 @@ export class Room {
     const R = b.room = { glint: null, wall: null, air: 0, turb: weather?.turbulence ?? 0.3 };
     if (!this.enabled || this.idx < 0) return R;
     this.advanceArc(lean); this.age++;
-    const hold = Math.max(2, Math.round((lean.deep ? 7 : 5) - 3 * this.intensity));
-    if (this.age >= hold && !b.rest) { R.wall = this.moveWall(); this.age = 0; }
+    let move = null;
+    if ((this.age >= this.wallEvery || this.pendingHome) && !b.rest) { move = this.moveWall(lean); this.age = 0; }
+    R.wall = move ? (move.opened ?? -1) : null; R.move = move ? move.kind : null;
     R.weights = { ...this.weights };
     R.air = (b.rest ? 0.25 : 1) * (0.35 + 0.65 * this.intensity) * (lean.deep ? 0.6 : 1);
-    // a glint needs a cause and room to happen
-    const quiet = b.index - this.lastGlint >= 2 && !b.rest;
-    let cause = null;
-    if (quiet && R.wall) cause = "announce";
-    else if (quiet && this.rising && this.intensity > 0.55 * (lean.deep ? 0.45 : (lean.night ? 0.75 : 1)) && this.r() < (lean.deep ? 0.25 : 0.5)) cause = "rise";
-    if (cause) {
-      const P = POOLS[this.idx];
-      const cand = cause === "announce" ? [R.wall] : P.pool.filter(n => this.open.has(n) && n >= 5);
-      if (cand.length) {
-        const n = cand[Math.floor(this.r() * cand.length)], m = this.modes.find(x => x.n === n);
-        if (m) { R.glint = { n, level: 0.5 + 0.5 * this.intensity, cause }; this.lastGlint = b.index; }
-      }
+    // a glint is spent only on a cause, from the section's budget, never within 8 breaths of the last
+    const room = b.index - this.lastGlint >= 8 && !b.rest && this.budget > 0;
+    let n = null, cause = null;
+    if (room && move) {
+      if (move.kind === "far" && !this.reachedFar && move.opened >= 5) { n = move.opened; cause = "far"; this.reachedFar = true; }
+      else if (move.kind === "home") { const h = [...this.home].find(x => x >= 4) ?? null; if (h) { n = h; cause = "home"; } }
+      else if (move.kind === "new" && move.opened >= 4 && this.budget > 1) { n = move.opened; cause = "new hour"; }
     }
+    // by day, what is left of the budget (beyond the far point and the return) is spent on the arc's bloom
+    if (n == null && room && !move && !lean.night && this.rising && this.intensity > 0.82 && this.budget > 2 && this.r() < 0.5) {
+      const cand = [...this.open].filter(x => x >= 5); if (cand.length) { n = cand[Math.floor(this.r() * cand.length)]; cause = "bloom"; }
+    }
+    if (n != null && this.modes.find(x => x.n === n)) { R.glint = { n, level: 0.5 + 0.5 * this.intensity, cause }; this.lastGlint = b.index; this.budget--; }
     return R;
   }
 

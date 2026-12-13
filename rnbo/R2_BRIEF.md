@@ -28,6 +28,7 @@ Signal order, as built and measured:
 | **om.seam** (params) | inputs from the web shell | hourF, month, jieqi, riseH, setH, light, breath, room, presence, weather{density, turbulence, brightness, grain}, seed |
 | **om.breath** | one uneven breath clock; inhale · hold · exhale; rests | 9 s at midday → 16 s deep night; rest 1 in 5 at night, 1 in 3 in the deep hours (22–4) |
 | **om.core** (bed) | the FM drone and voices of `engine_core.js`, as a bed | about −4 dB vs v5; sinks to 18% on rests |
+| **om.conductor** (form) | each 時辰 is a section: a home (core + one partial of its own), a pool of 3–5 partials (the hour's colour), a journey out to a far point at mid-section and back along the same path, arriving home at the section's end (the cadence is a return); quarters follow the 時辰 (子丑寅 · 卯辰巳 · 午未申 · 酉戌亥); glints budgeted per section (day 5, night 2, deep 1) and spent only on causes: new hour, far point, bloom of the arc (day), return home | as in web `room.js` `conduct()` / `moveWall()`; walls every 6–8 breaths by day, 9–14 at night |
 | **om.room** (the instrument) | modal bank on the natural harmonic series of A (110 Hz × season octave), pools by quarter of day, walls move every few breaths, glints only with a cause, sympathy from the core as colour, slow ping-pong trace for glints | pools as in `room.js` POOLS; natural tuning kept (7th −31 c, 11th −49 c, 13th +41 c); t60 1.4–9 s, low long, high short |
 | **om.air** | breath-air: band 2–8 kHz rising on each inhale, about 12% on the exhale | about 33–36 dB below the total |
 | **om.place** | wind, rain, water, insects, birds, far city, room tone, chosen by 節氣 and hour, 1–2 at a time; field-recording player with synthetic fallback | about +12 dB vs v5; soft top (6.5 kHz roll-off) |
@@ -42,7 +43,10 @@ Signal order, as built and measured:
 | 14 afternoon | −16.8 | −3.1 | −3.5 |
 | 18 dusk | −16.3 | −5.3 | −2.3 |
 
+**The answering voice** sounds every 4–9 breaths, never on every breath. It moves by step along the partials the room holds open (folded into 200–700 Hz), rising through the first half of the 時辰 and falling through the second, with one leap allowed per phrase of five.
+
 **What the audit found** (so you don't repeat it):
+- **There was no form.** Before the conductor, a simulated day had 2,220 harmonic changes, no returns home, 1,556 glints and an answer on nearly every breath: maximal variety that sounded static. The conductor brought this down to about 300 changes, a return home in every 時辰, 39 glints with named causes, and answers moving mostly by step.
 - **The room was inaudible.** In v5 the room's own voice was 57–62 dB under the core, because narrow resonators speak very softly and nothing made them up. v6 adds about +50 dB of make-up after the room and scales sympathy back by the same factor, or the core feeds the room into a runaway (at dusk 82.5 × 4 = 330 = 110 × 3).
 - **The mix was squashed.** It ran at −8 to −11 LUFS. Keep headroom before the limiter.
 - **There was no top end.** The whole mix went through one dark tone filter. Place sounds and breath-air sit after it.
@@ -54,7 +58,24 @@ Signal order, as built and measured:
 2. **節氣 crossing (R3).** When the sun crosses 15°, the walls move twice in a row and one glint names the new term's colour.
 3. **Breath from the body (R4, optional, mic off by default).** A breath detector (envelope of a close mic) can take over the breath clock, so the room follows the listener's real breath. Local only, nothing recorded or sent. This needs the author's approval before shipping.
 4. **The room answers a player (R3).** For live improvisation with piano or flute, a mic or line in excites the room's modes directly (partial tracking, no note guessing), following the OMT Motion partials idea.
-5. **Temple input slot (R4).** Named empty inputs for wind speed and direction, rain rate and light (sensors in the future 殿境), mapped to weather{…}, so the same patch can run inside the Temple.
+5. **Time travel (R3, alternative entry, never on the main page).** A listener picks a date, time and place, and the engine plays that moment: the sky recomputed, the seed taken from the date, so the same moment always sounds the same. This is a recomputation of the sky, not the engine remembering, so it does not touch the memory gate. It belongs in a separate entry, such as a link or a URL like `?at=2027-03-20T06:00&lat=…`.
+6. **Temple input slot (R4).** Named empty inputs for wind speed and direction, rain rate and light (sensors in the future 殿境), mapped to weather{…}, so the same patch can run inside the Temple.
+
+## Musical tests (every build must pass these, not just level checks)
+
+Run the planner over one simulated day (no audio needed: log every breath's decisions) and report:
+
+| Test | Target (web v5 conductor) |
+|---|---|
+| Harmonic changes per 10 min | day 2–5, night about 1 |
+| Returns home | 1 per 時辰, at its end |
+| Glints | day ≤ 5 per 時辰, night 1–2, each with a named cause |
+| Answers per 10 min | day 8–14, night 2–5 |
+| Answer motion | leaps over a 5th ≤ 10%; repeated note ≤ 20% |
+| Recurrence | recurring 4-step harmonic phrases ≥ 50% of the day |
+| Shape | each 時辰 departs, reaches its far point near mid-section, retraces home |
+
+Also render one compressed preview (a whole 時辰 in about 8 minutes, breath at real speed) so the author can hear the form.
 
 ## Deliverables
 
@@ -89,6 +110,8 @@ Signal order, as built and measured:
 - The 3–5 steps the author should do in Max 9 to hear it
 
 ## Open questions to ask the author (don't decide)
+
+- **Memory stays an open gate (author, Dec 2026).** The engine must not recall or replay its own past. Leave a named empty slot `om.memory` and nothing in it.
 
 - R2 target: replace the web renderer via RNBO export, or stay a studio and performance instrument?
 - Extension 3 (breath from the body): approve as an option, or keep it out?
