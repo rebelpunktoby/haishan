@@ -17,7 +17,7 @@
 
 import { CircadianEngine } from "./engine_core.js?v=2";
 import { Environment } from "./env.js?v=1";
-import { Room } from "./room.js?v=1";
+import { Room } from "./room.js?v=2";
 
 // the core's own tables, read-only, so the stage knows what the core is playing
 export const ICHING = [[110,0.1,0,0],[110,0.1,0,0],[165,0.1,0,0],[165,0.15,0,0],[110,0.1,0,0],[220,0.3,0,1],[220,0.4,0,1],[275,0.5,1,1],[330,0.5,1,1],[330,0.6,1,1],[275,0.4,1,1],[440,0.8,1,1],[440,1.0,1,1],[550,1.2,1,1],[550,1.0,1,1],[440,0.9,1,1],[440,0.7,1,1],[165,0.4,1,1],[165,0.3,0,1],[110,0.3,0,1],[110,0.2,0,1],[165,0.2,0,0],[110,0.15,0,0],[110,0.1,0,0]];
@@ -134,7 +134,8 @@ export class OceanMountainV3 {
     this.output = guard;
 
     this.buildTexture();
-    this.env = new Environment(ctx, this.breathGain, { seed: this.seed + 17 });   // mix v5: the place is heard in its own light, not behind the tone filter
+    this.placeGain = ctx.createGain(); this.placeGain.gain.value = 4; { const soft = ctx.createBiquadFilter(); soft.type = "lowpass"; soft.frequency.value = 6500; soft.Q.value = 0.5; this.placeGain.connect(soft); soft.connect(this.breathGain); }   // ≈ +12 dB, its sharpest grains softened
+    this.env = new Environment(ctx, this.placeGain, { seed: this.seed + 17 });   // mix v5: the place is heard in its own light, not behind the tone filter
     // mix v5: breath-air, a soft band of air (≈2–8 kHz) that rises on each inhale: the breath moving air, made audible
     { const n = ctx.sampleRate * 4, buf = ctx.createBuffer(2, n, ctx.sampleRate), r = rng(this.seed + 99);
       for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = r() * 2 - 1; }
@@ -144,7 +145,11 @@ export class OceanMountainV3 {
       this.breathAir = ctx.createGain(); this.breathAir.gain.value = 0;
       src.connect(hp); hp.connect(lp); lp.connect(this.breathAir); this.breathAir.connect(this.breathGain); src.start(); }
     // v4: the room as the instrument — harmonic-series modes rung by the breath's air (see room.js)
-    this.room = new Room(ctx, this.sum, { seed: this.seed, sympathySource: core.output });
+    this.roomGain = ctx.createGain(); this.roomGain.gain.value = 300; this.roomGain.connect(this.sum);
+    this.room = new Room(ctx, this.roomGain, { seed: this.seed, sympathySource: core.output, symScale: 1 / 150 });
+    // mix v6 balance: the room is the instrument, so it is heard; the core steps back to a bed; the place is in the room
+    this.mix = { core: 0.62, room: 300, place: 4 };        // core ≈ −4 dB · room modes ≈ +50 dB (narrow resonators speak very softly) · place ≈ +12 dB
+    this.coreGain.gain.value = this.mix.core; this.roomGain.gain.value = this.mix.room;
     this.room.tune(this.moment.hour, this.moment.month, SEASON_OCT[this.moment.month] ?? 1);
     this.setRoom(DEFAULTS.room, true);
   }
@@ -302,7 +307,7 @@ export class OceanMountainV3 {
     { const a = (b.rest ? 0.4 : 1) * (lean.night ? 0.044 : 0.032); this.breathAir.gain.setTargetAtTime(a, b.t0, b.inhale / 2.4); this.breathAir.gain.setTargetAtTime(a * 0.12, b.t2, b.exhale / 2.6); }
     // a rest: the core sinks to near silence across the exhale and returns on the next inhale (the room tone stays)
     if (b.rest) {
-      this.coreGain.gain.setTargetAtTime(0.18, b.t2, b.exhale / 2.2); this.coreGain.gain.setTargetAtTime(1.0, b.t3, b.inhale / 2.0);
+      this.coreGain.gain.setTargetAtTime(0.18 * this.mix.core, b.t2, b.exhale / 2.2); this.coreGain.gain.setTargetAtTime(this.mix.core, b.t3, b.inhale / 2.0);
       this.unison.forEach(u => { u.g.gain.setTargetAtTime(0.03, b.t2, b.exhale / 2.2); u.g.gain.setTargetAtTime(0.15, b.t3, b.inhale / 2); });
     }
     // the answering voice enters on the exhale, lets go through the next inhale
@@ -311,6 +316,8 @@ export class OceanMountainV3 {
       this.ansEnv.gain.setTargetAtTime(b.answer.level, b.t2, b.exhale * 0.32);
       this.ansEnv.gain.setTargetAtTime(0, b.t3 + 0.2, b.inhale * 0.45);
     }
+    // mix v6: the room speaks a little fuller at night, when it carries the hour almost alone; a touch lower by day
+    this.roomGain.gain.setTargetAtTime(this.mix.room * (lean.deep ? 2.1 : lean.night ? 1.7 : 0.78), b.t0, 6);
     this.env.apply(b);
     this.room.apply(b);
   }

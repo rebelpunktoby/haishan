@@ -54,7 +54,8 @@ export class Room {
     this.airIn = ctx.createGain(); this.airIn.gain.value = 1;
     this.air.connect(airHp); airHp.connect(this.airIn); this.air.start(0);
     // sympathy: a little of the core's own sound reaches the modes
-    this.sympathy = ctx.createGain(); this.sympathy.gain.value = 0.15;
+    this.symScale = opts.symScale ?? 1;   // when the room's output is lifted, sympathy is scaled back so it stays a colour, not a feedback of the core
+    this.sympathy = ctx.createGain(); this.sympathy.gain.value = 0.15 * this.symScale;
     if (opts.sympathySource) opts.sympathySource.connect(this.sympathy);
     // flicker for the upper modes (weather.turbulence sets its depth)
     this.flick = ctx.createOscillator(); this.flick.frequency.value = 0.31; this.flickAmt = ctx.createGain(); this.flickAmt.gain.value = 0; this.flick.connect(this.flickAmt); this.flick.start(0);
@@ -170,7 +171,7 @@ export class Room {
       m.inG.gain.setTargetAtTime(a * 0.12, b.t2, exh / 3);
     });
     this.flickAmt.gain.setTargetAtTime(0.06 + 0.22 * R.turb * R.air, b.t0, inh / 2);
-    this.sympathy.gain.setTargetAtTime(0.08 + 0.14 * R.air, b.t0, inh / 2);
+    this.sympathy.gain.setTargetAtTime((0.08 + 0.14 * R.air) * this.symScale, b.t0, inh / 2);
     if (R.glint) {
       const m = this.modes.find(x => x.n === R.glint.n);
       if (m) {
