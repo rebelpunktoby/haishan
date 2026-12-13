@@ -253,7 +253,7 @@ const I18N = {
   rl3:{en:"What the room rings is the sound you hear, and it holds you as you listen.",zh:"室之所鳴，即你所聞；室容你，在聆聽之中。"},
   rl4:{en:"At the centre, the hour turns all three: the sun sets the pitch, the light opens the room, the night slows the breath.",zh:"中心是時：日定音高，光開空間，夜緩呼吸。"},
   hc_k:{en:"What sounds",zh:"所響"},
-  hc:{en:"The hour, by the sun, sets the pitch along the harmonics of a low A (55 Hz). The month sets the depth: winter an octave down, summer an octave up. Each quarter of the day has its own chord. Wind, rain, water, insects, birds, a far city and room tone join by 節氣 and hour, one or two at a time.",zh:"依日而定的時辰決定音高，沿低A（55Hz）的泛音升降。月份決定深淺：冬低一個八度，夏高一個八度。一日四分，各有其和弦。風、雨、水、蟲、鳥、遠城、室音，依節氣與時辰而來，一次一兩種。"},
+  hc:{en:"The hour, by the sun, sets the pitch along the harmonics of a low A (55 Hz). The month sets the depth: winter an octave down, summer an octave up. Each quarter of the day has its own chord. Wind, rain, water, insects, birds, a far city and room tone join by 節氣 and hour, one or two at a time. Each 時辰 is a journey: out from its home to a far point, and back by the same path, arriving home as the hour ends.",zh:"依日而定的時辰決定音高，沿低A（55Hz）的泛音升降。月份決定深淺：冬低一個八度，夏高一個八度。一日四分，各有其和弦。風、雨、水、蟲、鳥、遠城、室音，依節氣與時辰而來，一次一兩種。每個時辰都是一段旅程：從本位出發，行至最遠，再沿原路回來，時辰終了時歸位。"},
   h_sum:{en:"How the engine listens",zh:"聲境如何聆聽"},
   h1k:{en:"What it measures",zh:"所量"},
   h1:{en:"The sun where you are: true solar time, sunrise and sunset, and its place on the yearly path, which gives the 節氣. Without your location, a city from your time zone stands in. The moon is shown, not sounded. No microphone; location only if you allow it, and it never leaves this page.",zh:"你所在之處的太陽：真太陽時、日出日落，以及它在一年之路上的位置——節氣由此而來。未提供位置時，以你時區的城市代替。月相只顯示，不發聲。不用麥克風；位置只在你允許時使用，且不離開此頁。"},
