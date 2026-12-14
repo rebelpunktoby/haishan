@@ -88,13 +88,32 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:800px){.rrow{grid-template-columns:minmax(0,1fr)}}
 
 /* how to read */
-.how{margin-top:clamp(28px,5vh,48px);padding-top:clamp(18px,3vh,28px);border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:10px 32px;align-items:start}
+.how{margin-top:clamp(36px,6vh,64px);padding-top:clamp(22px,3.5vh,32px);border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:18px 32px;align-items:start}
 .how-k{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--elec)}
 .how .key{margin:0;grid-column:2}
-.how ol{grid-column:2;margin:0;padding-left:1.2em;color:var(--mute);font-size:15px;line-height:1.65;max-width:62ch}
-.how li{padding-left:.2em}
+.how ol{grid-column:2;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,44px)}
+.how li{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:14px;line-height:1.55;max-width:22ch}
+.how li b{font:300 22px/1 Fraunces,serif;color:var(--elec)}
+@media(max-width:1000px){.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rep small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
-@media(max-width:700px){.how{grid-template-columns:1fr}.how .key,.how ol{grid-column:1}}
+@media(max-width:700px){.how{grid-template-columns:1fr}.how .key,.how ol{grid-column:1}.how ol{gap:18px 22px}}
+
+/* Read, opening extension */
+.rd{padding-top:clamp(20px,3vh,32px);padding-bottom:clamp(20px,3vh,32px)}
+.rd details{border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,2.6vw,28px) clamp(18px,2.6vw,32px);background:color-mix(in srgb,var(--elec) 5%,transparent)}
+.rd details[open]{background:none}
+.rd summary{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"k k open" "nm hint open" "names names names";gap:6px 22px;align-items:baseline}
+.rd .rd-k{grid-area:k;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--elec)}
+.rd summary .nm{grid-area:nm}.rd summary .nm::after{content:none!important}
+.rd summary .hint{grid-area:hint}
+.rd .rd-names{grid-area:names;color:var(--mute);font:300 17px/1.4 Fraunces,serif;margin-top:6px}
+.rd details[open] .rd-names{display:none}
+.rd .rd-open{grid-area:open;align-self:center;display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink);border:1px solid var(--rule);border-radius:20px;padding:8px 14px}
+.rd .rd-open i{font-style:normal;color:var(--acc);transition:transform .3s}
+.rd details[open] .rd-open i{transform:rotate(45deg)}
+.rd .rd-open .c,.rd details[open] .rd-open .o{display:none}.rd details[open] .rd-open .c{display:inline}
+.rd summary:hover .rd-open{border-color:var(--mute)}
+@media(max-width:700px){.rd summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k open" "nm open" "hint hint" "names names"}}
 /* side rail */
 .rail{position:fixed;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .5s}
 .rail.show{opacity:1;pointer-events:auto}
@@ -138,22 +157,28 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <p class="how-k" data-en="How to read" data-zh="怎麼讀"></p>
     <div class="key" id="key"></div>
     <ol>
-      <li data-en="Each dot is one beat. Barlines group the beats into one breath." data-zh="一個點是一拍。小節線把拍子圍成一口氣。"></li>
-      <li data-en="× 20–48 means: play that breath 20 to 48 times, until the room settles." data-zh="× 20–48：這一口氣反覆 20 到 48 次，直到房間靜下來。"></li>
-      <li data-en="Before and after each movement: a few bars to settle, one sigh to close." data-zh="每個樂章前後：先安定幾小節，最後一次嘆息收尾。"></li>
-      <li data-en="The players decide when to move on. Holds are optional; if dizzy, breathe your own way." data-zh="何時往下走，由演奏者決定。屏息可省略；頭暈就照自己的方式呼吸。"></li>
+      <li><b>1</b><span data-en="One dot, one beat. Barlines make one breath." data-zh="一點一拍。小節線圍成一口氣。"></span></li>
+      <li><b>2</b><span data-en="× 20–48: repeat that breath 20 to 48 times." data-zh="× 20–48：這口氣反覆 20 到 48 次。"></span></li>
+      <li><b>3</b><span data-en="Settle in, play, close with one sigh." data-zh="先安定，再演奏，一次嘆息收尾。"></span></li>
+      <li><b>4</b><span data-en="Players choose when to move on. Holds are optional." data-zh="何時往下走，由演奏者決定。屏息可省略。"></span></li>
     </ol>
   </div>
 </header>
-<main id="mvs"></main>
 <section class="pg mv rd" id="read" aria-label="Read" style="min-height:auto">
   <details>
-    <summary><span class="nm" data-en="Read" data-zh="閱讀"></span><span class="hint" data-en="what each breath does, and where it comes from" data-zh="每種呼吸的作用與出處"></span></summary>
+    <summary>
+      <span class="rd-k" data-en="Read first, if you like" data-zh="想先讀，可以展開"></span>
+      <span class="nm" data-en="Read" data-zh="閱讀"></span>
+      <span class="hint" data-en="What each breath does, and where it comes from." data-zh="每種呼吸的作用，與它的出處。"></span>
+      <span class="rd-names">Room 室 · Tide 潮 · Square 方 · Still Air 靜氣 · Sigh 嘆</span>
+      <span class="rd-open" aria-hidden="true"><span class="o" data-en="Open" data-zh="展開"></span><span class="c" data-en="Close" data-zh="收起"></span><i>+</i></span>
+    </summary>
     <div id="rdlist"></div>
     <p class="note" data-en="Music, not treatment. Holds are optional; if dizzy, breathe your own way." data-zh="是音樂，不是治療。屏息可選；頭暈就用自己的方式呼吸。"></p>
     <ol class="src" id="rdsrc"></ol>
   </details>
 </section>
+<main id="mvs"></main>
 <section class="pg mv ses" id="sessions" aria-label="Sessions" style="min-height:auto">
   <div class="mh"><span class="nm" data-en="Sessions" data-zh="錄音與筆記"></span></div>
   <div id="slist"></div>
@@ -449,7 +474,7 @@ $("key").innerHTML = ["in", "hold", "out", "rest"].map(p => `<span><i class="d $
 
 // side rail: where you are in the suite (same pattern as the OMT home page)
 {
-  const items = MV.map(m => [m.k, m.n, m.main, m.zh]).concat([["read", "", "Read", "閱讀"], ["sessions", "", "Sessions", "錄音與筆記"]]);
+  const items = [["read", "", "Read", "閱讀"]].concat(MV.map(m => [m.k, m.n, m.main, m.zh])).concat([["sessions", "", "Sessions", "錄音與筆記"]]);
   $("rail").innerHTML = items.map(([k, n, en, zh]) => `<a href="#${k}" data-k="${k}"><span class="lab"><span data-en="${n ? n + " · " : ""}${en}" data-zh="${n ? n + " · " : ""}${zh}"></span></span><i class="dt"></i></a>`).join("");
   const links = [...$("rail").querySelectorAll("a")];
   const seen = new Map();
