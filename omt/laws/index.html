@@ -162,6 +162,9 @@
   footer a:hover{color:var(--lumen);}
 
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
+
+/* reading: no lone last words */
+h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 </style><style>
   .now{margin-top:3rem;border:1px solid var(--line-2);border-radius:18px;background:var(--ink-2);overflow:hidden;}
   .now-top{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem 2rem;align-items:center;padding:clamp(1.2rem,3vw,2.2rem);}

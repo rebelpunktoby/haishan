@@ -64,6 +64,9 @@ button[type=submit]:disabled{opacity:.5;cursor:wait}
 body.zh .en,body:not(.zh) .zh{display:none}
 @media(max-width:760px){main{grid-template-columns:1fr;padding-top:76px}.cover{max-width:420px}fieldset{grid-template-columns:1fr}.opt span{min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between}}
 @media(max-width:420px){.two{grid-template-columns:1fr}}
+
+/* reading: no lone last words */
+h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 </style>
 </head>
 <body>
