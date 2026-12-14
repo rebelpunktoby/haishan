@@ -110,8 +110,8 @@ function linkFor() { return `${location.origin}${location.pathname}?at=${atStr}&
 
 // ---------- words ----------
 const I18N = {
-  kick: { en: "Time travel", zh: "溯時" },
-  veil: { en: "Choose a moment.<br> Hear its sky.", zh: "某年，某日，某時——<br>那片天還在響。" },
+  kick: { en: "Time travel", zh: "時間旅行" },
+  veil: { en: "The machine rings the sky.<br> The mind brings the moment.", zh: "天，機器重算。<br>那一刻，心帶回來。" },
   l_date: { en: "Date", zh: "日期" }, l_time: { en: "Hour", zh: "時刻" }, l_place: { en: "Place", zh: "地點" },
   t_clock: { en: "by the clock there", zh: "依當地時鐘" }, t_sun: { en: "by the sun there", zh: "依當地真太陽時" },
   o_mine: { en: "Where I am", zh: "你的位置" }, o_other: { en: "Another place…", zh: "其他地點（經緯度）…" },
@@ -119,7 +119,7 @@ const I18N = {
   begin: { en: "Travel", zh: "回去" }, hint: { en: "Headphones recommended · Starts softly", zh: "建議使用耳機 · 聲音輕輕淡入" },
   pause: { en: "Pause", zh: "暫停" }, resume: { en: "Resume", zh: "繼續" }, again: { en: "Another moment", zh: "換一刻" },
   phones: { en: "Headphones", zh: "耳機" }, spk: { en: "Speakers", zh: "外放" },
-  share: { en: "Copy this moment", zh: "把那一刻寄出去" }, copied: { en: "Copied. The link carries the moment and the place.", zh: "已複製。那一刻，那個地方，都在連結裡。" },
+  share: { en: "Copy this moment", zh: "把那一刻寄出去" }, copied: { en: "Copied. The moment is in the link.", zh: "已複製。那一刻在連結裡。" },
   now: { en: "now", zh: "此刻" }, sun: { en: "Sun", zh: "日" }, there: { en: "there", zh: "彼時" },
   pnight: { en: "polar night", zh: "永夜" }, pday: { en: "midnight sun", zh: "永晝" },
   above: { en: "above", zh: "上" }, below: { en: "below", zh: "下" }, horizon: { en: "the horizon", zh: "地平線" },
@@ -127,11 +127,11 @@ const I18N = {
   locno: { en: "Location unavailable.", zh: "無法取得位置" }, waking: { en: "waking…", zh: "喚醒中…" },
   sounding: { en: "Sounding", zh: "正在響" }, voices: { en: "the voices alone", zh: "聲部而已" },
   a_sum: { en: "About", zh: "關於" },
-  a1: { en: "The engine does not remember.<br>You do.", zh: "聲境不記得。<br>記得的，是你。" },
-  a2: { en: "A date, an hour, a place. The sky of that moment is worked out again: the sun's height, the 時辰, the 節氣. The room rings it, and goes on from there.", zh: "給一日，一時，一地。<br>那天的日影、時辰、節氣，從頭算起；<br>室照著那片天鳴響，再往前走。" },
+  a1: { en: "The machine does not remember.<br>The mind does.", zh: "機器不記得。<br>心記得。" },
+  a2: { en: "For any moment, anywhere, it works out the sky — the sun’s height, the hour, the season — and lets the room ring it. Same moment, same sound.", zh: "任何一刻，任何一地，<br>它重算那片天，讓室響起。<br>同一刻，同一聲。" },
   a3: { en: "The same moment always sounds the same.", zh: "同一刻，回去幾次，<br>都是同一片聲音。" },
   a4: { en: "The hour is read by the sun at that place. The moon is shown, not sounded. Near the poles the light follows the sun's true height: a night can last all day, a day all night.", zh: "時辰，看當地的日。月，只見不鳴。<br>近極之地，光隨日高低：夜可終日，晝可通宵。" },
-  a5: { en: "A way of listening, nothing more.", zh: "只是一種聆聽。" },
+  a5: { en: "What comes back is yours. A way of listening, nothing more.", zh: "回來的，是你的。<br>只是一種聆聽。" },
   back: { en: "The engine, now →", zh: "回到此刻的聲境 →" },
   colophon: { en: "sound · body · space", zh: "聲 · 身 · 空" }
 };
