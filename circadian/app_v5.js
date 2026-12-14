@@ -285,6 +285,7 @@ function applyLang(next) {
   document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (I18N[k]) el.textContent = I18N[k][lang]; });
   if (powerBtn.querySelector("[data-i18n]")) powerBtn.querySelector("[data-i18n]").textContent = I18N[playing ? "pause" : "play"][lang];
   langBtn.textContent = lang === "en" ? "繁" : "EN";
+  document.querySelectorAll('a[href^="/omt/laws/"]').forEach(a => a.setAttribute("href", lang === "zh" ? "/omt/laws/?lang=zh" : "/omt/laws/"));
   langBtn.setAttribute("aria-label", lang === "en" ? "Switch to Traditional Chinese" : "Switch to English");
   pushClock();
   try { renderTimer(); } catch (_) {}

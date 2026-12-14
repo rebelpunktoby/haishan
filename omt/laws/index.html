@@ -216,20 +216,63 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
   @media(max-width:600px){.nav-links a[href^="#"]{display:none;}.nav-links{gap:1rem;}}
   .open{list-style:none;margin:0;padding:0;}
   .open li{padding:1rem 0;border-top:1px solid var(--line);font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(1.1rem,1rem + .5vw,1.4rem);color:#DEDBEC;}
+
+  /* sky · body · sound */
+  .nat{list-style:none;margin:2.4rem 0 0;padding:0;}
+  .nat li{display:grid;grid-template-columns:3.2rem 1fr;gap:1.1rem;padding:1.5rem 0;border-top:1px solid var(--line);}
+  .nat .g{font-family:"Noto Serif TC",var(--serif);font-weight:300;font-size:2.1rem;line-height:1;color:var(--mist);}
+  .nat p{margin:0 0 .55rem;max-width:62ch;color:var(--haze);text-wrap:pretty;}
+  .nat .h{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .1rem;font-family:var(--serif);font-size:1.18rem;color:var(--mist);margin-bottom:.6rem;}
+  .nat .h > span:first-child{margin-right:.35rem;}
+  .nat .e{color:#C9C6DC;border-left:1px solid var(--lumen);padding-left:.9rem;margin-top:.8rem;}
+  .nat sup,.src li::marker{font-family:var(--mono);font-size:.68em;color:var(--lumen);}
+  .nat sup{margin-left:.12em;}
+  body.lang-zh .nat p{letter-spacing:.04em;line-height:1.9;}
+  .src{margin:0;padding-left:1.4rem;display:grid;gap:.55rem;}
+  .src li{color:var(--haze);font-size:.86rem;line-height:1.6;}
+  .src a{color:var(--haze);text-decoration:none;border-bottom:1px solid var(--line-2);}
+  .src a:hover{color:var(--lumen);border-color:var(--lumen);}
+  /* articles: plain words, corpus wording on request */
+  .lawnote{margin:0 0 1.6rem;color:var(--haze);font-size:.92rem;}
+  .cw-btn{margin-left:.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lumen);background:none;border:1px solid rgba(143,227,210,.35);border-radius:16px;padding:.35rem .8rem;cursor:pointer;}
+  .cw-btn:hover{border-color:var(--lumen);}
+  .articles li{grid-template-columns:3rem 1fr;}
+  .articles li > .cw{grid-column:2;display:none;margin-top:.35rem;font-family:var(--mono);font-size:.72rem;line-height:1.7;letter-spacing:.02em;color:#8E8BAA;}
+  .articles.show-cw li > .cw{display:block;}
+  .articles b{text-wrap:pretty;}
+  .articles .zhi{letter-spacing:.12em;white-space:nowrap;}
+  body.lang-zh .articles b{letter-spacing:.06em;line-height:1.75;}
+  /* comfort */
+  .lens{line-height:1.55;}
+  .lens small{display:block;margin-top:.55rem;font-size:.82rem;line-height:1.55;color:#8E8BAA;}
+  .hexbox{display:grid;justify-items:center;gap:.45rem;}
+  .hex-cap{font-family:"Noto Serif TC",var(--serif);font-size:1rem!important;letter-spacing:.2em;color:var(--haze)!important;}
+  .seclabel{flex-wrap:wrap;row-gap:.5rem;}
+  .seclabel .idx{white-space:nowrap;}
+  .lead,.thesis,.open li,.stances em,.regs em{text-wrap:pretty;}
+  h1{text-wrap:balance;}
+  body.lang-zh .stances em,body.lang-zh .regs em{letter-spacing:.06em;line-height:1.75;}
+  .nav-right{display:flex;align-items:center;gap:1.2rem;}
+  @media(max-width:600px){.nav-links{display:none;}}
+  body.lang-zh h1 em,body.lang-zh .now-name,body.lang-zh .lens em,body.lang-zh .open li{font-style:normal;}
+  body.lang-zh .articles .zhi{white-space:normal;}
+  .now-time .rg{white-space:nowrap;}
+  @media(max-width:640px){.now-time .rg{display:block;}.now-time .sep{display:none;}}
+  @media(max-width:640px){.articles li,.nat li{grid-template-columns:2.4rem 1fr;gap:.9rem;}}
 </style>
 </head>
 <body>
 <div class="band">山海 OceanMountain · The Laws · Theory corpus 2026</div>
 <header class="nav" id="nav"><div class="wrap nav-row">
   <span class="knob-row"><a class="omt-knob" href="/#omt" aria-label="Back" title="Back">←</a><a class="brand" href="/">OceanMountain <b>/</b> 山海 OMT</a></span>
-  <nav class="nav-right"><div class="nav-links"><a href="/circadian/">Engine</a><a href="#now">Now</a><a href="#laws">Laws</a></div></nav>
+  <nav class="nav-right"><div class="nav-links"><a href="/circadian/" data-t="navE">Engine</a><a href="#now" data-t="navN">Now</a><a href="#sky" data-t="navS">Sky</a><a href="#laws" data-t="navL">Laws</a></div><button type="button" class="lang-toggle" id="langBtn" aria-label="Switch to Traditional Chinese">繁</button></nav>
 </div></header>
 <main>
   <section class="hero" id="now">
     <div class="wrap">
       <p class="eyebrow">山海 OceanMountain · 憲章</p>
-      <h1>The <em>Laws</em></h1>
-      <p class="thesis">Time initiates. It does not command. The listener completes the work.</p>
+      <h1 data-t="h1">The <em>Laws</em></h1>
+      <p class="thesis" data-t="thesis">Time begins the sound. It does not command. The listener completes the work.</p>
 
       <div class="now" aria-live="polite">
         <div class="now-top">
@@ -238,121 +281,232 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
             <div class="now-name" id="nName">—</div>
             <div class="now-time" id="nTime">—</div>
           </div>
-          <div><div class="hex" id="nHex" aria-hidden="true"></div><div class="hex-cap" id="nHexCap"></div></div>
+          <div class="hexbox"><div class="hex" id="nHex" aria-hidden="true"></div><div class="hex-cap" id="nHexCap"></div></div>
         </div>
-        <p class="lens"><span class="tag-r">R2</span> <b id="nChan">—</b> — attend to <span id="nLens">—</span>.<br><small style="color:var(--faint)">A lens for the work’s attention, never a statement about your body.</small></p>
+        <p class="lens"><span class="tag-r">R2</span> <span id="nLensLine">—</span><small data-t="lensNote">A lens for attention, never a statement about your body.</small></p>
         <div class="leans">
-          <div class="p"><span>Leans toward</span><b id="nP">—</b><em id="nPe"></em></div>
-          <div><span>Supported by</span><b id="nS">—</b><em id="nSe"></em></div>
-          <div><span>Rare, precious</span><b id="nR">—</b><em id="nRe"></em></div>
-          <div><span>Always present</span><b>安</b><em>embrace</em></div>
+          <div class="p"><span data-t="leanP">Leans toward</span><b id="nP">—</b><em id="nPe"></em></div>
+          <div><span data-t="leanS">Supported by</span><b id="nS">—</b><em id="nSe"></em></div>
+          <div><span data-t="leanR">Rare</span><b id="nR">—</b><em id="nRe"></em></div>
+          <div><span data-t="leanA">Always here</span><b>安</b><em id="nAe">embrace</em></div>
         </div>
         <div class="now-foot">
-          <span id="nNote">True solar time, estimated from your time zone. An hour leans; it never chooses.</span>
-          <button type="button" id="locBtn">Use my location</button>
+          <span id="nNote" data-t="note">Sun time, from your time zone. An hour leans; it never decides.</span>
+          <button type="button" id="locBtn" data-t="loc">Use my location</button>
         </div>
       </div>
       <div class="day" id="day" role="tablist" aria-label="The twelve double-hours"></div>
     </div>
   </section>
 
+  <section class="block" id="sky">
+    <div class="wrap">
+      <div class="seclabel"><span class="tag" data-t="skyTag">Sky · body · sound</span><span class="rule"></span><span class="idx" data-t="skyIdx">天 · 身 · 聲</span></div>
+      <p class="lead" data-t="skyLead">Six rhythms the work listens to. Each is marked: what is measured, what tradition says, and what the engine does with it.</p>
+      <ol class="nat">
+        <li><b class="g">日</b><div><p class="h"><span data-t="n1h">The sun · the day</span><span class="tag-r">R1</span></p>
+          <p data-t="n1a">Your body keeps a clock of about 24 hours, reset each day by light. The work that showed how it ticks won the 2017 Nobel Prize.<sup>1</sup></p>
+          <p class="e" data-t="n1e">So the engine follows the sun where you are, not the clock on the wall. Noon is when the sun is highest.</p></div></li>
+        <li><b class="g">節</b><div><p class="h"><span data-t="n2h">The sun · the year</span><span class="tag-r">R1</span><span class="tag-r">R2</span></p>
+          <p data-t="n2a">The 24 solar terms cut the sun’s yearly path into 15° steps. They were first read along the Yellow River and are world heritage since 2016.<sup>2</sup></p>
+          <p class="e" data-t="n2e">In the engine the term calls the sounds of the place (wind, rain, insects, birds), and the season sets the depth: winter lower, summer higher.</p></div></li>
+        <li><b class="g">月</b><div><p class="h"><span data-t="n3h">The moon</span><span class="tag-r">R2</span><span class="tag-r">R4</span></p>
+          <p data-t="n3a">The Neijing reads the body by the moon: as it is born the blood and qi gather, at the full moon they are full, as it empties they thin.<sup>3</sup> One field study found people sleep later and less in the nights before a full moon; other studies disagree.<sup>4</sup></p>
+          <p class="e" data-t="n3e">So the moon is shown, not sounded. It stays an open question.</p></div></li>
+        <li><b class="g">身</b><div><p class="h"><span data-t="n4h">The body · the hours</span><span class="tag-r">R2</span></p>
+          <p data-t="n4a">The organ clock, 子午流注, gives each 時辰 to one channel of the body. Its roots are in the Neijing; it took its full form around the 12th–14th centuries.<sup>5</sup></p>
+          <p class="e" data-t="n4e">Here it is only a lens for attention, the line under each hour above, never a statement about your body.</p></div></li>
+        <li><b class="g">卦</b><div><p class="h"><span data-t="n5h">Yin and yang · the turning</span><span class="tag-r">R2</span></p>
+          <p data-t="n5a">The twelve hexagrams of waxing and waning, from Han-dynasty Yijing learning, draw yang growing from midnight (復) to noon (乾), and yin growing back toward midnight (坤).<sup>6</sup></p>
+          <p class="e" data-t="n5e">The engine follows the same shape: toward noon its harmony travels furthest from home, and toward midnight it stays close.</p></div></li>
+        <li><b class="g">息</b><div><p class="h"><span data-t="n6h">The breath</span><span class="tag-r">R1</span><span class="tag-r">R3</span></p>
+          <p data-t="n6a">Breath is the one rhythm of the body you can both hear and choose.</p>
+          <p class="e" data-t="n6e">The engine breathes slower than everyday breathing (9 seconds by day, 16 at night), so you can breathe with it if you like. Nothing asks you to.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="block" id="stances">
     <div class="wrap">
-      <div class="seclabel"><span class="tag">Six stances</span><span class="rule"></span><span class="idx">氣機</span></div>
-      <p class="lead">The music takes a stance toward the moment. A stance is a relationship, never a promised outcome.</p>
+      <div class="seclabel"><span class="tag" data-t="stTag">Six stances</span><span class="rule"></span><span class="idx">氣機</span></div>
+      <p class="lead" data-t="stLead">The music leans toward one of six stances. A stance is a relationship, not a promise.</p>
       <div class="stances" style="margin-top:2.4rem">
-        <div><b>扶</b><span>Support</span><em>Hold steady from below.</em></div>
-        <div><b>定</b><span>Stabilize</span><em>Reduce variance, return to center.</em></div>
-        <div><b>疏</b><span>Release</span><em>Open outward and let go.</em></div>
-        <div><b>柔</b><span>Soften</span><em>Take the edge off, stay present.</em></div>
-        <div><b>動</b><span>Activate</span><em>Bring gentle energy. Awaken, never agitate.</em></div>
-        <div><b>安</b><span>Embrace</span><em>No vector. Keep the moment company.</em></div>
+        <div><b>扶</b><span data-t="s1">Support</span><em data-t="s1e">Hold steady from below.</em></div>
+        <div><b>定</b><span data-t="s2">Steady</span><em data-t="s2e">Fewer changes. Come back to centre.</em></div>
+        <div><b>疏</b><span data-t="s3">Release</span><em data-t="s3e">Open out and let go.</em></div>
+        <div><b>柔</b><span data-t="s4">Soften</span><em data-t="s4e">Take the edge off. Stay.</em></div>
+        <div><b>動</b><span data-t="s5">Wake</span><em data-t="s5e">A little energy. Wake, never stir up.</em></div>
+        <div><b>安</b><span data-t="s6">Embrace</span><em data-t="s6e">Change nothing. Keep the moment company.</em></div>
       </div>
     </div>
   </section>
 
   <section class="block" id="laws">
     <div class="wrap">
-      <div class="seclabel"><span class="tag">Constitution</span><span class="rule"></span><span class="idx">山海憲章 · ten articles</span></div>
-      <ol class="articles">
-        <li><b>Time initiates every sound and sets the question, never the answer.</b></li>
-        <li><b>The body-channel reading is a poetic lens for attention, never a claim about your body.</b></li>
-        <li><b>The music takes a stance — 扶 定 疏 柔 動 安 — and embrace, which changes nothing, is always available.</b></li>
-        <li><b>Silence is speech. Harmony is balanced relationship. Everything is relational material.</b></li>
-        <li><b>Reflection comes first. Any settling is its possible consequence, never the target.</b></li>
-        <li><b>No layer reaches past its neighbor. Every boundary is an interpretation with latitude.</b></li>
-        <li><b>OceanMountain makes no medical claim. It treats, balances and heals nothing. The listener completes the work.</b></li>
-        <li><b>No number — brainwave, tuning, “organ frequency” — is an emotional or medical truth.</b></li>
-        <li><b>Every mapping from cosmology to sound rests on a shared relational quality and stays open to revision.</b></li>
-        <li><b>Instruments, synthesis and exact sounds may change without limit. This constitution may not.</b></li>
+      <div class="seclabel"><span class="tag" data-t="lawTag">Ten articles</span><span class="rule"></span><span class="idx">山海憲章</span></div>
+      <p class="lawnote"><span data-t="lawNote">In plain words. The corpus wording does not change.</span> <button type="button" id="cwBtn" class="cw-btn" data-t="cwShow">Show the corpus wording</button></p>
+      <ol class="articles" id="articles">
+        <li><b data-t="a1">Time begins every sound. It asks; it never answers.</b><span class="cw">Time initiates every sound and sets the question, never the answer.</span></li>
+        <li><b data-t="a2">The body reading for each hour is a poem for attention, never a statement about your body.</b><span class="cw">The body-channel reading is a poetic lens for attention, never a claim about your body.</span></li>
+        <li><b data-t="a3">The music leans toward a stance (<span class="zhi">扶 定 疏 柔 動 安</span>). 安, which changes nothing, is always there.</b><span class="cw">The music takes a stance — 扶 定 疏 柔 動 安 — and embrace, which changes nothing, is always available.</span></li>
+        <li><b data-t="a4">Silence speaks too. Harmony is things in balance. Everything is made of relations.</b><span class="cw">Silence is speech. Harmony is balanced relationship. Everything is relational material.</span></li>
+        <li><b data-t="a5">Listening comes first. If you settle, that may follow, but it is never the goal.</b><span class="cw">Reflection comes first. Any settling is its possible consequence, never the target.</span></li>
+        <li><b data-t="a6">Each layer touches only its neighbour. Every border is read with some freedom.</b><span class="cw">No layer reaches past its neighbor. Every boundary is an interpretation with latitude.</span></li>
+        <li><b data-t="a7">This is not medicine. It treats, balances and heals nothing. You complete the work.</b><span class="cw">OceanMountain makes no medical claim. It treats, balances and heals nothing. The listener completes the work.</span></li>
+        <li><b data-t="a8">No number (a brainwave, a tuning, an “organ frequency”) is a truth about feeling or health.</b><span class="cw">No number — brainwave, tuning, “organ frequency” — is an emotional or medical truth.</span></li>
+        <li><b data-t="a9">Every link from sky to sound rests on a shared quality, and can be revised.</b><span class="cw">Every mapping from cosmology to sound rests on a shared relational quality and stays open to revision.</span></li>
+        <li><b data-t="a10">Instruments and sounds can change without limit. These ten articles cannot.</b><span class="cw">Instruments, synthesis and exact sounds may change without limit. This constitution may not.</span></li>
       </ol>
     </div>
   </section>
 
   <section class="block" id="registers">
     <div class="wrap">
-      <div class="seclabel"><span class="tag">Four registers</span><span class="rule"></span><span class="idx">how every claim is labelled</span></div>
+      <div class="seclabel"><span class="tag" data-t="rgTag">Four registers</span><span class="rule"></span><span class="idx" data-t="rgIdx">how each claim is marked</span></div>
       <div class="regs">
-        <div><b>R1</b><span>Measurable</span><em>The sun, the clock, the room.</em></div>
-        <div><b>R2</b><span>Traditional</span><em>A lens held with humility, revised by better readings.</em></div>
-        <div><b>R3</b><span>Artistic choice</span><em>Justified by relationship, revisable at will.</em></div>
-        <div><b>R4</b><span>Hypothesis</span><em>Offered, never promised.</em></div>
+        <div><b>R1</b><span data-t="r1">Measured</span><em data-t="r1e">The sun, the clock, the room.</em></div>
+        <div><b>R2</b><span data-t="r2">Tradition</span><em data-t="r2e">A lens, held lightly and open to better readings.</em></div>
+        <div><b>R3</b><span data-t="r3">Artistic choice</span><em data-t="r3e">Chosen for the relationship. Free to change.</em></div>
+        <div><b>R4</b><span data-t="r4">Hypothesis</span><em data-t="r4e">Offered, never promised.</em></div>
       </div>
-      <h3>Open questions</h3>
+      <h3 data-t="oqTag">Open questions</h3>
       <ul class="open">
-        <li>Where does memory end and forgetting begin?</li>
-        <li>When does a return feel like returning?</li>
-        <li>How should the work change over years, not hours?</li>
+        <li data-t="q1">Where does memory end and forgetting begin?</li>
+        <li data-t="q2">When does a return feel like returning?</li>
+        <li data-t="q3">How should the work change over years, not hours?</li>
       </ul>
+      <h3 data-t="srcTag">Sources</h3>
+      <ol class="src">
+        <li><a href="https://www.nobelprize.org/prizes/medicine/2017/press-release/" target="_blank" rel="noopener">The Nobel Prize in Physiology or Medicine 2017: Hall, Rosbash, Young, the molecular clock of the circadian rhythm.</a></li>
+        <li><a href="https://ich.unesco.org/en/RL/the-twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647" target="_blank" rel="noopener">UNESCO: The Twenty-Four Solar Terms, inscribed 2016.</a></li>
+        <li><a href="https://ctext.org/huangdi-neijing/zh" target="_blank" rel="noopener">《黃帝內經·素問·八正神明論》：「月始生，則血氣始精……月郭滿，則血氣實……月郭空，則……衛氣去。」</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/33571126/" target="_blank" rel="noopener">Casiraghi et al., “Moonstruck sleep,” Science Advances 7 (2021).</a></li>
+        <li><a href="https://www.airitilibrary.com/Article/Detail/16805585-201904-201905280013-201905280013-89-123" target="_blank" rel="noopener">鄭宛鈞、楊仕哲〈子午流注中醫預測模型的建構〉《科技、醫療與社會》，2019.</a></li>
+        <li><a href="https://www.cuhk.edu.hk/ics/journal/articles/v69p001.pdf" target="_blank" rel="noopener">孫基然〈早期卦氣思想溯源〉《中國文化研究所學報》第69期，香港中文大學.</a></li>
+      </ol>
     </div>
   </section>
 </main>
 <footer><div class="wrap">
-  <a href="/circadian/">OMT engine β ↗</a>
+  <a href="/circadian/" data-t="footEngine">OMT engine β ↗</a>
   <a href="/#omt">← OceanMountain</a>
-  <span>Excerpted from the OceanMountain theory corpus, 2026. © <span id="yr"></span></span>
+  <span><span data-t="foot">From the OceanMountain theory corpus</span> · © <span id="yr"></span></span>
 </div></footer>
 <script>
 (function(){
 "use strict";
-var ST={"扶":"support","定":"stabilize","疏":"release","柔":"soften","動":"activate","安":"embrace"};
+var T={
+ h1:['The <em>Laws</em>','山海<em>憲章</em>'],
+ thesis:['Time begins the sound. It does not command. The listener completes the work.','時間開啟聲音，卻不發號施令。完成作品的，是聆聽的人。'],
+ lensNote:['A lens for attention, never a statement about your body.','只是引導注意的視角，從不是對你身體的判斷。'],
+ leanP:['Leans toward','傾向'],leanS:['Supported by','承托'],leanR:['Rare','少有'],leanA:['Always here','一直都在'],
+ note:['Sun time, from your time zone. An hour leans; it never decides.','依日之時，由你的時區推算。時辰只是傾向，從不決定。'],
+ loc:['Use my location','用我的位置'],
+ skyTag:['Sky · body · sound','天 · 身 · 聲'],skyIdx:['天 · 身 · 聲','sky · body · sound'],
+ skyLead:['Six rhythms the work listens to. Each is marked: what is measured, what tradition says, and what the engine does with it.','作品聆聽的六種節律。每一種都分清：量得到的、傳統說的，以及聲境怎樣用它。'],
+ n1h:['The sun · the day','日 · 一天'],
+ n1a:['Your body keeps a clock of about 24 hours, reset each day by light. The work that showed how it ticks won the 2017 Nobel Prize.<sup>1</sup>','身體裡有一座約二十四小時的鐘，每天由光重新校準。揭示它如何運轉的研究，獲得 2017 年諾貝爾獎。<sup>1</sup>'],
+ n1e:['So the engine follows the sun where you are, not the clock on the wall. Noon is when the sun is highest.','所以聲境跟隨你所在之處的太陽，不跟牆上的鐘：正午，是日最高的時候。'],
+ n2h:['The sun · the year','日 · 一年'],
+ n2a:['The 24 solar terms cut the sun’s yearly path into 15° steps. They were first read along the Yellow River and are world heritage since 2016.<sup>2</sup>','二十四節氣把太陽一年的路分成每段 15°。最早在黃河流域觀察而來，2016 年列為人類非物質文化遺產。<sup>2</sup>'],
+ n2e:['In the engine the term calls the sounds of the place (wind, rain, insects, birds), and the season sets the depth: winter lower, summer higher.','在聲境裡，節氣召來此地的聲音：風、雨、蟲、鳥；季節定下深淺：冬低，夏高。'],
+ n3h:['The moon','月'],
+ n3a:['The Neijing reads the body by the moon: as it is born the blood and qi gather, at the full moon they are full, as it empties they thin.<sup>3</sup> One field study found people sleep later and less in the nights before a full moon; other studies disagree.<sup>4</sup>','《內經》以月讀身：月始生，血氣始聚；月滿，血氣實；月空，則漸虛。<sup>3</sup> 一項田野研究發現，滿月前幾晚，人睡得較晚、較少；其他研究並不一致。<sup>4</sup>'],
+ n3e:['So the moon is shown, not sounded. It stays an open question.','所以月只顯示，不發聲。它仍是一個開放的問題。'],
+ n4h:['The body · the hours','身 · 時辰'],
+ n4a:['The organ clock, 子午流注, gives each 時辰 to one channel of the body. Its roots are in the Neijing; it took its full form around the 12th–14th centuries.<sup>5</sup>','子午流注把每個時辰歸於身體的一條經脈。根源在《內經》，約在十二至十四世紀（金元）成形。<sup>5</sup>'],
+ n4e:['Here it is only a lens for attention, the line under each hour above, never a statement about your body.','在這裡它只是引導注意的視角，就是上方每個時辰下的那一句，從不是對你身體的判斷。'],
+ n5h:['Yin and yang · the turning','陰陽 · 消長'],
+ n5a:['The twelve hexagrams of waxing and waning, from Han-dynasty Yijing learning, draw yang growing from midnight (復) to noon (乾), and yin growing back toward midnight (坤).<sup>6</sup>','十二消息卦出自漢代易學：陽從子夜（復）長到正午（乾），陰再長回子夜（坤）。<sup>6</sup>'],
+ n5e:['The engine follows the same shape: toward noon its harmony travels furthest from home, and toward midnight it stays close.','聲境也走同樣的形狀：近正午，和聲走得離家最遠；近子夜，它留在家附近。'],
+ n6h:['The breath','息'],
+ n6a:['Breath is the one rhythm of the body you can both hear and choose.','呼吸，是身體裡唯一既聽得見、又能自己選擇的節律。'],
+ n6e:['The engine breathes slower than everyday breathing (9 seconds by day, 16 at night), so you can breathe with it if you like. Nothing asks you to.','聲境的呼吸比日常更慢：白天約 9 秒，夜裡約 16 秒。你可以跟著呼吸，若你願意。沒有甚麼要求你這樣做。'],
+ stTag:['Six stances','六種姿態'],
+ stLead:['The music leans toward one of six stances. A stance is a relationship, not a promise.','音樂傾向六種姿態之一。姿態是一種關係，不是承諾。'],
+ s1:['Support','扶持'],s1e:['Hold steady from below.','從下方穩穩托住。'],
+ s2:['Steady','安定'],s2e:['Fewer changes. Come back to centre.','少一點變化，回到中心。'],
+ s3:['Release','疏放'],s3e:['Open out and let go.','向外打開，放下。'],
+ s4:['Soften','柔和'],s4e:['Take the edge off. Stay.','磨去稜角，仍然在場。'],
+ s5:['Wake','喚醒'],s5e:['A little energy. Wake, never stir up.','一點點能量。喚醒，不擾動。'],
+ s6:['Embrace','擁抱'],s6e:['Change nothing. Keep the moment company.','甚麼都不改變，陪著此刻。'],
+ lawTag:['Ten articles','十條'],
+ lawNote:['In plain words. The corpus wording does not change.','以平白的話寫出。原文不變。'],
+ cwShow:['Show the corpus wording','看原文'],cwHide:['Hide the corpus wording','收起原文'],
+ a1:['Time begins every sound. It asks; it never answers.','時間開啟每一個聲音。它只提問，不給答案。'],
+ a2:['The body reading for each hour is a poem for attention, never a statement about your body.','每個時辰的身體解讀，是引導注意的詩，從不是對你身體的判斷。'],
+ a3:['The music leans toward a stance (<span class="zhi">扶 定 疏 柔 動 安</span>). 安, which changes nothing, is always there.','音樂傾向一種姿態（<span class="zhi">扶 定 疏 柔 動 安</span>）。安，甚麼都不改變，永遠都在。'],
+ a4:['Silence speaks too. Harmony is things in balance. Everything is made of relations.','靜默也在說話。和聲是關係的平衡。一切都由關係構成。'],
+ a5:['Listening comes first. If you settle, that may follow, but it is never the goal.','先是聆聽。若你因此安定，那或許隨之而來，卻從不是目標。'],
+ a6:['Each layer touches only its neighbour. Every border is read with some freedom.','每一層只觸及相鄰的一層。每條邊界，都留有詮釋的餘地。'],
+ a7:['This is not medicine. It treats, balances and heals nothing. You complete the work.','這不是醫療。它不治療、不調和、也不療癒任何事。完成作品的，是你。'],
+ a8:['No number (a brainwave, a tuning, an “organ frequency”) is a truth about feeling or health.','沒有任何數字，無論腦波、調音，還是所謂「器官頻率」，是關於情緒或健康的真理。'],
+ a9:['Every link from sky to sound rests on a shared quality, and can be revised.','從天象到聲音的每個對應，都建立在共有的特質上，也都可以修正。'],
+ a10:['Instruments and sounds can change without limit. These ten articles cannot.','樂器與聲音可以無限改變。這十條不變。'],
+ rgTag:['Four registers','四種標記'],rgIdx:['how each claim is marked','每個說法的來處'],
+ r1:['Measured','量得到'],r1e:['The sun, the clock, the room.','太陽、時鐘、空間。'],
+ r2:['Tradition','傳統'],r2e:['A lens, held lightly and open to better readings.','一種視角，輕輕握著，等待更好的解讀。'],
+ r3:['Artistic choice','藝術選擇'],r3e:['Chosen for the relationship. Free to change.','為關係而選，可以自由改變。'],
+ r4:['Hypothesis','假設'],r4e:['Offered, never promised.','提出，從不承諾。'],
+ oqTag:['Open questions','未解的問題'],
+ q1:['Where does memory end and forgetting begin?','記憶在哪裡結束，遺忘從哪裡開始？'],
+ q2:['When does a return feel like returning?','回來，何時才感覺是回來？'],
+ q3:['How should the work change over years, not hours?','作品應當怎樣隨年月，而不只隨時辰改變？'],
+ srcTag:['Sources','出處'],
+ foot:['From the OceanMountain theory corpus','出自山海理論文集'],footEngine:['OMT engine β ↗','聲境 β ↗'],
+ navE:['Engine','聲境'],navN:['Now','此刻'],navS:['Sky','天'],navL:['Laws','憲章']
+};
+var ST={"扶":["support","扶"],"定":["steady","定"],"疏":["release","疏"],"柔":["soften","柔"],"動":["wake","動"],"安":["embrace","安"]};
+// 時辰 · name · start hour · organ (zh, en) · yang lines · leans (primary, support, rare) · lens (en, zh) · hexagram
 var H=[
- ["子","the Hinge",23,"膽 gallbladder",1,"安","定","動","the turning itself — the moment that cannot be forced, only kept company","復"],
- ["丑","the Root Dark",1,"肝 liver",2,"扶","安","疏","what grows without being watched","臨"],
- ["寅","the First Breath",3,"肺 lung",3,"動","扶","安","inhalation before light","泰"],
- ["卯","the Clearing Light",5,"大腸 large intestine",4,"動","疏","定","clearing as a form of arrival","大壯"],
- ["辰","the Intake",7,"胃 stomach",5,"扶","動","疏","receiving as work","夬"],
- ["巳","the Steady Work",9,"脾 spleen",6,"定","柔","動","change so steady it does not look like change","乾"],
- ["午","the Radiant Still Point",11,"心 heart",5,"安","動","疏","radiance that does not grasp","姤"],
- ["未","the Softened Glare",13,"小腸 small intestine",4,"柔","定","動","discernment without force","遯"],
- ["申","the Second Clarity",15,"膀胱 bladder",3,"定","柔","動","clarity that persists","否"],
- ["酉","the Gathering Dusk",17,"腎 kidney",2,"疏","扶","動","the store beneath the letting-go","觀"],
- ["戌","the Hearth",19,"心包 pericardium",1,"柔","安","疏","the tended interior","剝"],
- ["亥","the Dissolving",21,"三焦 triple burner",0,"疏","安","定","boundaries thinning","坤"]];
-var lon=null, sel=null, cur=null;
+ ["子",["the Hinge","夜之樞"],23,["膽","gallbladder"],1,"安","定","動",["the turning itself, a moment that cannot be forced, only kept company","轉折本身：不能催促，只能陪伴的一刻"],"復"],
+ ["丑",["the Root Dark","根之暗"],1,["肝","liver"],2,"扶","安","疏",["what grows without being watched","不被注視而生長的"],"臨"],
+ ["寅",["the First Breath","初息"],3,["肺","lung"],3,"動","扶","安",["the breath before light","天光之前的吸氣"],"泰"],
+ ["卯",["the Clearing Light","天將明"],5,["大腸","large intestine"],4,"動","疏","定",["clearing, as a way of arriving","清空，也是一種抵達"],"大壯"],
+ ["辰",["the Intake","納入"],7,["胃","stomach"],5,"扶","動","疏",["receiving, as a kind of work","接收，也是一種工作"],"夬"],
+ ["巳",["the Steady Work","穩作"],9,["脾","spleen"],6,"定","柔","動",["change so steady it does not look like change","穩得看不出是變化的變化"],"乾"],
+ ["午",["the Still Point","正午之靜"],11,["心","heart"],5,"安","動","疏",["light that does not grasp","不抓取的光"],"姤"],
+ ["未",["the Softened Glare","光漸柔"],13,["小腸","small intestine"],4,"柔","定","動",["seeing clearly, without force","不用力的分辨"],"遯"],
+ ["申",["the Second Clarity","再明"],15,["膀胱","bladder"],3,"定","柔","動",["clarity that stays","持續的清明"],"否"],
+ ["酉",["the Gathering Dusk","歸降"],17,["腎","kidney"],2,"疏","扶","動",["what is kept beneath the letting go","放下之下所存的"],"觀"],
+ ["戌",["the Hearth","守暮"],19,["心包","pericardium"],1,"柔","安","疏",["the inside, tended","被照看的內裡"],"剝"],
+ ["亥",["the Dissolving","深時"],21,["三焦","triple burner"],0,"疏","安","定",["edges thinning","邊界漸薄"],"坤"]];
+var lon=null, sel=null, cur=null, lang="en", lastM=null, cwOn=false;
 function $(i){return document.getElementById(i);}
+function t(k){return T[k]?T[k][lang==="zh"?1:0]:"";}
 function eot(d){var s=Date.UTC(d.getUTCFullYear(),0,0);var n=(d-s)/864e5;var B=2*Math.PI*(n-81)/364;return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);}
 function solarMin(d){var L=lon!==null?lon:-d.getTimezoneOffset()/4;var u=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;return ((u+L*4+eot(d))%1440+1440)%1440;}
 function idx(m){return Math.floor(((m+60)%1440)/120);}
 function hm(m){m=Math.floor(m);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
-function hex(i){var h=H[i],n=h[4],rising=i<6||i==0,html="";
-  // lines bottom to top: rising phase (子→巳) yang grows from bottom; falling (午→亥) yin grows from bottom
+function hex(i){var h=H[i],n=h[4],html="";
   for(var k=0;k<6;k++){var yang=(i<=5)?(k<n):(k>=6-n);html+='<i class="'+(yang?"":"yin")+'"></i>';}
   $("nHex").innerHTML=html;$("nHexCap").textContent=h[9];}
-function show(i,isNow,m){var h=H[i];$("nGlyph").textContent=h[0]+"時";$("nName").textContent=h[1];
-  var a=h[2],b=(h[2]+2)%24;$("nTime").textContent=(isNow?"Now · true solar "+hm(m)+" · ":"")+String(a).padStart(2,"0")+":00–"+String(b).padStart(2,"0")+":00";
-  $("nChan").textContent=h[3];$("nLens").textContent=h[8];
-  $("nP").textContent=h[5];$("nPe").textContent=ST[h[5]];$("nS").textContent=h[6];$("nSe").textContent=ST[h[6]];$("nR").textContent=h[7];$("nRe").textContent=ST[h[7]];
-  hex(i);[].forEach.call($("day").children,function(b,k){b.classList.toggle("sel",k===i);b.classList.toggle("cur",k===cur);b.setAttribute("aria-selected",k===i);});}
-function tick(){var d=new Date(),m=solarMin(d);cur=idx(m);if(sel===null)show(cur,true,m);else[].forEach.call($("day").children,function(b,k){b.classList.toggle("cur",k===cur);});}
+function st(c){return ST[c][lang==="zh"?1:0];}
+function show(i,isNow,m){var h=H[i],z=lang==="zh";$("nGlyph").textContent=h[0]+"時";$("nName").textContent=h[1][z?1:0];
+  var a=h[2],b=(h[2]+2)%24,range=String(a).padStart(2,"0")+":00–"+String(b).padStart(2,"0")+":00";
+  $("nTime").innerHTML=isNow?((z?"此刻 · 依日 ":"Now · by the sun ")+hm(m)+" <span class=\"rg\"><span class=\"sep\">· </span>"+range+"</span>"):range;
+  $("nLensLine").innerHTML=z?("舊說把此時歸於<b>"+h[3][0]+"</b>。在這裡，它提醒：<em>"+h[8][1]+"</em>。"):("The old reading gives this hour to <b>"+h[3][0]+" "+h[3][1]+"</b>. Here it asks for <em>"+h[8][0]+"</em>.");
+  $("nP").textContent=h[5];$("nPe").textContent=z?"":st(h[5]);$("nS").textContent=h[6];$("nSe").textContent=z?"":st(h[6]);$("nR").textContent=h[7];$("nRe").textContent=z?"":st(h[7]);$("nAe").textContent=z?"":"embrace";
+  hex(i);[].forEach.call($("day").children,function(btn,k){btn.classList.toggle("sel",k===i);btn.classList.toggle("cur",k===cur);btn.setAttribute("aria-selected",k===i);});}
+function tick(){var d=new Date(),m=solarMin(d);lastM=m;cur=idx(m);if(sel===null)show(cur,true,m);else[].forEach.call($("day").children,function(btn,k){btn.classList.toggle("cur",k===cur);});}
+function applyLang(next){lang=next;var z=lang==="zh";
+  document.documentElement.lang=z?"zh-Hant":"en";document.body.classList.toggle("lang-zh",z);
+  document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(T[k])el.innerHTML=t(k);});
+  $("cwBtn").innerHTML=t(cwOn?"cwHide":"cwShow");
+  $("langBtn").textContent=z?"EN":"繁";$("langBtn").setAttribute("aria-label",z?"Switch to English":"Switch to Traditional Chinese");
+  if(sel===null)show(cur,true,lastM);else show(sel,false);
+  try{var u=new URL(location.href);if(z)u.searchParams.set("lang","zh");else u.searchParams.delete("lang");history.replaceState(null,"",u);}catch(e){}}
 H.forEach(function(h,k){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.innerHTML=h[0]+"<small>"+String(h[2]).padStart(2,"0")+"</small>";
   b.addEventListener("click",function(){if(k===cur){sel=null;tick();}else{sel=k;show(k,false);}});$("day").appendChild(b);});
-$("locBtn").addEventListener("click",function(){if(!navigator.geolocation){$("nNote").textContent="Location isn't available in this browser.";return;}
-  navigator.geolocation.getCurrentPosition(function(p){lon=p.coords.longitude;$("nNote").textContent="True solar time for your longitude ("+lon.toFixed(1)+"°). Your location stays in your browser.";$("locBtn").hidden=true;sel=null;tick();},
-  function(){$("nNote").textContent="Location not shared — using your time zone instead.";});});
+$("locBtn").addEventListener("click",function(){var z=lang==="zh";if(!navigator.geolocation){$("nNote").textContent=z?"這個瀏覽器無法提供位置。":"Location isn’t available in this browser.";return;}
+  navigator.geolocation.getCurrentPosition(function(p){lon=p.coords.longitude;$("nNote").textContent=(lang==="zh")?("依你所在經度（"+lon.toFixed(1)+"°）的太陽時間。位置只留在你的瀏覽器。"):("Sun time for your longitude ("+lon.toFixed(1)+"°). Your location stays in your browser.");$("locBtn").hidden=true;sel=null;tick();},
+  function(){$("nNote").textContent=(lang==="zh")?"沒有分享位置，改用你的時區。":"Location not shared. Using your time zone.";});});
+$("cwBtn").addEventListener("click",function(){cwOn=!cwOn;$("articles").classList.toggle("show-cw",cwOn);$("cwBtn").innerHTML=t(cwOn?"cwHide":"cwShow");});
+$("langBtn").addEventListener("click",function(){applyLang(lang==="zh"?"en":"zh");});
 var nav=$("nav");function onS(){nav.classList.toggle("scrolled",scrollY>30);}onS();addEventListener("scroll",onS,{passive:true});
 $("yr").textContent=new Date().getFullYear();
 tick();setInterval(tick,30000);
+var q=new URLSearchParams(location.search).get("lang");if(q==="zh")applyLang("zh");
 })();
 </script>
 <script src="/omt/knob.js"></script>
