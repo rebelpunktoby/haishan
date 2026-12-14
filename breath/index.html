@@ -18,12 +18,11 @@
   --rule:light-dark(#d9d5cb,#23272b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y proximity}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
-.pg{min-height:100vh;padding:clamp(28px,5vw,72px) max(6vw,18px);max-width:1340px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+.pg{min-height:100vh;padding:clamp(28px,5vw,72px) max(6vw,18px);max-width:1340px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
 
 .home{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:8;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:50%;
-  font:400 17px/1 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px)}
+  font:400 17px/1 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 94%,transparent);}
 .home:hover{border-color:var(--mute)}.home:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 h1{font:300 clamp(40px,7vw,84px)/1 Fraunces,Georgia,serif;margin:0}h1 span{color:var(--mute);font-size:.5em;margin-left:.25em}
 .sub{color:var(--mute);margin:14px 0 0}
@@ -35,7 +34,7 @@ button[data-en],#pPlay{display:inline-grid;place-items:center}
 button[data-en]>span,#pPlay>span{grid-area:1/1}
 html[lang=en] button .lz,html[lang|=zh] button .le,#pPlay>span+span{visibility:hidden}
 #bLang{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:8;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;
-  font:500 13px/1 "Space Grotesk",sans-serif;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px)}
+  font:500 13px/1 "Space Grotesk",sans-serif;background:color-mix(in srgb,var(--bg) 94%,transparent);}
 button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(40px,8vh,90px)}
 .tile{display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;border-radius:4px;min-height:clamp(120px,20vh,190px);text-decoration:none;color:var(--ink);
@@ -87,6 +86,25 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rd .note{color:var(--mute);font-size:14px;margin:22px 0 10px}
 .src{color:var(--mute);font-size:13px;padding-left:20px;margin:0}.src a{color:var(--mute)}.src a:hover{color:var(--ink)}
 @media(max-width:800px){.rrow{grid-template-columns:minmax(0,1fr)}}
+
+/* how to read */
+.how{margin-top:clamp(28px,5vh,48px);padding-top:clamp(18px,3vh,28px);border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:10px 32px;align-items:start}
+.how-k{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--elec)}
+.how .key{margin:0;grid-column:2}
+.how ol{grid-column:2;margin:0;padding-left:1.2em;color:var(--mute);font-size:15px;line-height:1.65;max-width:62ch}
+.how li{padding-left:.2em}
+.rep small{font:400 13px "Space Grotesk",sans-serif;color:var(--mute)}
+@media(max-width:700px){.how{grid-template-columns:1fr}.how .key,.how ol{grid-column:1}}
+/* side rail */
+.rail{position:fixed;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .5s}
+.rail.show{opacity:1;pointer-events:auto}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--mute);font:500 11px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;min-height:22px}
+.rail .lab{opacity:0;transform:translateX(4px);transition:opacity .4s,transform .4s;white-space:nowrap}
+.rail a:hover .lab,.rail a.on .lab{opacity:1;transform:none}
+.rail a.on{color:var(--ink)}
+.rail .dt{width:6px;height:6px;border-radius:50%;background:var(--rule);flex:none;transition:transform .4s,background .4s}
+.rail a.on .dt{background:var(--elec);transform:scale(1.5)}
+@media(max-width:700px){.rail .lab{display:none}.rail{right:6px;gap:12px}}
 /* perform: always night */
 #pf{position:fixed;inset:0;z-index:9;background:#07080a;color:#ece8df;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,3vw,32px)}
 #pf[hidden]{display:none}
@@ -103,7 +121,7 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #pf button{color:#ece8df;border-color:#2d3237}#pf button.on{border-color:#e5b49c;color:#e5b49c}
 @media(max-width:700px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{flex-direction:column;align-items:stretch}.side{width:auto;flex-direction:row}.side .mini{width:90px}.arrow{display:none}
   .dots{height:48px}.d{--ds:9px}}
-@media(prefers-reduced-motion:reduce){#ce,#cz{transition:none}html{scroll-snap-type:none}}
+@media(prefers-reduced-motion:reduce){#ce,#cz{transition:none}}
 
   /* reading: headings balance their lines, paragraphs avoid a lone last word */
   h1,h2,h3,h4{text-wrap:balance}p,li,dd,blockquote,figcaption{text-wrap:pretty}
@@ -113,14 +131,24 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 <button id="bLang" aria-label="Switch language">中</button><a class="home" href="/#work" aria-label="Back" title="Back" onclick="return goBack()">←</a>
 <header class="pg" id="top">
   <h1>Breath <span>息</span></h1>
-  <p class="sub" data-en="Still Air · four movements for any instruments and a breathing room" data-zh="靜氣 · 為任何樂器與呼吸的房間而寫的四個樂章"></p>
+  <p class="sub" data-en="Still Air · four movements for any instruments, played with the breath" data-zh="靜氣 · 四個樂章，任何樂器，跟著呼吸奏"></p>
   <div class="ctl"><button class="go" id="bSuite" data-en="Perform the suite" data-zh="演出全曲"></button></div>
   <nav class="idx" id="idx" aria-label="Movements"></nav>
+  <div class="how">
+    <p class="how-k" data-en="How to read" data-zh="怎麼讀"></p>
+    <div class="key" id="key"></div>
+    <ol>
+      <li data-en="Each dot is one beat. Barlines group the beats into one breath." data-zh="一個點是一拍。小節線把拍子圍成一口氣。"></li>
+      <li data-en="× 20–48 means: play that breath 20 to 48 times, until the room settles." data-zh="× 20–48：這一口氣反覆 20 到 48 次，直到房間靜下來。"></li>
+      <li data-en="Before and after each movement: a few bars to settle, one sigh to close." data-zh="每個樂章前後：先安定幾小節，最後一次嘆息收尾。"></li>
+      <li data-en="The players decide when to move on. Holds are optional; if dizzy, breathe your own way." data-zh="何時往下走，由演奏者決定。屏息可省略；頭暈就照自己的方式呼吸。"></li>
+    </ol>
+  </div>
 </header>
 <main id="mvs"></main>
 <section class="pg mv rd" id="read" aria-label="Read" style="min-height:auto">
   <details>
-    <summary><span class="nm" data-en="Read" data-zh="閱讀"></span><span class="hint" data-en="for · from" data-zh="為何 · 從何"></span></summary>
+    <summary><span class="nm" data-en="Read" data-zh="閱讀"></span><span class="hint" data-en="what each breath does, and where it comes from" data-zh="每種呼吸的作用與出處"></span></summary>
     <div id="rdlist"></div>
     <p class="note" data-en="Music, not treatment. Holds are optional; if dizzy, breathe your own way." data-zh="是音樂，不是治療。屏息可選；頭暈就用自己的方式呼吸。"></p>
     <ol class="src" id="rdsrc"></ol>
@@ -131,9 +159,9 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   <div id="slist"></div>
 </section>
 <footer class="pg" style="min-height:auto">
-  <div class="key" id="key"></div>
-  <p class="sub" data-en="Each movement breathes until it settles; the musician moves on. Holds are optional." data-zh="每個樂章呼吸到安定為止，由演奏者決定何時前進。屏息可選。"></p>
+  <p class="sub" data-en="Music, not treatment. Open for anyone to play." data-zh="是音樂，不是治療。歡迎任何人來演奏。"></p>
 </footer>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
 
 <div id="pf" hidden>
   <div class="pt"><span id="psec"></span><span id="pcount"></span></div>
@@ -338,10 +366,10 @@ const $ = id => document.getElementById(id);
 let lang = "en";
 const PZ = { in: "吸", "top-up": "再吸", hold: "屏", out: "吐", rest: "歇", free: "自然" };
 const MV = [
-  { k: "m1", n: "I", main: "Tide", zh: "潮", rate: "6.4", alpha: "38%", rel: ["any interval · opens on the in, closes on the out", "任何音程 · 吸氣時張開，吐氣時收合"] },
-  { k: "m2", n: "II", main: "Square", zh: "方", rate: "3.75", alpha: "60%", rel: ["one shape, four sides · rise, hold, fall, silence", "一個形狀，四邊 · 升、持、降、靜"] },
-  { k: "m3", n: "III", main: "Still Air", zh: "靜氣", rate: "", alpha: "0%", rel: ["only what is already sounding · just the distance moves", "只用已在響的聲音 · 只有距離在動"] },
-  { k: "m4", n: "IV", main: "Sigh", zh: "嘆", rate: "7.5", alpha: "26%", rel: ["two small steps up, one long fall", "兩小步向上，一次長長落下"] }
+  { k: "m1", n: "I", main: "Tide", zh: "潮", rate: "6.4", alpha: "38%", rel: ["Any interval. It opens as you breathe in and closes as you breathe out.", "任何音程。吸氣時打開，吐氣時合上。"] },
+  { k: "m2", n: "II", main: "Square", zh: "方", rate: "3.75", alpha: "60%", rel: ["One shape with four sides: rise, hold, fall, silence.", "一個四邊的形狀：升、停、落、靜。"] },
+  { k: "m3", n: "III", main: "Still Air", zh: "靜氣", rate: "", alpha: "0%", rel: ["Play only what is already sounding. Only the distance moves.", "只用已在響的聲音。只有遠近在變。"] },
+  { k: "m4", n: "IV", main: "Sigh", zh: "嘆", rate: "7.5", alpha: "26%", rel: ["Two small steps up, then one long fall.", "兩小步向上，然後長長落下。"] }
 ];
 const T = (en, zh) => `<span data-en="${en}" data-zh="${zh}"></span>`;
 const secOf = (k, name) => TLB.PIECES[k].sections.find(s => s.name === name);
@@ -357,30 +385,30 @@ function breathBars(src) {
   }
   return `<div class="bars">${html}</div>`;
 }
-const settleMini = `<div class="side"><div class="mini">${"<i class='d free' style='--ds:7px'></i>".repeat(4)}</div>${T("settle", "安定")}</div>`;
-const sighMini = `<div class="side"><div class="mini"><i class="d in" style="--ds:7px"></i><i class="d in" style="--ds:7px"></i><i class="d topup" style="--ds:7px"></i><i class="d out" style="--ds:7px"></i></div>${T("one sigh", "一次嘆息")}</div>`;
+const settleMini = `<div class="side"><div class="mini">${"<i class='d free' style='--ds:7px'></i>".repeat(4)}</div>${T("4 bars to settle", "先安定四小節")}</div>`;
+const sighMini = `<div class="side"><div class="mini"><i class="d in" style="--ds:7px"></i><i class="d in" style="--ds:7px"></i><i class="d topup" style="--ds:7px"></i><i class="d out" style="--ds:7px"></i></div>${T("one sigh to close", "一次嘆息收尾")}</div>`;
 const arrow = `<span class="arrow">→</span>`;
 
 function movementPage(m, i) {
   const secs = TLB.PIECES[m.k].sections, main = secs.find(s => s.name === m.main), src = main;
   let body, facts;
   if (main.untimed) {
-    body = `<div class="field">${T("no clock · the body leads", "無時鐘 · 由身體引領")}</div>`;
-    facts = `<div><b>${Math.round(src.min / 60)}–${Math.round(src.max / 60)}′</b>${T("open", "開放")}</div><div><b>∞</b>${T("any sound, any key", "任何聲音，任何調")}</div>`;
+    body = `<div class="field">${T("No count here. Each body keeps its own pace.", "這裡不數拍。各自照身體的步調。")}</div>`;
+    facts = `<div><b>${Math.round(src.min / 60)}–${Math.round(src.max / 60)}′</b>${T("minutes, open", "分鐘，不定")}</div><div><b>∞</b>${T("any sound, any key", "任何聲音，任何調")}</div>`;
   } else {
-    body = breathBars(src) + `<div class="rep">× ${src.min}–${src.max}</div>`;
-    facts = `<div><b>${src.meter}/4</b>♩ ${src.bpm}</div><div><b>${src.bpb / src.meter}</b>${T("bars per breath", "小節／每次呼吸")}</div><div><b>${m.rate}</b>${T("breaths / min", "每分鐘呼吸")}</div>`;
+    body = breathBars(src) + `<div class="rep">× ${src.min}–${src.max} <small>${T("breaths", "口氣")}</small></div>`;
+    facts = `<div><b>${src.meter}/4</b>♩ ${src.bpm}</div><div><b>${src.bpb / src.meter}</b>${T("bars make one breath", "小節為一口氣")}</div><div><b>${m.rate}</b>${T("breaths a minute", "每分鐘幾口氣")}</div>`;
   }
   const first = secs[0], last = secs[secs.length - 1];
   const before = first.name === "Room"
-    ? `<div class="intro">${T("opens with Room 室, natural breath", "以「室」開始，自然呼吸")}${breathBars(first)}<span>${first.min}–${first.max} ${lang === "zh" ? "" : ""}</span>${T("bars", "小節")}</div>` : "";
-  const flow = `<div class="flow">${first.name.indexOf("Settle") === 0 ? settleMini + arrow : ""}<div class="main">${body}</div>${last.name === "Out" ? arrow + sighMini : last.name === "Coda" ? arrow + `<div class="side"><div class="mini">${T("coda", "尾聲")}</div>${T("open", "開放")}</div>` : ""}</div>`;
+    ? `<div class="intro">${T("Begins in Room 室: breathe naturally for", "先在「室」：自然呼吸")}${breathBars(first)}<span>${first.min}–${first.max} ${lang === "zh" ? "" : ""}</span>${T("bars", "小節")}</div>` : "";
+  const flow = `<div class="flow">${first.name.indexOf("Settle") === 0 ? settleMini + arrow : ""}<div class="main">${body}</div>${last.name === "Out" ? arrow + sighMini : last.name === "Coda" ? arrow + `<div class="side"><div class="mini">${T("coda", "尾聲")}</div>${T("open ending", "自由結束")}</div>` : ""}</div>`;
   return `<section class="pg mv" id="${m.k}" aria-label="${m.n} ${m.main}">
     <div class="mh"><span class="num">${m.n}</span><span class="nm">${m.main}<span>${m.zh}</span></span></div>
     <div class="facts">${facts}</div><p class="rel">${T(m.rel[0], m.rel[1])}</p>${before}${flow}
     <div class="pact"><button data-play="${m.k}" data-en="Perform ${m.n}" data-zh="演出 ${m.n}"></button></div></section>`;
 }
-$("idx").innerHTML = MV.map(m => `<a class="tile${m.k === "m3" ? " open" : ""}" style="--a:${m.alpha}" href="#${m.k}"><b>${m.n}</b><span>${m.main} ${m.zh}</span><small>${m.rate ? m.rate + " /min" : "open"}</small></a>`).join("");
+$("idx").innerHTML = MV.map(m => `<a class="tile${m.k === "m3" ? " open" : ""}" style="--a:${m.alpha}" href="#${m.k}"><b>${m.n}</b><span>${m.main} ${m.zh}</span><small>${m.rate ? T(m.rate + " a minute", "每分鐘 " + m.rate) : T("open, no count", "不數拍")}</small></a>`).join("");
 $("mvs").innerHTML = MV.map(movementPage).join("");
 // Read: each breath, what it is for, where it comes from
 const READ = [
@@ -389,13 +417,13 @@ const READ = [
     o: ["Breath awareness in meditation; Buddhist 數息.", "冥想的覺察呼吸；佛教數息。"] },
   { n: "I", name: "Tide 潮", m: ["in 4 · out 6 · about 6 a minute", "吸4 吐6 · 每分鐘約六次"],
     f: ["Heart and breath rise together. The long exhale settles.", "心跳與呼吸同起同落，長吐氣讓人安定。"],
-    o: ["HRV biofeedback [1]; slow breathing [2]; the pace of rosary and mantra [3]; bhramari, the humming breath.", "心率變異度回饋 [1]；慢呼吸 [2]；玫瑰經與咒語的節奏 [3]；蜂鳴呼吸。"] },
+    o: ["Heart-rate biofeedback [1]; slow-breathing studies [2]; the pace of the rosary and of mantras [3]; bhramari, yoga's humming breath.", "心率變異度回饋 [1]；慢呼吸 [2]；玫瑰經與咒語的節奏 [3]；蜂鳴呼吸。"] },
   { n: "II", name: "Square 方", m: ["in · hold · out · rest, 4 each", "吸 · 屏 · 吐 · 歇，各四拍"],
     f: ["An even count steadies attention.", "均等的拍數，穩住注意力。"],
-    o: ["Yoga's sama vritti; military stress training. Weaker evidence than the sigh [5].", "瑜伽等長呼吸；軍警壓力訓練。證據不及嘆息 [5]。"] },
+    o: ["Yoga's even breath (sama vritti), also used in military stress training. The evidence is weaker than for the sigh [5].", "瑜伽的等長呼吸，也用於軍警的壓力訓練。證據比嘆息弱 [5]。"] },
   { n: "III", name: "Still Air 靜氣", m: ["no clock", "無時鐘"],
     f: ["Each body keeps its own pace. Sound follows one heartbeat.", "各自的步調，聲音跟隨一顆心跳。"],
-    o: ["Biofeedback reversed. Zhuangzi: 真人之息以踵.", "反轉的生物回饋。莊子：真人之息以踵。"] },
+    o: ["Biofeedback turned around: the sound follows the body. Zhuangzi: 真人之息以踵, the true person breathes from the heels.", "反過來的生物回饋：聲音跟著身體。莊子：真人之息以踵。"] },
   { n: "IV", name: "Sigh 嘆", m: ["two inhales, one long exhale", "兩次吸氣，一次長吐"],
     f: ["The body's own reset. It brings everyone back.", "身體自有的重置，把大家帶回來。"],
     o: ["Sighs reopen the lungs [4]; the largest mood lift in a 2023 trial [5].", "嘆息重新撐開肺部 [4]；2023 年試驗中情緒改善最大 [5]。"] }
@@ -408,7 +436,7 @@ const SRC = [
   ["Balban et al. 2023 · cyclic sighing", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"]
 ];
 $("rdlist").innerHTML = READ.map(r => `<div class="rrow"><div><b>${r.n ? r.n + " · " : ""}${r.name}</b><small>${T(r.m[0], r.m[1])}</small></div>
-  <p><span class="lb">${T("for", "為何")}</span>${T(r.f[0], r.f[1])}</p><p><span class="lb">${T("from", "從何而來")}</span>${T(r.o[0], r.o[1])}</p></div>`).join("");
+  <p><span class="lb">${T("What it does", "作用")}</span>${T(r.f[0], r.f[1])}</p><p><span class="lb">${T("Where it comes from", "出處")}</span>${T(r.o[0], r.o[1])}</p></div>`).join("");
 $("rdsrc").innerHTML = SRC.map(x => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a></li>`).join("");
 
 // Sessions: add one line per session after you play. url can be SoundCloud, Bandcamp, a video, or "".
@@ -419,6 +447,20 @@ $("slist").innerHTML = SESSIONS.length
   : `<div class="sempty">${T("recordings and notes from the first sessions will appear here", "首批演出的錄音與筆記將在此發佈")}</div>`;
 $("key").innerHTML = ["in", "hold", "out", "rest"].map(p => `<span><i class="d ${p}"></i>${T(p, PZ[p])}</span>`).join("");
 
+// side rail: where you are in the suite (same pattern as the OMT home page)
+{
+  const items = MV.map(m => [m.k, m.n, m.main, m.zh]).concat([["read", "", "Read", "閱讀"], ["sessions", "", "Sessions", "錄音與筆記"]]);
+  $("rail").innerHTML = items.map(([k, n, en, zh]) => `<a href="#${k}" data-k="${k}"><span class="lab"><span data-en="${n ? n + " · " : ""}${en}" data-zh="${n ? n + " · " : ""}${zh}"></span></span><i class="dt"></i></a>`).join("");
+  const links = [...$("rail").querySelectorAll("a")];
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+    let best = null, r = 0; seen.forEach((v, k) => { if (v > r) { r = v; best = k; } });
+    links.forEach(a => a.classList.toggle("on", a.dataset.k === best));
+    $("rail").classList.toggle("show", !!best);
+  }, { threshold: [0, .15, .35, .6, .85] });
+  items.forEach(([k]) => { const el = $(k); if (el) io.observe(el); });
+}
 function setLang(l) {
   lang = l; document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
   document.querySelectorAll("[data-en]").forEach(e => {
