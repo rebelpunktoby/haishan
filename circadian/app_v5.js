@@ -330,6 +330,8 @@ async function initialize() {
     fadeMaster(1, 0.9);                   // breathe in over ~3 s
     playing = true; wake();
     document.body.classList.remove("paused");
+    powerBtn.querySelector("[data-i18n]").textContent = I18N.pause[lang];
+    powerBtn.setAttribute("aria-label", lang === "zh" ? "暫停聲音" : "Pause the sound");
     veil.classList.add("gone");
     document.body.classList.add("leaving");                     // the readout and the choices fade, move to their places, and return
     setTimeout(() => { document.body.classList.add("on"); document.body.classList.remove("leaving"); }, 750);
