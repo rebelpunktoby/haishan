@@ -102,8 +102,7 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rd{padding-top:clamp(20px,3vh,32px);padding-bottom:clamp(20px,3vh,32px)}
 .rd details{border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,2.6vw,28px) clamp(18px,2.6vw,32px);background:color-mix(in srgb,var(--elec) 5%,transparent)}
 .rd details[open]{background:none}
-.rd summary{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"k k open" "nm hint open" "names names names";gap:6px 22px;align-items:baseline}
-.rd .rd-k{grid-area:k;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--elec)}
+.rd summary{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"nm hint open" "names names names";gap:6px 22px;align-items:baseline}
 .rd summary .nm{grid-area:nm}.rd summary .nm::after{content:none!important}
 .rd summary .hint{grid-area:hint}
 .rd .rd-names{grid-area:names;color:var(--mute);font:300 17px/1.4 Fraunces,serif;margin-top:6px}
@@ -113,7 +112,7 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rd details[open] .rd-open i{transform:rotate(45deg)}
 .rd .rd-open .c,.rd details[open] .rd-open .o{display:none}.rd details[open] .rd-open .c{display:inline}
 .rd summary:hover .rd-open{border-color:var(--mute)}
-@media(max-width:700px){.rd summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k open" "nm open" "hint hint" "names names"}}
+@media(max-width:700px){.rd summary{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm open" "hint hint" "names names"}}
 /* side rail */
 .rail{position:fixed;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .5s}
 .rail.show{opacity:1;pointer-events:auto}
@@ -167,14 +166,13 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 <section class="pg mv rd" id="read" aria-label="Read" style="min-height:auto">
   <details>
     <summary>
-      <span class="rd-k" data-en="Read first, if you like" data-zh="想先讀，可以展開"></span>
       <span class="nm" data-en="Read" data-zh="閱讀"></span>
       <span class="hint" data-en="What each breath does, and where it comes from." data-zh="每種呼吸的作用，與它的出處。"></span>
       <span class="rd-names">Room 室 · Tide 潮 · Square 方 · Still Air 靜氣 · Sigh 嘆</span>
       <span class="rd-open" aria-hidden="true"><span class="o" data-en="Open" data-zh="展開"></span><span class="c" data-en="Close" data-zh="收起"></span><i>+</i></span>
     </summary>
     <div id="rdlist"></div>
-    <p class="note" data-en="Music, not treatment. Holds are optional; if dizzy, breathe your own way." data-zh="是音樂，不是治療。屏息可選；頭暈就用自己的方式呼吸。"></p>
+    <p class="note" data-en="Music, not treatment. If dizzy, breathe your own way." data-zh="是音樂，不是治療。頭暈，就照自己的方式呼吸。"></p>
     <ol class="src" id="rdsrc"></ol>
   </details>
 </section>
@@ -184,7 +182,7 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   <div id="slist"></div>
 </section>
 <footer class="pg" style="min-height:auto">
-  <p class="sub" data-en="Music, not treatment. Open for anyone to play." data-zh="是音樂，不是治療。歡迎任何人來演奏。"></p>
+  <p class="sub" data-en="Open for anyone to play." data-zh="歡迎任何人來演奏。"></p>
 </footer>
 <nav class="rail" id="rail" aria-label="Sections"></nav>
 
@@ -418,22 +416,22 @@ function movementPage(m, i) {
   const secs = TLB.PIECES[m.k].sections, main = secs.find(s => s.name === m.main), src = main;
   let body, facts;
   if (main.untimed) {
-    body = `<div class="field">${T("No count here. Each body keeps its own pace.", "這裡不數拍。各自照身體的步調。")}</div>`;
-    facts = `<div><b>${Math.round(src.min / 60)}–${Math.round(src.max / 60)}′</b>${T("minutes, open", "分鐘，不定")}</div><div><b>∞</b>${T("any sound, any key", "任何聲音，任何調")}</div>`;
+    body = `<div class="field">${T("No count. Each body keeps its own pace.", "不數拍。各自照身體的步調。")}</div>`;
+    facts = `<div><b>${Math.round(src.min / 60)}–${Math.round(src.max / 60)}′</b>${T("minutes", "分鐘")}</div><div><b>∞</b>${T("any sound, any key", "任何聲音，任何調")}</div>`;
   } else {
     body = breathBars(src) + `<div class="rep">× ${src.min}–${src.max} <small>${T("breaths", "口氣")}</small></div>`;
     facts = `<div><b>${src.meter}/4</b>♩ ${src.bpm}</div><div><b>${src.bpb / src.meter}</b>${T("bars make one breath", "小節為一口氣")}</div><div><b>${m.rate}</b>${T("breaths a minute", "每分鐘幾口氣")}</div>`;
   }
   const first = secs[0], last = secs[secs.length - 1];
   const before = first.name === "Room"
-    ? `<div class="intro">${T("Begins in Room 室: breathe naturally for", "先在「室」：自然呼吸")}${breathBars(first)}<span>${first.min}–${first.max} ${lang === "zh" ? "" : ""}</span>${T("bars", "小節")}</div>` : "";
+    ? `<div class="intro">${T("Room 室 · natural breath", "室 · 自然呼吸")}${breathBars(first)}<span>${first.min}–${first.max} ${lang === "zh" ? "" : ""}</span>${T("bars", "小節")}</div>` : "";
   const flow = `<div class="flow">${first.name.indexOf("Settle") === 0 ? settleMini + arrow : ""}<div class="main">${body}</div>${last.name === "Out" ? arrow + sighMini : last.name === "Coda" ? arrow + `<div class="side"><div class="mini">${T("coda", "尾聲")}</div>${T("open ending", "自由結束")}</div>` : ""}</div>`;
   return `<section class="pg mv" id="${m.k}" aria-label="${m.n} ${m.main}">
     <div class="mh"><span class="num">${m.n}</span><span class="nm">${m.main}<span>${m.zh}</span></span></div>
     <div class="facts">${facts}</div><p class="rel">${T(m.rel[0], m.rel[1])}</p>${before}${flow}
     <div class="pact"><button data-play="${m.k}" data-en="Perform ${m.n}" data-zh="演出 ${m.n}"></button></div></section>`;
 }
-$("idx").innerHTML = MV.map(m => `<a class="tile${m.k === "m3" ? " open" : ""}" style="--a:${m.alpha}" href="#${m.k}"><b>${m.n}</b><span>${m.main} ${m.zh}</span><small>${m.rate ? T(m.rate + " a minute", "每分鐘 " + m.rate) : T("open, no count", "不數拍")}</small></a>`).join("");
+$("idx").innerHTML = MV.map(m => `<a class="tile${m.k === "m3" ? " open" : ""}" style="--a:${m.alpha}" href="#${m.k}"><b>${m.n}</b><span>${m.main} ${m.zh}</span><small>${m.rate ? T(m.rate + " a minute", "每分鐘 " + m.rate) : T("no count", "不數拍")}</small></a>`).join("");
 $("mvs").innerHTML = MV.map(movementPage).join("");
 // Read: each breath, what it is for, where it comes from
 const READ = [
@@ -469,7 +467,7 @@ $("rdsrc").innerHTML = SRC.map(x => `<li><a href="${x[1]}" target="_blank" rel="
 const SESSIONS = [];
 $("slist").innerHTML = SESSIONS.length
   ? SESSIONS.map(x => `<a class="srow" href="${x.url || "#sessions"}"><small>${x.date}</small><span class="mvn">${x.mv}</span><span class="st">${x.title}</span><small>${x.place || ""}${x.url ? " ↗" : ""}</small></a>`).join("")
-  : `<div class="sempty">${T("recordings and notes from the first sessions will appear here", "首批演出的錄音與筆記將在此發佈")}</div>`;
+  : `<div class="sempty">${T("First recordings, soon.", "首批錄音，即將上線。")}</div>`;
 $("key").innerHTML = ["in", "hold", "out", "rest"].map(p => `<span><i class="d ${p}"></i>${T(p, PZ[p])}</span>`).join("");
 
 // side rail: where you are in the suite (same pattern as the OMT home page)
