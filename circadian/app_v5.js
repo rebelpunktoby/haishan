@@ -248,7 +248,7 @@ const I18N = {
   g4:{en:"At the centre, the tide: the day's shape of pitch, drawn from the piece's own hour table. The moon is shown, and does not enter the sound.",zh:"中心是潮——音高一日之形，出自本曲時辰之表。月在其位，不入聲。"},
   s_sun:{en:"Sun",zh:"日"}, s_moon:{en:"Moon",zh:"月"}, s_day:{en:"Day",zh:"晝"}, s_sector:{en:"sector",zh:"宮"},
   v0k:{en:"Sound · Body · Space",zh:"聲・身・空"},
-  rl1:{en:"The sound breathes: slow at night, with rests; quicker by day. Breathe with it, if you like.",zh:"聲有息：夜慢，間有停歇；晝較快。可隨之呼吸。"},
+  rl1:{en:"The sound breathes: slow at night, with rests; quicker by day. Breathe with it, if you like.",zh:"聲有息：夜慢，間有停歇；\n晝較快。可隨之呼吸。"},
   rl2:{en:"Each breath moves air, and the room rings its own notes.",zh:"息動氣，室鳴其音。"},
   rl3:{en:"What the room rings is the sound you hear, and it holds you as you listen.",zh:"室之所鳴，即你所聞；室容你，在聆聽之中。"},
   rl4:{en:"At the centre, the hour turns all three: the sun sets the pitch, the light opens the room, the night slows the breath.",zh:"中心是時：日定音高，光開空間，夜緩呼吸。"},
