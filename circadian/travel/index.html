@@ -167,6 +167,16 @@
   .col>.rv:nth-child(2){animation-delay:.25s}.col>.rv:nth-child(3){animation-delay:.6s}.col>.rv:nth-child(4){animation-delay:.95s}.col>.rv:nth-child(n+5){animation-delay:1.3s}
   @keyframes rvIn{to{opacity:1;transform:none;filter:blur(0)}}
   @media(prefers-reduced-motion:reduce){.rv{animation:none;opacity:1;transform:none;filter:none}.sky-bg,.lum,#wheel{transition:none}}
+
+  /* the page's own hit: 金 brass, an astrolabe setting a moment. The ground stays OMT's; mint stays for the sound's own marks */
+  :root{--hit:#E3BE7A;}
+  .kick{color:var(--hit)}
+  #wheel .hand{stroke:var(--hit);opacity:.95}
+  .r-hour{color:var(--hit)}
+  #beginBtn{color:var(--hit);border-color:var(--hit)}
+  #beginBtn:hover,#beginBtn:focus-visible{background:var(--hit);color:var(--ink);box-shadow:0 0 42px rgba(227,190,122,.16),0 0 12px rgba(227,190,122,.4)}
+  #beginBtn .init-ring{border-color:rgba(227,190,122,.35)}
+  .pick input:focus,.pick select:focus,.pick input:hover,.pick select:hover{border-color:var(--hit)}
 </style>
 </head>
 <body>

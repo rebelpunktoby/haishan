@@ -167,8 +167,9 @@ let skyBucket = -1;
 function paintSky(m, force = false) {
   // the sky changes slowly: repaint at most every five minutes (with a slow fade), so a phone's GPU stays quiet
   const bucket = Math.floor(m.now.getTime() / 300000);
-  if (!force && bucket === skyBucket) return; skyBucket = bucket;
+  if (!force && bucket === skyBucket) return; const first = skyBucket < 0; skyBucket = bucket;
   const root = document.documentElement.style;
+  if (first) { document.documentElement.classList.add("sky-snap"); requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("sky-snap"))); }
   const rise = m.riseH ?? 6.5, set = m.setH ?? 18, hF = ((m.hourF % 24) + 24) % 24;
   let [top, bot] = skyAt(hF, rise, set);
   // the season, very slightly: cooler toward 冬至, warmer toward 夏至 (sun longitude: R1 input, R3 tint)
