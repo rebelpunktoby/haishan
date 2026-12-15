@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Host+Grotesk:wght@300;400;500;600&family=Sometype+Mono:wght@400;500&family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
 <!-- 霞鶩文楷 for the large 繁 lines only (hero, the sky line). Refresh text= if those lines change. -->
-<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;500;600;700&text=%E8%A1%A8%E9%81%94%E8%BF%91%E6%96%BC%E5%8D%B0%E8%B1%A1%EF%BC%8C%E5%BD%A2%E5%BC%8F%E5%89%8D%E8%A1%9B%E2%80%94%E8%AE%93%E9%9F%B3%E6%A8%82%E6%B6%88%E8%9E%8D%E9%82%8A%E7%95%8C%E3%80%82%C2%B7%E5%AD%90%E4%B8%91%E5%AF%85%E5%8D%AF%E8%BE%B0%E5%B7%B3%E5%8D%88%E6%9C%AA%E7%94%B3%E9%85%89%E6%88%8C%E4%BA%A5%E6%99%82%E7%AB%8B%E6%98%A5%E9%9B%A8%E6%B0%B4%E9%A9%9A%E8%9F%84%E5%88%86%E6%B8%85%E6%98%8E%E7%A9%80%E5%A4%8F%E5%B0%8F%E6%BB%BF%E8%8A%92%E7%A8%AE%E8%87%B3%E6%9A%91%E5%A4%A7%E7%A7%8B%E8%99%95%E7%99%BD%E9%9C%B2%E5%AF%92%E9%9C%9C%E9%99%8D%E5%86%AC%E9%9B%AA%E4%BD%9C%E5%93%81%E5%85%B6%E4%BB%96%E5%AF%A6%E8%B8%90%E5%B1%B1%E6%B5%B7%E6%BC%94%E5%87%BA%E8%81%AF%E7%B5%A1%E6%9C%9F%E8%81%B2%E5%A2%83%E6%81%AF%E6%AE%BF%E8%BA%AB&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;500;600;700&text=%E8%A1%A8%E9%81%94%E8%BF%91%E6%96%BC%E5%8D%B0%E8%B1%A1%EF%BC%8C%E5%BD%A2%E5%BC%8F%E5%89%8D%E8%A1%9B%E2%80%94%E8%AE%93%E9%9F%B3%E6%A8%82%E6%B6%88%E8%9E%8D%E9%82%8A%E7%95%8C%E3%80%82%C2%B7%E5%AD%90%E4%B8%91%E5%AF%85%E5%8D%AF%E8%BE%B0%E5%B7%B3%E5%8D%88%E6%9C%AA%E7%94%B3%E9%85%89%E6%88%8C%E4%BA%A5%E6%99%82%E7%AB%8B%E6%98%A5%E9%9B%A8%E6%B0%B4%E9%A9%9A%E8%9F%84%E5%88%86%E6%B8%85%E6%98%8E%E7%A9%80%E5%A4%8F%E5%B0%8F%E6%BB%BF%E8%8A%92%E7%A8%AE%E8%87%B3%E6%9A%91%E5%A4%A7%E7%A7%8B%E8%99%95%E7%99%BD%E9%9C%B2%E5%AF%92%E9%9C%9C%E9%99%8D%E5%86%AC%E9%9B%AA%E4%BD%9C%E5%93%81%E5%85%B6%E4%BB%96%E5%AF%A6%E8%B8%90%E5%B1%B1%E6%B5%B7%E6%BC%94%E5%87%BA%E8%81%AF%E7%B5%A1%E6%9C%9F%E8%81%B2%E5%A2%83%E6%81%AF%E6%AE%BF%E8%BA%AB%E6%AD%A4%E5%88%BB&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#090B14; --ink-2:#0C0F1C;
@@ -1033,6 +1033,15 @@ body.lang-zh .orm-r{font-family:"Noto Serif TC",serif;font-style:normal;font-siz
 .orm-win svg .head{opacity:.35;}
 .orm-win svg text.mk{fill:currentColor;stroke:none;font-family:var(--mono);font-size:4.4px;letter-spacing:.12em;opacity:.5;}
 .orm-win svg .travel{animation-duration:20s;}
+/* 9 · the door to 此刻 */
+.onow{display:inline-flex;align-items:baseline;gap:.9rem;margin-top:3rem;padding:.9rem 0;text-decoration:none;color:var(--haze);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:color .6s var(--ease),border-color .6s var(--ease);}
+@media(min-width:980px){.onow{grid-column:2;justify-self:start;}}
+.onow-k{font-family:var(--zh-hand);font-weight:600;font-size:1.15rem;letter-spacing:.24em;color:var(--mist);}
+.onow-t{font-family:var(--serif);font-style:italic;font-size:1rem;}
+body.lang-zh .onow-t{font-family:"Noto Serif TC",serif;font-style:normal;font-size:.92rem;letter-spacing:.08em;}
+.onow-a{font-family:var(--mono);font-size:.7rem;transition:transform .6s var(--ease);}
+.onow:hover,.onow:focus-visible{color:var(--mist);border-color:rgba(143,227,210,.45);}
+.onow:hover .onow-a{transform:translate(3px,-3px);}
 </style>
 </head>
 <body>
@@ -1231,6 +1240,7 @@ body.lang-zh .orm-r{font-family:"Noto Serif TC",serif;font-style:normal;font-siz
           <span class="orm-s" data-i18n="orm_beta">In progress</span>
         </a>
       </div>
+      <a class="onow" href="/now/" data-reveal><span class="onow-k">此刻</span><span class="onow-t" data-i18n="onow_t">Now: all four rooms on the real clock, anywhere</span><span class="onow-a" aria-hidden="true">↗</span></a>
       <div class="rows" hidden>
         <div class="row" data-reveal hidden>
           <div class="title">
@@ -1468,6 +1478,7 @@ body.lang-zh .orm-r{font-family:"Noto Serif TC",serif;font-style:normal;font-siz
       orm_live:{en:'Live',zh:'已開放'},
       orm_breath:{en:'Still Air · 11.2026',zh:'《靜氣》· 11.2026'},
       orm_beta:{en:'In progress',zh:'建造中'},
+      onow_t:{en:'Now: all four rooms on the real clock, anywhere',zh:'四境同在真實的時鐘上，任何一地'},
       omtM_role:{en:'<span class="nw">The body,</span> <span class="nw">as a room.</span>',zh:'以身為境。'},
       idx_work:{en:'',zh:''},
       work1_role:{en:"Film score · composer & producer",zh:"電影配樂 · 作曲、製作"},
