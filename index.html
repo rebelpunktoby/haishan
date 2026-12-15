@@ -7,6 +7,10 @@
 <meta name="description" content="Haishan Lai (Toby Hysan) — musician and sound artist. Impressionist in expression, progressive in form&nbsp;— music that dissolves edges, from the screen to the stage, and stretches into different dimensions." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#090B14">
 <meta property="og:type" content="website">
@@ -688,7 +692,7 @@ section.block::before{inset:-45% -20%;background:radial-gradient(ellipse 60% 55%
 @media(min-width:980px){
   main{counter-reset:room;}
   /* A: room number above the tag */
-  .seclabel::before{content:counter(room,decimal-leading-zero);counter-increment:room;font-family:var(--mono);font-size:.58rem;letter-spacing:.3em;color:var(--faint);}
+  .seclabel::before{content:none;counter-increment:room;font-family:var(--mono);font-size:.58rem;letter-spacing:.3em;color:var(--faint);}
   /* B: the room's character large and faint behind */
   .seclabel{position:relative;top:auto;}
   .seclabel .tx{position:absolute;left:-.1em;top:-.9em;font-size:clamp(9rem,16vw,16rem);opacity:.045;z-index:-1;pointer-events:none;letter-spacing:0;}
@@ -1694,7 +1698,7 @@ body.lang-zh .orm-r{font-family:"Noto Serif TC",serif;font-style:normal;font-siz
   rooms.forEach(function(s,i){
     var tag=s.querySelector('.seclabel .tag'), tx=s.querySelector('.seclabel .tx');
     var a=document.createElement('a'); a.href='#'+s.id;
-    a.innerHTML='<span class="lbl" data-room-lbl></span><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="mk" aria-hidden="true"></span>';
+    a.innerHTML='<span class="lbl" data-room-lbl></span><span class="mk" aria-hidden="true"></span>';
     a.querySelector('.lbl').textContent=(document.body.classList.contains('lang-zh')&&tx)?tx.textContent:(tag?tag.textContent.replace(/\s+/g,' ').trim():s.id);
     a.addEventListener('click',function(e){ e.preventDefault(); s.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); history.replaceState(null,'','#'+s.id); });
     nav.appendChild(a);
