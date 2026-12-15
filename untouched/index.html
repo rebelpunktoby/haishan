@@ -71,7 +71,7 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}</style>
 </head>
 <body>
-<div class="top"><a href="/" aria-label="Home">←</a><button id="lang" type="button" aria-label="中文 / English">繁</button></div>
+<div class="top"><a href="/" aria-label="Home">←</a><button id="lang" type="button" aria-label="中文 / English">中</button></div>
 <main>
   <div>
     <img class="cover" src="/covers/untouched.webp" alt="untouched. cover" width="1000" height="1000">
@@ -140,7 +140,7 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 <script>
 (function(){
   var b=document.body,l=document.getElementById('lang');
-  function set(z){b.classList.toggle('zh',z);document.documentElement.lang=z?'zh-Hant':'en';l.textContent=z?'EN':'繁';try{localStorage.setItem('lang',z?'zh':'en')}catch(e){}}
+  function set(z){b.classList.toggle('zh',z);document.documentElement.lang=z?'zh-Hant':'en';l.textContent=z?'EN':'中';try{localStorage.setItem('lang',z?'zh':'en')}catch(e){}}
   var saved;try{saved=localStorage.getItem('lang')}catch(e){}
   set(saved?saved==='zh':/^zh/i.test(navigator.language||''));
   l.onclick=function(){set(!b.classList.contains('zh'))};

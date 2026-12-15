@@ -265,7 +265,7 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 <div class="band">山海 OceanMountain · The Laws · Theory corpus 2026</div>
 <header class="nav" id="nav"><div class="wrap nav-row">
   <span class="knob-row"><a class="omt-knob" href="/#omt" aria-label="Back" title="Back">←</a><a class="brand" href="/">OceanMountain <b>/</b> 山海 OMT</a></span>
-  <nav class="nav-right"><div class="nav-links"><a href="/circadian/" data-t="navE">Engine</a><a href="#now" data-t="navN">Now</a><a href="#sky" data-t="navS">Sky</a><a href="#laws" data-t="navL">Laws</a></div><button type="button" class="lang-toggle" id="langBtn" aria-label="Switch to Traditional Chinese">繁</button></nav>
+  <nav class="nav-right"><div class="nav-links"><a href="/circadian/" data-t="navE">Engine</a><a href="#now" data-t="navN">Now</a><a href="#sky" data-t="navS">Sky</a><a href="#laws" data-t="navL">Laws</a></div><button type="button" class="lang-toggle" id="langBtn" aria-label="Switch to Traditional Chinese">中</button></nav>
 </div></header>
 <main>
   <section class="hero" id="now">
@@ -493,7 +493,7 @@ function applyLang(next){lang=next;var z=lang==="zh";
   document.documentElement.lang=z?"zh-Hant":"en";document.body.classList.toggle("lang-zh",z);
   document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(T[k])el.innerHTML=t(k);});
   $("cwBtn").innerHTML=t(cwOn?"cwHide":"cwShow");
-  $("langBtn").textContent=z?"EN":"繁";$("langBtn").setAttribute("aria-label",z?"Switch to English":"Switch to Traditional Chinese");
+  $("langBtn").textContent=z?"EN":"中";$("langBtn").setAttribute("aria-label",z?"Switch to English":"Switch to Traditional Chinese");
   if(sel===null)show(cur,true,lastM);else show(sel,false);
   try{var u=new URL(location.href);if(z)u.searchParams.set("lang","zh");else u.searchParams.delete("lang");history.replaceState(null,"",u);}catch(e){}}
 H.forEach(function(h,k){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.innerHTML=h[0]+"<small>"+String(h[2]).padStart(2,"0")+"</small>";

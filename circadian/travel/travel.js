@@ -352,7 +352,7 @@ function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   document.body.classList.toggle("lang-zh", lang === "zh");
   document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (I18N[k]) el.innerHTML = I18N[k][lang]; });
-  $("langToggle").textContent = lang === "zh" ? "EN" : "繁";
+  $("langToggle").textContent = lang === "zh" ? "EN" : "中";
   $("langToggle").setAttribute("aria-label", lang === "zh" ? "Switch to English" : "Switch to Traditional Chinese");
   $("pauseBtn").textContent = document.body.classList.contains("paused") ? t("resume") : t("pause");
   fillPlaces(); if (T0) { syncPicker(); render(); }
