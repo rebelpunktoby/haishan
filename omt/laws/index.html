@@ -276,6 +276,53 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
   .src a{display:inline;}
   body.lang-zh .chain em{display:none;}
   body.lang-zh .chain i{margin-bottom:0;}
+  .nw{white-space:nowrap;}
+  /* 卦 → 聲: the fold under the 卦 row — one drawing: twelve hexagrams, the yang hill under them, the tone's line over it */
+  .gua{margin-top:.9rem;border-top:1px dashed var(--line);--col:var(--lumen);}
+  .gua summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;cursor:pointer;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lumen);}
+  html[lang^="zh"] .gua summary{font-family:"Noto Serif TC",var(--serif);font-size:.86rem;letter-spacing:.24em;}
+  .gua summary::-webkit-details-marker{display:none}
+  .gua-x{font-size:1rem;transition:transform .5s var(--ease,ease);}
+  .gua[open] .gua-x{transform:rotate(45deg);}
+  .gua p{max-width:58ch;text-wrap:pretty;}
+  .gua-lead{color:var(--mist);}
+  .gua-fig{margin:1.4rem 0 .4rem;}
+  .gua-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));}
+  .gua-c{display:grid;justify-items:center;gap:.3rem;padding-bottom:.4rem;transition:opacity .5s;}
+  .gua-c .hx{display:flex;flex-direction:column-reverse;gap:3px;width:clamp(15px,2.4vw,24px);}
+  .gua-c .hx i{display:block;height:3px;background:var(--col);border-radius:1px;}
+  .gua-c .hx i.yin{background:linear-gradient(90deg,var(--faint) 0 40%,transparent 40% 60%,var(--faint) 60%);}
+  .gua-c .nm{font-family:"Noto Serif TC",var(--serif);font-size:clamp(.62rem,.55rem + .3vw,.8rem);color:var(--haze);white-space:nowrap;}
+  .gua-c .br{font-family:"Noto Serif TC",var(--serif);font-size:clamp(.6rem,.55rem + .2vw,.72rem);color:var(--faint);}
+  .gua-c.cur .nm,.gua-c.cur .br{color:var(--amber);}
+  .gua-c.cur .hx i:not(.yin){background:var(--amber);}
+  .gua-plot{display:block;width:100%;height:clamp(110px,14vw,170px);overflow:visible;}
+  .gua-plot .hill{fill:color-mix(in srgb,var(--lumen) 14%,transparent);stroke:color-mix(in srgb,var(--lumen) 55%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;}
+  .gua-plot .tone{fill:none;stroke:var(--amber);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;}
+  .gua-plot .pt{fill:none;stroke:var(--amber);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .gua-plot .pt.c{stroke-width:10;}
+  .gua-plot .now{stroke:var(--amber);stroke-width:1;stroke-dasharray:2 4;vector-effect:non-scaling-stroke;opacity:.7;}
+  .gua-plot .grid{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke;}
+  .gua-plot .rail{stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+  .gua-plot .rail.q{stroke:color-mix(in srgb,var(--mist) 50%,transparent);}
+  .gua-plot .rail.b{stroke:var(--amber);opacity:.75;}
+  .gua-key{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:.9rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+  html[lang^="zh"] .gua-key{font-family:"Noto Serif TC",var(--serif);font-size:.74rem;letter-spacing:.14em;text-transform:none;}
+  .gua-key span{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;}
+  .gua-key span::before{content:"";display:inline-block;width:18px;height:8px;}
+  .gua-key .k-yang::before{background:color-mix(in srgb,var(--lumen) 25%,transparent);border-top:1px solid var(--lumen);}
+  .gua-key .k-tone::before{height:0;border-top:2px solid var(--amber);}
+  .gua-key .k-rail::before{height:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--mist) 50%,transparent) 0 50%,var(--amber) 50%);border-radius:2px;}
+  .gua-rules{list-style:none;padding:0;margin:1.4rem 0 .6rem;display:grid;gap:1rem;}
+  .nat .gua-rules li{display:grid;grid-template-columns:1.6rem minmax(0,58ch) auto;gap:.8rem;align-items:baseline;padding:0;border:0;font-size:.92rem;line-height:1.65;color:var(--haze);}
+  .gua-rules li > span:not(.tags){text-wrap:pretty;}
+  .gua-rules li b{font-family:"Noto Serif TC",var(--serif);font-weight:400;font-size:1.05rem;color:var(--mist);}
+  .gua-rules .tags{display:flex;gap:.3rem;white-space:nowrap;}
+  .gua-now{margin-top:.9rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--haze);}
+  .gua-now b{font-family:"Noto Serif TC",var(--serif);font-weight:400;font-size:.9rem;letter-spacing:.04em;color:var(--amber);}
+  html[lang^="zh"] .gua-now{font-family:"Noto Serif TC",var(--serif);font-size:.82rem;}
+  .gua-src{font-size:.8rem;color:var(--faint);margin-top:.4rem;}
+  @media(max-width:640px){.nat .gua-rules li{grid-template-columns:1.4rem minmax(0,1fr);}.gua-rules li .tags{grid-column:2;margin-top:-.5rem;}.gua-c .hx{gap:2px}.gua-c .hx i{height:2.5px}}
 </style>
 </head>
 <body>
@@ -324,7 +371,22 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
       <ol class="nat">
         <li><b class="g">日</b><div><p class="h"><span data-t="n1h">Sun · the day</span><span class="tag-r">R1</span><sup>1</sup></p><p data-t="n1">Sets the hour. The engine keeps sun time where you are, not clock time.</p></div></li>
         <li><b class="g">節</b><div><p class="h"><span data-t="n2h">Solar term · the year</span><span class="tag-r">R1</span><span class="tag-r">R2</span><sup>2</sup></p><p data-t="n2">Sets the season: which place sounds are near, and the depth. Winter lower, summer higher.</p></div></li>
-        <li><b class="g">卦</b><div><p class="h"><span data-t="n3h">Yin · yang</span><span class="tag-r">R2</span><sup>3</sup></p><p data-t="n3">Sets the shape of the day. Toward noon the harmony travels far from home; toward midnight it stays close.</p></div></li>
+        <li><b class="g">卦</b><div><p class="h"><span data-t="n3h">Yin · yang</span><span class="tag-r">R2</span><sup>3</sup></p><p data-t="n3">Sets the shape of the day. Toward noon the harmony travels far from home; toward midnight it stays close.</p>
+          <details class="gua" id="gua"><summary><span data-t="gS">How the hexagram becomes sound</span><span class="gua-x" aria-hidden="true">+</span></summary>
+            <p class="gua-lead" data-t="g1">One hexagram for each two-hour 時辰.</p>
+            <figure class="gua-fig">
+              <div class="gua-row" id="guaRow" role="list"></div>
+              <svg class="gua-plot" id="guaPlot" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <p class="gua-now" id="guaNow" aria-live="polite"></p>
+              <figcaption class="gua-key"><span class="k-yang" data-t="gK1">yang lines</span><span class="k-tone" data-t="gK2">height of the tone</span><span class="k-rail" data-t="gK3">quick · bright</span></figcaption>
+            </figure>
+            <ul class="gua-rules">
+              <li><b>高</b><span data-t="g2">Yang lifts the tone up the harmonics of a low A: ×2 at 子, ×10 at 未. It moves a step behind the lines, as warmth trails the sun.</span><span class="tags"><span class="tag-r">R2</span><span class="tag-r">R3</span></span></li>
+              <li><b>明</b><span data-t="g3">In the yang half of the day the sound opens fast (卯–戌) and turns bright (辰–申). At night it swells slowly and stays plain.</span><span class="tags"><span class="tag-r">R3</span></span></li>
+              <li><b>律</b><span data-t="g4">Han theory set the root pitch 黃鍾 at 子 and walked the twelve pitches round the day. The Engine keeps the idea, not the tuning.</span><span class="tags"><span class="tag-r">R2</span></span></li>
+            </ul>
+            <p class="gua-src" data-t="g5">Han 卦氣 drew the year this way; an old text, quoted by 干寶, sets it on the day’s branches. Sources 7–9.</p>
+          </details></div></li>
         <li><b class="g">身</b><div><p class="h"><span data-t="n4h">Body hours</span><span class="tag-r">R2</span><sup>4</sup></p><p data-t="n4">Gives each hour a line to listen by. A lens, never a statement about your body.</p></div></li>
         <li><b class="g">息</b><div><p class="h"><span data-t="n5h">Breath</span><span class="tag-r">R1</span><span class="tag-r">R3</span></p><p data-t="n5">The one rhythm you share with the sound: 9 seconds by day, 16 at night. Breathe with it, or don’t.</p></div></li>
         <li class="open-row"><b class="g">月</b><div><p class="h"><span data-t="n6h">Moon</span><span class="tag-r">R2</span><span class="tag-r">R4</span><sup>5 6</sup></p><p data-t="n6">Shown, not sounded. Tradition reads the body by it; the evidence is mixed.</p></div></li>
@@ -378,9 +440,12 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
       <ol class="src">
         <li><span data-t="s1n">The body clock, reset by light.</span> <a href="https://www.nobelprize.org/prizes/medicine/2017/press-release/" target="_blank" rel="noopener">Nobel Prize in Physiology or Medicine 2017 (Hall, Rosbash, Young)</a></li>
         <li><span data-t="s2n">The sun’s year in 24 steps of 15°.</span> <a href="https://ich.unesco.org/en/RL/the-twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647" target="_blank" rel="noopener">UNESCO, The Twenty-Four Solar Terms, 2016</a></li>
-        <li><span data-t="s3n">Yang grows from midnight (復) to noon (乾), yin back to midnight (坤).</span> <a href="https://www.cuhk.edu.hk/ics/journal/articles/v69p001.pdf" target="_blank" rel="noopener">孫基然〈早期卦氣思想溯源〉，中國文化研究所學報 69</a></li>
+        <li><span data-t="s3n">Yang grows from midnight (復) to the hour before noon (乾); yin grows back to midnight (坤).</span> <a href="https://www.cuhk.edu.hk/ics/journal/articles/v69p001.pdf" target="_blank" rel="noopener">孫基然〈早期卦氣思想溯源〉，中國文化研究所學報 69</a></li>
         <li><span data-t="s4n">The organ clock 子午流注, formed around the 12th–14th centuries.</span> <a href="https://www.airitilibrary.com/Article/Detail/16805585-201904-201905280013-201905280013-89-123" target="_blank" rel="noopener">鄭宛鈞、楊仕哲〈子午流注中醫預測模型的建構〉，2019</a></li>
         <li><span data-t="s5n">The moon and the body, as tradition reads it.</span> <a href="https://ctext.org/huangdi-neijing/zh" target="_blank" rel="noopener">《黃帝內經·素問·八正神明論》</a></li>
+        <li><span data-t="s7n">The twelve sovereign hexagrams set on the branches: 復 at 子, 臨 at 丑 (干寶, citing 《歸藏》).</span> <a href="https://zhouyi.sdu.edu.cn/__local/0/9F/6B/18C20AE455520C5CD1E35FAEB9A_C1727592_13FDB2.pdf" target="_blank" rel="noopener">《中國哲學史》2024 年第 6 期，論孟喜卦氣易學</a></li>
+        <li><span data-t="s8n">Twelve-month hexagrams go back to Meng Xi; 虞翻 read them as yang and yin turning through the seasons.</span> <a href="https://www.aisixiang.com/data/157343.html" target="_blank" rel="noopener">劉曉峰〈論陰陽思想的起源〉</a></li>
+        <li><span data-t="s9n">卦氣 and the twelve pitches 律呂, read together.</span> <a href="https://irtest.lib.nccu.edu.tw/retrieve/82800/第十二章卦氣律呂與天文圖式述評.pdf" target="_blank" rel="noopener">〈卦氣律呂與天文圖式述評〉，政治大學</a></li>
         <li><span data-t="s6n">Sleep before the full moon: later and shorter, in one field study.</span> <a href="https://pubmed.ncbi.nlm.nih.gov/33571126/" target="_blank" rel="noopener">Casiraghi et al., Science Advances 7, 2021</a></li>
       </ol>
     </div>
@@ -434,7 +499,19 @@ var T={
  q1:['Where does memory end and forgetting begin?','記憶在哪裡結束，遺忘從哪裡開始？'],
  q2:['When does a return feel like returning?','回來，何時才感覺是回來？'],
  q3:['How should the work change over years, not hours?','作品應當怎樣隨年月，而不只隨時辰改變？'],
- srcTag:['Sources','出處'],s1n:['The body clock, reset by light.','身體之鐘，由光校準。'],s2n:['The sun’s year in 24 steps of 15°.','太陽一年，分作二十四段，每段 15°。'],s3n:['Yang grows from midnight (復) to noon (乾), yin back to midnight (坤).','陽從子夜（復）長到正午（乾），陰再長回子夜（坤）。'],s4n:['The organ clock 子午流注, formed around the 12th–14th centuries.','子午流注，約在十二至十四世紀成形。'],s5n:['The moon and the body, as tradition reads it.','傳統以月讀身。'],s6n:['Sleep before the full moon: later and shorter, in one field study.','滿月前的睡眠：一項田野研究發現睡得較晚、較短。'],
+ gS:['How the hexagram becomes sound','卦，如何成聲'],
+ g1:['One hexagram for each <span class=\"nw\">two-hour 時辰.</span> At midnight yang enters <span class=\"nw\">the bottom line (復 Return);</span> by 9–11 am it <span class=\"nw\">fills all six (乾 The Creative).</span> From noon yin climbs back, until 9–11 pm <span class=\"nw\">is all yin (坤 The Receptive).</span>','一個時辰，一卦。子夜，陽從最下一爻<span class=\"nw\">生起（復）</span>；到巳，<span class=\"nw\">六爻皆陽（乾）</span>。午後陰自下爬回，到亥，<span class=\"nw\">六爻皆陰（坤）</span>。'],
+ gK1:['yang lines','陽爻'],
+ gK2:['height of the tone','音高'],
+ gK3:['quick · bright','快 · 亮'],
+ g2:['Yang lifts the tone up the harmonics of a low A: <span class=\"nw\">×2 at midnight,</span> <span class=\"nw\">×10 at 1–3 pm.</span> It moves a step behind the lines, as warmth trails the sun.','陽愈盛，音沿低音 A 的泛音列愈高：<span class=\"nw\">子時 ×2，</span><span class=\"nw\">未時 ×10。</span>它比卦象慢半步，像暖意總追在太陽之後。'],
+ g3:['In the yang half of the day the sound <span class=\"nw\">opens fast (5 am–9 pm)</span> and <span class=\"nw\">turns bright (7 am–5 pm).</span> At night it swells slowly and stays plain.','屬陽的半日，<span class=\"nw\">起音快（卯至戌），</span><span class=\"nw\">音色亮（辰至申）。</span>入夜，音慢慢漲起，素淨無鋒。'],
+ g4:['Han theory set the root pitch, 黃鍾 “Yellow Bell”, at midnight and walked the twelve pitches round the day. The Engine keeps the idea, not the tuning.','漢人以黃鍾居子，十二律繞日一周。聲境取其意，不取其律。'],
+ g5:['Han 卦氣, the “qi of the hexagrams”, drew the year this way; an old text, quoted by 干寶, sets it on the day’s twelve hours. Sources 7–9.','漢代卦氣以此畫一年；干寶所引古書，再把它排上一天的地支。出處 7–9。'],
+ s7n:['The twelve sovereign hexagrams set on the branches: 復 at 子, 臨 at 丑 (干寶, citing 《歸藏》).','十二辟卦配地支：「復子，臨丑」（干寶引《歸藏》）。'],
+ s8n:['Twelve-month hexagrams go back to Meng Xi; 虞翻 read them as yang and yin turning through the seasons.','十二月卦出於孟喜；虞翻以消息相變說四時。'],
+ s9n:['卦氣 and the twelve pitches 律呂, read together.','卦氣與律呂，合而觀之。'],
+ srcTag:['Sources','出處'],s1n:['The body clock, reset by light.','身體之鐘，由光校準。'],s2n:['The sun’s year in 24 steps of 15°.','太陽一年，分作二十四段，每段 15°。'],s3n:['Yang grows from midnight (復) to the hour before noon (乾); yin grows back to midnight (坤).','陽從子夜（復）長到正午之前（乾）；陰再長回子夜（坤）。'],s4n:['The organ clock 子午流注, formed around the 12th–14th centuries.','子午流注，約在十二至十四世紀成形。'],s5n:['The moon and the body, as tradition reads it.','傳統以月讀身。'],s6n:['Sleep before the full moon: later and shorter, in one field study.','滿月前的睡眠：一項田野研究發現睡得較晚、較短。'],
  foot:['From the OceanMountain theory corpus','出自山海理論文集'],footEngine:['OMT engine β ↗','聲境 β ↗'],
  navE:['Engine','聲境'],navN:['Now','此刻'],navS:['Sky','天'],navL:['Laws','憲章']
 };
@@ -470,12 +547,31 @@ function show(i,isNow,m){var h=H[i],z=lang==="zh";$("nGlyph").textContent=h[0]+"
   $("nLensLine").innerHTML=z?("舊說把此時歸於<b>"+h[3][0]+"</b>。在這裡，它提醒：<em>"+h[8][1]+"</em>。"):("The old reading gives this hour to <b>"+h[3][0]+" "+h[3][1]+"</b>. Here it asks for <em>"+h[8][0]+"</em>.");
   $("nA").hidden=(h[5]==="安");$("nP").textContent=h[5];$("nPe").textContent=z?"":st(h[5]);$("nS").textContent=h[6];$("nSe").textContent=z?"":st(h[6]);$("nR").textContent=h[7];$("nRe").textContent=z?"":st(h[7]);$("nAe").textContent=z?"":"embrace";
   hex(i);[].forEach.call($("day").children,function(btn,k){btn.classList.toggle("sel",k===i);btn.classList.toggle("cur",k===cur);btn.setAttribute("aria-selected",k===i);});}
-function tick(){var d=new Date(),m=solarMin(d);lastM=m;cur=idx(m);if(sel===null)show(cur,true,m);else[].forEach.call($("day").children,function(btn,k){btn.classList.toggle("cur",k===cur);});}
+function tick(){var d=new Date(),m=solarMin(d);lastM=m;var was=cur;cur=idx(m);if(was!==cur)guaStrip();if(sel===null)show(cur,true,m);else[].forEach.call($("day").children,function(btn,k){btn.classList.toggle("cur",k===cur);});}
+
+// 卦 → 聲: twelve hexagrams over one drawing. The numbers are the engine's own (circadian/engine_core.js, ICHING),
+// read at the hour each 時辰 uses: [carrier Hz, bright (FM), quick attack].
+var GUA_EN={"復":"Return","臨":"Approach","泰":"Peace","大壯":"Great Power","夬":"Breakthrough","乾":"The Creative","姤":"Coming to Meet","遯":"Retreat","否":"Standstill","觀":"Contemplation","剝":"Splitting Apart","坤":"The Receptive"};
+var ENG=[[110,0,0],[165,0,0],[110,0,0],[220,0,1],[330,1,1],[275,1,1],[440,1,1],[550,1,1],[440,1,1],[165,0,1],[110,0,1],[110,0,0]];
+function guaStrip(){var row=$("guaRow"),svg=$("guaPlot");if(!row||!svg)return;var html="",W=1200,cx=function(i){return (i+.5)*W/12;};
+  H.forEach(function(h,i){var n=h[4],lines="";for(var k=0;k<6;k++){var yang=(i<=5)?(k<n):(k>=6-n);lines+='<i class="'+(yang?"":"yin")+'"></i>';}
+    html+='<div class="gua-c'+(i===cur?" cur":"")+'" role="listitem" aria-label="'+(lang==="zh"?h[0]+'時 '+h[9]:h[9]+' '+GUA_EN[h[9]]+', from '+h[2]+':00')+' · '+n+' yang · ×'+(ENG[i][0]/55)+'"><span class="hx" aria-hidden="true">'+lines+'</span><span class="nm">'+h[9]+'</span><span class="br">'+(lang==="zh"?h[0]:String(h[2]).padStart(2,"0"))+'</span></div>';});
+  var g=cur!==null?H[cur]:null;if(g){var e=ENG[cur],hr=String(g[2]).padStart(2,"0")+"–"+String((g[2]+2)%24).padStart(2,"0");
+    $("guaNow").innerHTML=lang==="zh"?('此刻 · <b>'+g[0]+'時 '+g[9]+'</b> · '+g[4]+' 陽爻 · 第 '+(e[0]/55)+' 泛音'):('Now · <b>'+g[9]+' '+GUA_EN[g[9]]+'</b> · '+'<span class="nw">'+hr+' by the sun</span> · '+g[4]+' yang '+(g[4]===1?"line":"lines")+' · harmonic ×'+(e[0]/55));}
+  row.innerHTML=html;
+  // hill: yang count 0–6 (y 150 → 40); tone: harmonic ×2–×10 on the same height (×n → y)
+  var Y0=150,Y1=40,yY=function(n){return Y0-(Y1-Y0)*-n/6;},yT=function(hz){var n=hz/55;return Y0-(Y0-Y1)*(n-1)/9;};
+  var hill="M0 "+Y0+" L0 "+yY(H[0][4]);H.forEach(function(h,i){hill+=" L"+cx(i)+" "+yY(h[4]);});hill+=" L"+W+" "+yY(H[11][4])+" L"+W+" "+Y0+" Z";
+  var tone="";ENG.forEach(function(e,i){tone+=(i?" L":"M")+cx(i)+" "+yT(e[0]).toFixed(1);});
+  var pts="";ENG.forEach(function(e,i){pts+='<path class="pt'+(i===cur?" c":"")+'" d="M'+cx(i)+' '+yT(e[0]).toFixed(1)+' h0"/>';});
+  var rail=function(cls,y,key){var o="",a=null;ENG.forEach(function(e,i){var on=e[key];if(on&&a===null)a=i;if((!on||i===11)&&a!==null){var b=on?i:i-1;o+='<line class="rail '+cls+'" x1="'+(cx(a)-30)+'" x2="'+(cx(b)+30)+'" y1="'+y+'" y2="'+y+'"/>';a=null;}});return o;};
+  var now=cur!==null?'<line class="now" x1="'+cx(cur)+'" x2="'+cx(cur)+'" y1="20" y2="186"/>':"";
+  svg.innerHTML='<line class="grid" x1="0" x2="'+W+'" y1="'+Y0+'" y2="'+Y0+'"/>'+now+'<path class="hill" d="'+hill+'"/><path class="tone" d="'+tone+'"/>'+pts+rail("q",170,2)+rail("b",182,1);}
 function applyLang(next){lang=next;var z=lang==="zh";
   document.documentElement.lang=z?"zh-Hant":"en";document.body.classList.toggle("lang-zh",z);
   document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(T[k])el.innerHTML=t(k);});
   $("langBtn").textContent=z?"EN":"中";$("langBtn").setAttribute("aria-label",z?"Switch to English":"Switch to Traditional Chinese");
-  if(sel===null)show(cur,true,lastM);else show(sel,false);
+  if(sel===null)show(cur,true,lastM);else show(sel,false);guaStrip();
   try{var u=new URL(location.href);if(z)u.searchParams.set("lang","zh");else u.searchParams.delete("lang");history.replaceState(null,"",u);}catch(e){}}
 H.forEach(function(h,k){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.innerHTML=h[0]+"<small>"+String(h[2]).padStart(2,"0")+"</small>";
   b.addEventListener("click",function(){if(k===cur){sel=null;tick();}else{sel=k;show(k,false);}});$("day").appendChild(b);});
