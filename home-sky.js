@@ -15,6 +15,8 @@ const JIEQI = [["立春", "Beginning of Spring"], ["雨水", "Rain Water"], ["�
 
 // The light through one day, on a sky clock where sunrise is always 6 and sunset always 18.
 // Five lights (the hero's five orbs) and an overall gain. 18 is the page's original palette: the site was born at dusk.
+// how wet each 節氣 is drawn, 立春 first (a drawing's weather, not a forecast); 小雪 to 大寒 fall as snow
+const WET = [.3, .7, .5, .55, .6, .85, .5, .6, .9, .7, .6, .8, .4, .35, .4, .3, .3, .25, .2, .3, .45, .3, .35, .4];
 const DAY = [
   [0,    ["#4B4590", "#1F6F78", "#5A4A8A", "#2E3A8C", "#3A4E8C"], 0.80],   // 子  the hinge of the night
   [4.5,  ["#4A5AA8", "#2A7F8C", "#7A5E9A", "#3A4AA0", "#6C6FB5"], 0.84],   // 寅  first breath before light
@@ -75,6 +77,16 @@ function paint() {
     line.querySelector(".sk-en").textContent = `${m.span} by the sun · ${m.term[1]}`;
     line.setAttribute("aria-label", `Now, by the sun: the hour of ${m.sc[1]} (${m.sc[0]}時), ${m.term[1]} (${m.term[0]}). Hear this hour in the Engine.`);
     line.hidden = false;
+  }
+  // the rooms read the same clock: hour angle (子 at the top), and the season's weather over the eave
+  const omt = document.getElementById("omt");
+  if (omt) {
+    const ti = jieqiIndexOf(m.lambda), w = WET[ti], snow = ti >= 19 && ti <= 23;
+    omt.style.setProperty("--hour-a", (m.h * 15).toFixed(1) + "deg");
+    omt.style.setProperty("--rain-o", (0.22 + 0.6 * w).toFixed(2));
+    omt.style.setProperty("--rain-t", (snow ? 9 : 4.4 - 2.6 * w).toFixed(1) + "s");
+    omt.style.setProperty("--rain-dx", (snow ? 10 : -4 - 14 * w).toFixed(0) + "px");
+    const site = omt.querySelector(".orm-site"); if (site) site.classList.toggle("snow", snow);
   }
   const n = SHICHEN.indexOf(m.sc);
   document.querySelectorAll(".orm .tk").forEach(t => t.classList.toggle("now", +t.dataset.i === n));

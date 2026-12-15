@@ -68,6 +68,7 @@ body.zh .en,body:not(.zh) .zh{display:none}
 /* reading: no lone last words */
 h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 </style>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}</style>
 </head>
 <body>
 <div class="top"><a href="/" aria-label="Home">←</a><button id="lang" type="button" aria-label="中文 / English">繁</button></div>
