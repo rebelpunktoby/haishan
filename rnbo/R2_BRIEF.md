@@ -18,6 +18,7 @@ Paste this whole file to the build session (Fable). It is the full context; noth
 5. **Gated items stay out.** The moon is shown, not sounded, and nothing listed as gated in the corpus (RIC v0.1.1 ledger) sounds unless the author approves.
 6. **Max 9 vanilla.** No third-party externals; everything must also port to RNBO (codebox / gen~ / RNBO objects only in the sound path).
 7. **Nothing plays without a cause.** No grid, no percussive dots or clicks. Dynamics are a gentle touch of the room.
+8. **The constitution binds.** Read `omt/CONSTITUTION.md` first: the ten articles in the corpus wording, with what each asks of a build. It is never edited.
 
 ## The sound to rebuild (from the audit of web mix v6)
 

@@ -235,12 +235,7 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
   .src a{color:var(--haze);text-decoration:none;border-bottom:1px solid var(--line-2);}
   .src a:hover{color:var(--lumen);border-color:var(--lumen);}
   /* articles: plain words, corpus wording on request */
-  .lawnote{margin:0 0 1.6rem;color:var(--haze);font-size:.92rem;}
-  .cw-btn{margin-left:.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lumen);background:none;border:1px solid rgba(143,227,210,.35);border-radius:16px;padding:.35rem .8rem;cursor:pointer;}
-  .cw-btn:hover{border-color:var(--lumen);}
   .articles li{grid-template-columns:3rem 1fr;}
-  .articles li > .cw{grid-column:2;display:none;margin-top:.35rem;font-family:var(--mono);font-size:.72rem;line-height:1.7;letter-spacing:.02em;color:#8E8BAA;}
-  .articles.show-cw li > .cw{display:block;}
   .articles b{text-wrap:pretty;}
   .articles .zhi{letter-spacing:.12em;white-space:nowrap;}
   body.lang-zh .articles b{letter-spacing:.06em;line-height:1.75;}
@@ -356,18 +351,17 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
   <section class="block" id="laws">
     <div class="wrap">
       <div class="seclabel"><span class="tag" data-t="lawTag">Ten articles</span><span class="rule"></span><span class="idx">山海憲章</span></div>
-      <p class="lawnote"><span data-t="lawNote">In plain words. The corpus wording does not change.</span> <button type="button" id="cwBtn" class="cw-btn" data-t="cwShow">Show the corpus wording</button></p>
       <ol class="articles" id="articles">
-        <li><b data-t="a1">Time begins every sound. It asks; it never answers.</b><span class="cw">Time initiates every sound and sets the question, never the answer.</span></li>
-        <li><b data-t="a2">The body reading for each hour is a poem for attention, never a statement about your body.</b><span class="cw">The body-channel reading is a poetic lens for attention, never a claim about your body.</span></li>
-        <li><b data-t="a3">The music leans toward a stance. 安, which changes nothing, is always open.</b><span class="cw">The music takes a stance — 扶 定 疏 柔 動 安 — and embrace, which changes nothing, is always available.</span></li>
-        <li><b data-t="a4">Silence speaks too. Harmony is things in balance. Everything is made of relations.</b><span class="cw">Silence is speech. Harmony is balanced relationship. Everything is relational material.</span></li>
-        <li><b data-t="a5">Listening comes first. If you settle, that may follow, but it is never the goal.</b><span class="cw">Reflection comes first. Any settling is its possible consequence, never the target.</span></li>
-        <li><b data-t="a6">Each layer touches only its neighbour. Every border is read with some freedom.</b><span class="cw">No layer reaches past its neighbor. Every boundary is an interpretation with latitude.</span></li>
-        <li><b data-t="a7">This is not medicine. It treats, balances and heals nothing. You complete the work.</b><span class="cw">OceanMountain makes no medical claim. It treats, balances and heals nothing. The listener completes the work.</span></li>
-        <li><b data-t="a8">No number (a brainwave, a tuning, an “organ frequency”) is a truth about feeling or health.</b><span class="cw">No number — brainwave, tuning, “organ frequency” — is an emotional or medical truth.</span></li>
-        <li><b data-t="a9">Every link from sky to sound rests on a shared quality, and can be revised.</b><span class="cw">Every mapping from cosmology to sound rests on a shared relational quality and stays open to revision.</span></li>
-        <li><b data-t="a10">Instruments and sounds can change without limit. These ten articles cannot.</b><span class="cw">Instruments, synthesis and exact sounds may change without limit. This constitution may not.</span></li>
+        <li><b data-t="a1">Time begins every sound. It asks; it never answers.</b></li>
+        <li><b data-t="a2">The body reading for each hour is a poem for attention, never a statement about your body.</b></li>
+        <li><b data-t="a3">The music leans toward a stance. 安, which changes nothing, is always open.</b></li>
+        <li><b data-t="a4">Silence speaks too. Harmony is things in balance. Everything is made of relations.</b></li>
+        <li><b data-t="a5">Listening comes first. If you settle, that may follow, but it is never the goal.</b></li>
+        <li><b data-t="a6">Each layer touches only its neighbour. Every border is read with some freedom.</b></li>
+        <li><b data-t="a7">This is not medicine. It treats, balances and heals nothing. You complete the work.</b></li>
+        <li><b data-t="a8">No number (a brainwave, a tuning, an “organ frequency”) is a truth about feeling or health.</b></li>
+        <li><b data-t="a9">Every link from sky to sound rests on a shared quality, and can be revised.</b></li>
+        <li><b data-t="a10">Instruments and sounds can change without limit. These ten articles cannot.</b></li>
       </ol>
     </div>
   </section>
@@ -426,8 +420,6 @@ var T={
  s5:['Wake','喚醒'],s5e:['A little energy. Wake, never stir up.','一點點能量。喚醒，不擾動。'],
  s6:['Embrace','擁抱'],s6e:['Change nothing. Keep the moment company.','甚麼都不改變，陪著此刻。'],
  lawTag:['Ten articles','十條'],
- lawNote:['In plain words. The corpus wording does not change.','以平白的話寫出。原文不變。'],
- cwShow:['Show the corpus wording','看原文'],cwHide:['Hide the corpus wording','收起原文'],
  a1:['Time begins every sound. It asks; it never answers.','時間開啟每一個聲音。它只提問，不給答案。'],
  a2:['The body reading is a poem for attention, not a statement about your body.','身體的解讀是引導注意的詩，不是對你身體的判斷。'],
  a3:['The music leans toward a stance. 安, which changes nothing, is always open.','音樂傾向一種姿態。安，甚麼都不改變，永遠敞開。'],
@@ -461,7 +453,7 @@ var H=[
  ["酉",["the Gathering Dusk","歸降"],17,["腎","kidney"],2,"疏","扶","動",["what is kept beneath the letting go","放下之下所存的"],"觀"],
  ["戌",["the Hearth","守暮"],19,["心包","pericardium"],1,"柔","安","疏",["the inside, tended","被照看的內裡"],"剝"],
  ["亥",["the Dissolving","深時"],21,["三焦","triple burner"],0,"疏","安","定",["edges thinning","邊界漸薄"],"坤"]];
-var lon=null, sel=null, cur=null, lang="en", lastM=null, cwOn=false;
+var lon=null, sel=null, cur=null, lang="en", lastM=null;
 function $(i){return document.getElementById(i);}
 function t(k){return T[k]?T[k][lang==="zh"?1:0]:"";}
 function eot(d){var s=Date.UTC(d.getUTCFullYear(),0,0);var n=(d-s)/864e5;var B=2*Math.PI*(n-81)/364;return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);}
@@ -482,7 +474,6 @@ function tick(){var d=new Date(),m=solarMin(d);lastM=m;cur=idx(m);if(sel===null)
 function applyLang(next){lang=next;var z=lang==="zh";
   document.documentElement.lang=z?"zh-Hant":"en";document.body.classList.toggle("lang-zh",z);
   document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(T[k])el.innerHTML=t(k);});
-  $("cwBtn").innerHTML=t(cwOn?"cwHide":"cwShow");
   $("langBtn").textContent=z?"EN":"中";$("langBtn").setAttribute("aria-label",z?"Switch to English":"Switch to Traditional Chinese");
   if(sel===null)show(cur,true,lastM);else show(sel,false);
   try{var u=new URL(location.href);if(z)u.searchParams.set("lang","zh");else u.searchParams.delete("lang");history.replaceState(null,"",u);}catch(e){}}
@@ -491,7 +482,6 @@ H.forEach(function(h,k){var b=document.createElement("button");b.type="button";b
 $("locBtn").addEventListener("click",function(){var z=lang==="zh";if(!navigator.geolocation){$("nNote").textContent=z?"這個瀏覽器無法提供位置。":"Location isn’t available in this browser.";return;}
   navigator.geolocation.getCurrentPosition(function(p){lon=p.coords.longitude;$("nNote").textContent=(lang==="zh")?("依你所在經度（"+lon.toFixed(1)+"°）的太陽時間。位置只留在你的瀏覽器。"):("Sun time for your longitude ("+lon.toFixed(1)+"°). Your location stays in your browser.");$("locBtn").hidden=true;sel=null;tick();},
   function(){$("nNote").textContent=(lang==="zh")?"沒有分享位置，改用你的時區。":"Location not shared. Using your time zone.";});});
-$("cwBtn").addEventListener("click",function(){cwOn=!cwOn;$("articles").classList.toggle("show-cw",cwOn);$("cwBtn").innerHTML=t(cwOn?"cwHide":"cwShow");});
 $("langBtn").addEventListener("click",function(){applyLang(lang==="zh"?"en":"zh");});
 var nav=$("nav");function onS(){nav.classList.toggle("scrolled",scrollY>30);}onS();addEventListener("scroll",onS,{passive:true});
 $("yr").textContent=new Date().getFullYear();
