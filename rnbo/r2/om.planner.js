@@ -52,23 +52,6 @@ var OMT = (() => {
     sunTimes: () => sunTimes
   });
 
-  // ../src/fixedsort.js
-  (function() {
-    Array.prototype.sort = function(cmp) {
-      cmp = cmp || ((a, b) => String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0);
-      for (let i = 1; i < this.length; i++) {
-        const x = this[i];
-        let j = i - 1;
-        while (j >= 0 && cmp(this[j], x) > 0) {
-          this[j + 1] = this[j];
-          j--;
-        }
-        this[j + 1] = x;
-      }
-      return this;
-    };
-  })();
-
   // ../../../circadian/engine_core.js
   var ICHING = [
     [110, 0.1, 0, 0],
@@ -1072,7 +1055,11 @@ var OMT = (() => {
       }
       const r = rng2(this.seed0 + 97 * (sec + 1) + 13 * this.idx), P = POOLS[this.idx];
       const size = lean.deep ? 3 : lean.night ? 3 : 4 + (r() < 0.5 ? 1 : 0);
-      const shuffled = [...P.pool].sort(() => r() - 0.5);
+      const shuffled = [...P.pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
       this.secPool = shuffled.slice(0, Math.min(size, P.pool.length)).sort((a, b) => a - b);
       const h = this.secPool[Math.floor(r() * Math.min(2, this.secPool.length))];
       this.home = /* @__PURE__ */ new Set([...P.core, h]);
@@ -3198,6 +3185,23 @@ var OMT = (() => {
         headroom: {
           kind: "slew",
           init: 0.2
+        }
+      }
+    },
+    meter: {
+      ins: [
+        "outL",
+        "outR"
+      ],
+      outs: [
+        "lufsMomentary",
+        "lufsSinceStart",
+        "peakDb"
+      ],
+      params: {
+        reset: {
+          kind: "set",
+          init: 0
         }
       }
     }

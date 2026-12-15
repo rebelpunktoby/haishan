@@ -87,15 +87,15 @@ Measured on the simulated patch (the gen~ code itself, see *Tests*), 60 s takes,
 | hour | LUFS web → R2 | crest web → R2 (dB) | R2 shares: core / room / texture / place (dB) | web shares |
 |---|---|---|---|---|
 | 01 | −20.3 → −22.4 | 13.8 → 14.3 | −3.1 / −4.5 / −7.7 / −27.8 | −3.0 / −5.3 / −5.8 / −31.8 |
-| 07 | −20.0 → −17.2 | 13.8 → 15.2 | −5.1 / −6.4 / −3.0 / −30.6 | −2.3 / −8.4 / −6.0 / −29.2 |
-| 14 | −18.1 → −18.8 | 14.9 → 15.4 | −3.8 / −3.8 / −6.9 / −22.3 | −1.8 / −5.9 / −9.0 / −24.3 |
-| 18 | −16.4 → −17.8 | 15.1 → 16.3 | −5.5 / −1.9 / −7.9 / −27.7 | −5.2 / −2.4 / −7.3 / −30.5 |
+| 07 | −19.4 → −17.6 | 16.2 → 13.9 | −4.7 / −7.9 / −2.6 / −30.3 | −2.8 / −6.2 / −6.5 / −29.7 |
+| 14 | −18.1 → −19.3 | 16.1 → 15.4 | −3.4 / −4.5 / −6.5 / −21.9 | −1.8 / −6.3 / −8.9 / −24.3 |
+| 18 | −16.8 → −17.8 | 14.4 → 15.7 | −5.5 / −2.1 / −8.0 / −27.7 | −4.9 / −2.9 / −7.1 / −30.2 |
 
-Peaks −3.8 to −9.7 dBFS; no NaN; click scan close to the web's. Each layer was checked on its own, module by module. What remains is the web's, not R2's (see *Why R2 and the web differ*).
+Peaks −4.3 to −9.7 dBFS; no NaN; click scan close to the web's. Each layer was checked on its own, module by module. What remains is the web's, not R2's (see *Why R2 and the web differ*).
 
 ## Why R2 and the web differ (and why it doesn't matter)
 
-1. **The web's colours depend on the browser.** The conductor shuffles each 時辰's partials with `sort(() => r() − 0.5)`; how often a sort calls its comparator differs between Chrome, Safari, Node and Max. R2 installs one fixed sort (`src/fixedsort.js`), so it decides the same way in any host. With that sort pinned on both sides, a full simulated day matches the web **breath for breath (7,209 of 7,209)**. *For the web: a Fisher–Yates shuffle in `room.js` would make every browser agree.*
+1. **Colours (fixed, Dec 2026).** The conductor used to shuffle each 時辰's partials with `sort(() => r() − 0.5)`, whose result depended on the browser. `room.js` now uses a Fisher–Yates shuffle with the section's own seeded generator: Chrome, Safari, Node and Max draw the same colours, and R2's planner matches the web in Chrome **breath for breath over a whole day (7,209 of 7,209)** with nothing pinned.
 2. **The web's room modes ring a little under their average.** Its air is a 6-second loop, so each narrow mode catches a comb of noise lines and typically lands ~2.5 dB low. R2's air is continuous; its mode bank is trimmed 2.5 dB to match what you tuned by ear.
 3. **Pure tones in a reverb are lucky or unlucky.** A noise-made reverb (the web's) and an FDN (R2's) both give a single sine a gain that depends on its exact pitch, ±5 dB. Noisy and many-partial sounds match within ~1 dB in every octave; the unison and answering tones vary by hour in both.
 4. **Chrome rounds the voices' glides.** After an hour change, the sub and the FM's lower sideband drift slightly out of their exact 2 : 1 phase in Chrome, so the core's 137.5 Hz partial (at 14:00) lands anywhere within ±5 dB there. R2 keeps the lock.
@@ -104,7 +104,7 @@ Peaks −3.8 to −9.7 dBFS; no NaN; click scan close to the web's. Each layer w
 
 Built: **day sweep**, **time travel** (an alternative entry, never the main one), **seed** (a repeatable performance), **speakers/headphones**.
 
-Not yet built, from the brief (each would be a preset, off by default): threshold bloom at sunrise and sunset (R3), the 節氣 crossing (R3), the room answering a player through a mic (R3), the Temple sensor slot (wind, rain, light → `weather`, R4), and breath from the body (R4, needs the author's approval). The planner already has the hook for all of them: `setWeather({density, turbulence, brightness, grain})` and the breath clock.
+Not yet built, from the brief (each would be a preset, off by default): threshold bloom at sunrise and sunset (R3), the 節氣 crossing (R3), the room answering a player through a mic (R3), the Temple sensor slot (wind, rain, light → `weather`, R4). Breath from the body: **not for now** (author, Dec 2026). The planner already has the hook for all of them: `setWeather({density, turbulence, brightness, grain})` and the breath clock.
 
 ## How to extend
 
@@ -134,19 +134,19 @@ After changing the web engine: `node build_planner.mjs`. After changing the soun
 
 **Max protocol** (`node max_harness.mjs 60`): 1,118 messages a minute, all to declared params, no errors, no NaN. Also run with `--sweep` and `--travel`.
 
-**Musical tests** (a whole simulated day with R2's fixed sort, no audio; seed 4242, January):
+**Musical tests** (a whole simulated day, no audio; seed 4242, January):
 
 | test | target | R2 |
 |---|---|---|
-| harmonic changes per 10 min | day 2–5, night ≈ 1 | day 2.3–4.6, night 0.8–1.3 (309 a day) |
+| harmonic changes per 10 min | day 2–5, night ≈ 1 | within range (296 a day) |
 | returns home | 1 per 時辰, at its end | 1 per 時辰 (卯 2) |
 | glints | day ≤ 5 per 時辰, night 1–2, each with a cause | 36 a day, all with causes |
-| answers per 10 min | day 8–14, night 2–5 | day 8.6–13.6, night 2.5–3.7 (卯 6.0, 戌 5.0) |
-| answer motion | leaps over a 5th ≤ 10%, repeats ≤ 20% | **12%** (over by 2), 17% |
+| answers per 10 min | day 8–14, night 2–5 | 1,114 a day, within range (卯, 戌 at the edge) |
+| answer motion | leaps over a 5th ≤ 10%, repeats ≤ 20% | **12%** (over by 2), 18% |
 | recurrence | recurring 4-step phrases ≥ 50% | 54% |
 | shape | depart, far point mid-section, retrace home | the compressed 午時: new · bloom · depart · depart · far ✦ · bloom · return · return · home ✦ |
 
-The leaps come from the web's own answering rule meeting the colours this sort picks (Chrome's sort gives 9% on the same seed). R2 follows the web, so the fix, if wanted, is in `engine_v3.js` `chooseAnswer` (for example, fold a leap back by an octave when it passes a fifth).
+The leaps come from the web's own answering rule (other seeds give 9–12%). R2 follows the web, so the fix, if wanted, is in `engine_v3.js` `chooseAnswer` (for example, fold a leap back by an octave when it passes a fifth).
 
 ## Takes (rnbo/r2/takes)
 
@@ -161,7 +161,5 @@ The leaps come from the web's own answering rule meeting the colours this sort p
 
 - **Memory** stays an open gate; `om.memory` is the empty slot.
 - **R2's role:** replace the web renderer via RNBO, or stay a studio and performance instrument?
-- **Breath from the body** (a mic following the listener's breath): approve as an option, or keep it out?
 - **Field recordings** (balcony in Coyoacán: wind, rain, birds, city): format and length.
 - **Core chord vs room colour, an hour apart:** the core's chord turns at 00/06/12/18, the room's colours at 05/11/17/23. R2 keeps the web's behaviour; a switch is easy once you choose by ear.
-- **The web's shuffle:** fix it in `room.js` so every browser plays the same colours?

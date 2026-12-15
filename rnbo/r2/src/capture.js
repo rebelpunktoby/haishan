@@ -5,7 +5,6 @@
 // change becomes a cue { t, mod, name, op, v, tc } that the Max patch (or the simulator) plays into gen~.
 // So R2 makes the same musical decisions as the web, breath for breath: same seed, same form.
 
-import "./fixedsort.js";
 import { OceanMountainV3, rng } from "../../../circadian/engine_v3.js";
 import { MockContext } from "./mockctx.js";
 
