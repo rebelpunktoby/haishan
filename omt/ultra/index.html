@@ -608,7 +608,7 @@ function Engine(){
   this.season=function(){};
   this.sun=function(on){sunSrc.L=on?.75:0;};
   /* rain: glass taps with delay trails */
-  var rainBus=ctx.createBiquadFilter();rainBus.type="lowpass";rainBus.frequency.value=3200;rainBus.Q.value=.5;rainBus.connect(master);rainBus.connect(bodyIn);
+  var rainBus=ctx.createBiquadFilter();rainBus.type="lowpass";rainBus.frequency.value=1800;rainBus.Q.value=.5;rainBus.connect(master);rainBus.connect(bodyIn);
   [[.23,-.55],[.37,.55]].forEach(function(dd){
     var dl=ctx.createDelay(1),fb=ctx.createGain(),damp=ctx.createBiquadFilter(),wet=ctx.createGain(),pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
     dl.delayTime.value=dd[0];fb.gain.value=.44;damp.type="lowpass";damp.frequency.value=1700;wet.gain.value=.5;
@@ -623,15 +623,12 @@ function Engine(){
     if(rnbo)return;
     var when=ctx.currentTime+.02+s.delay,out=ctx.createGain();out.gain.value=s.gain;var pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
     if(pn){pn.pan.value=Math.max(-1,Math.min(1,s.pan));out.connect(pn);pn.connect(rainBus);}else out.connect(rainBus);
-    /* soft strike, long ring: the attack is half the old peak and rises over ~25 ms; the note then sings on in the chord */
-    [[1,.3,s.long?.9:.55],[2,.025,.18]].forEach(function(q){
+    /* no strike, only resonance: the drop wakes the glass like a muted harp string — a ~80 ms swell, then a soft ring in the chord */
+    [[1,.2,s.long?.8:.5],[2,.022,.22],[3,.007,.12]].forEach(function(q){
       var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=s.f*q[0];
-      g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(q[1],when+.025);g.gain.setTargetAtTime(0,when+.03,q[2]);
+      g.gain.setValueAtTime(0,when);g.gain.setTargetAtTime(q[1],when,.03);g.gain.setTargetAtTime(0,when+.09,q[2]);
       o.connect(g);g.connect(out);o.start(when);o.stop(when+q[2]*7+.05);
     });
-    var tk=ctx.createBufferSource();tk.buffer=buf;var tf=ctx.createBiquadFilter();tf.type="bandpass";tf.frequency.value=2600;tf.Q.value=.9;
-    var tg=ctx.createGain();tg.gain.setValueAtTime(.025,when);tg.gain.setTargetAtTime(0,when+.002,.006);
-    tk.connect(tf);tf.connect(tg);tg.connect(out);tk.start(when,Math.random()*3,.03);
   }
   this.drip=function(list){list.forEach(tap);};
   this.stop=function(){
