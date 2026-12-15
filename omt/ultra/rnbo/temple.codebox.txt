@@ -67,6 +67,21 @@
 @state g81y1 = 0; @state g81y2 = 0; @state g81a1 = 0; @state g81a2 = 0;
 @state g82y1 = 0; @state g82y2 = 0; @state g82a1 = 0; @state g82a2 = 0;
 @state d8 = -1; @state tk8 = 0; @state xs8 = 0;
+@state rmr = 0; @state rka = 1; @state rkb = 1; @state rlL = 0; @state rlR = 0; @state dkL = 0; @state dkR = 0;
+@state m0y1 = 0; @state m0y2 = 0; @state m0a = 0; @state m0b = 0; @state m1y1 = 0; @state m1y2 = 0; @state m1a = 0; @state m1b = 0;
+@state s0r = 0; @state s0la = 0; @state s0ra = 0; @state s0b = 0; @state s0l1 = 0; @state s0l2 = 0; @state s0r1 = 0; @state s0r2 = 0;
+@state s1r = 0; @state s1la = 0; @state s1ra = 0; @state s1b = 0; @state s1l1 = 0; @state s1l2 = 0; @state s1r1 = 0; @state s1r2 = 0;
+@state s2r = 0; @state s2la = 0; @state s2ra = 0; @state s2b = 0; @state s2l1 = 0; @state s2l2 = 0; @state s2r1 = 0; @state s2r2 = 0;
+@state s3r = 0; @state s3la = 0; @state s3ra = 0; @state s3b = 0; @state s3l1 = 0; @state s3l2 = 0; @state s3r1 = 0; @state s3r2 = 0;
+@state s4r = 0; @state s4la = 0; @state s4ra = 0; @state s4b = 0; @state s4l1 = 0; @state s4l2 = 0; @state s4r1 = 0; @state s4r2 = 0;
+@state s5r = 0; @state s5la = 0; @state s5ra = 0; @state s5b = 0; @state s5l1 = 0; @state s5l2 = 0; @state s5r1 = 0; @state s5r2 = 0;
+@state s6r = 0; @state s6la = 0; @state s6ra = 0; @state s6b = 0; @state s6l1 = 0; @state s6l2 = 0; @state s6r1 = 0; @state s6r2 = 0;
+@state s7r = 0; @state s7la = 0; @state s7ra = 0; @state s7b = 0; @state s7l1 = 0; @state s7l2 = 0; @state s7r1 = 0; @state s7r2 = 0;
+@state s8r = 0; @state s8la = 0; @state s8ra = 0; @state s8b = 0; @state s8l1 = 0; @state s8l2 = 0; @state s8r1 = 0; @state s8r2 = 0;
+@state s9r = 0; @state s9la = 0; @state s9ra = 0; @state s9b = 0; @state s9l1 = 0; @state s9l2 = 0; @state s9r1 = 0; @state s9r2 = 0;
+@state s10r = 0; @state s10la = 0; @state s10ra = 0; @state s10b = 0; @state s10l1 = 0; @state s10l2 = 0; @state s10r1 = 0; @state s10r2 = 0;
+@state s11r = 0; @state s11la = 0; @state s11ra = 0; @state s11b = 0; @state s11l1 = 0; @state s11l2 = 0; @state s11r1 = 0; @state s11r2 = 0;
+@state s12r = 0; @state s12la = 0; @state s12ra = 0; @state s12b = 0; @state s12l1 = 0; @state s12l2 = 0; @state s12r1 = 0; @state s12r2 = 0;
 
 function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
 function bipolar() { return rnd() * 2 - 1; }
@@ -538,5 +553,97 @@ if (shake == 1 && d8 < 0 && q1 > 0 && rnd() < 0.5) d8 = floor(sr * 0.507);
   let s = (y0 + y1 + y2) * 1.1;
   outL = outL + s * 0.5556; outR = outR + s * 0.8315;
 }
+// ---- the room: an octagon 9 m across and 7 m high. No delay lines, only what the building has:
+// two cross-room modes beside the pedals (57.2 and 114.3 Hz) and 24 sympathetic strings on the north side.
+// The strings are fixed in pitch. Glass wakes them fully; wind only as its pitch sweeps past.
+// Rain wets the surfaces (highs die sooner); shutters seal the ports (bass stays, the room darkens and comes closer);
+// sun dries and lengthens the ring; the room answers from the wall opposite the season's face.
+let wetS = ramp(rS, 0, 10);
+let sunW = ramp(sundt, 0, 3);
+let rin = (outL + outR) * 0.5;
+let rmL = 0; let rmR = 0;
+if (recompute == 1) {
+  rmr = exp(-6.9078 / ((2.2 + 1.0 * shut) * sr));   // sealed ports keep the bass in
+  let fd = 3200 - 1400 * wetS - 1500 * shut; rka = 1 - exp(-twopi * fd / sr);
+  let fo = 9000 - 7200 * shut; rkb = 1 - exp(-twopi * fo / sr);
+  m0a = 2 * rmr * cos(twopi * 57.167 / sr); m0b = (1 - rmr) * 2 * sin(twopi * 57.167 / sr);
+  m1a = 2 * rmr * cos(twopi * 114.333 / sr); m1b = (1 - rmr) * 2 * sin(twopi * 114.333 / sr);
+  s0r = exp(-6.9078 / (8.000 * (1 + 0.15 * sunW) * (1 - 0.056 * wetS) * sr));   // 110 Hz, dry ring 8.0 s
+  s0la = 2 * s0r * cos(twopi * 109.9238 / sr); s0ra = 2 * s0r * cos(twopi * 110.0763 / sr); s0b = (1 - s0r) * 2 * sin(twopi * 110.000 / sr);
+  s1r = exp(-6.9078 / (6.989 * (1 + 0.15 * sunW) * (1 - 0.084 * wetS) * sr));   // 165 Hz, dry ring 7.0 s
+  s1la = 2 * s1r * cos(twopi * 164.8857 / sr); s1ra = 2 * s1r * cos(twopi * 165.1144 / sr); s1b = (1 - s1r) * 2 * sin(twopi * 165.000 / sr);
+  s2r = exp(-6.9078 / (6.350 * (1 + 0.15 * sunW) * (1 - 0.113 * wetS) * sr));   // 220 Hz, dry ring 6.3 s
+  s2la = 2 * s2r * cos(twopi * 219.8476 / sr); s2ra = 2 * s2r * cos(twopi * 220.1525 / sr); s2b = (1 - s2r) * 2 * sin(twopi * 220.000 / sr);
+  s3r = exp(-6.9078 / (5.547 * (1 + 0.15 * sunW) * (1 - 0.169 * wetS) * sr));   // 330 Hz, dry ring 5.5 s
+  s3la = 2 * s3r * cos(twopi * 329.7713 / sr); s3ra = 2 * s3r * cos(twopi * 330.2288 / sr); s3b = (1 - s3r) * 2 * sin(twopi * 330.000 / sr);
+  s4r = exp(-6.9078 / (5.040 * (1 + 0.15 * sunW) * (1 - 0.225 * wetS) * sr));   // 440 Hz, dry ring 5.0 s
+  s4la = 2 * s4r * cos(twopi * 439.6951 / sr); s4ra = 2 * s4r * cos(twopi * 440.3051 / sr); s4b = (1 - s4r) * 2 * sin(twopi * 440.000 / sr);
+  s5r = exp(-6.9078 / (4.846 * (1 + 0.15 * sunW) * (1 - 0.253 * wetS) * sr));   // 495 Hz, dry ring 4.8 s
+  s5la = 2 * s5r * cos(twopi * 494.6570 / sr); s5ra = 2 * s5r * cos(twopi * 495.3432 / sr); s5b = (1 - s5r) * 2 * sin(twopi * 495.000 / sr);
+  s6r = exp(-6.9078 / (4.678 * (1 + 0.15 * sunW) * (1 - 0.281 * wetS) * sr));   // 550 Hz, dry ring 4.7 s
+  s6la = 2 * s6r * cos(twopi * 549.6189 / sr); s6ra = 2 * s6r * cos(twopi * 550.3814 / sr); s6b = (1 - s6r) * 2 * sin(twopi * 550.000 / sr);
+  s7r = exp(-6.9078 / (4.403 * (1 + 0.15 * sunW) * (1 - 0.338 * wetS) * sr));   // 660 Hz, dry ring 4.4 s
+  s7la = 2 * s7r * cos(twopi * 659.5427 / sr); s7ra = 2 * s7r * cos(twopi * 660.4576 / sr); s7b = (1 - s7r) * 2 * sin(twopi * 660.000 / sr);
+  s8r = exp(-6.9078 / (4.182 * (1 + 0.15 * sunW) * (1 - 0.394 * wetS) * sr));   // 770 Hz, dry ring 4.2 s
+  s8la = 2 * s8r * cos(twopi * 769.4665 / sr); s8ra = 2 * s8r * cos(twopi * 770.5339 / sr); s8b = (1 - s8r) * 2 * sin(twopi * 770.000 / sr);
+  s9r = exp(-6.9078 / (4.000 * (1 + 0.15 * sunW) * (1 - 0.450 * wetS) * sr));   // 880 Hz, dry ring 4.0 s
+  s9la = 2 * s9r * cos(twopi * 879.3902 / sr); s9ra = 2 * s9r * cos(twopi * 880.6102 / sr); s9b = (1 - s9r) * 2 * sin(twopi * 880.000 / sr);
+  s10r = exp(-6.9078 / (4.577 * (1 + 0.15 * sunW) * (1 - 0.300 * wetS) * sr));   // 587.33 Hz, dry ring 4.6 s
+  s10la = 2 * s10r * cos(twopi * 586.9230 / sr); s10ra = 2 * s10r * cos(twopi * 587.7372 / sr); s10b = (1 - s10r) * 2 * sin(twopi * 587.330 / sr);
+  s11r = exp(-6.9078 / (5.443 * (1 + 0.15 * sunW) * (1 - 0.179 * wetS) * sr));   // 349.23 Hz, dry ring 5.4 s
+  s11la = 2 * s11r * cos(twopi * 348.9880 / sr); s11ra = 2 * s11r * cos(twopi * 349.4722 / sr); s11b = (1 - s11r) * 2 * sin(twopi * 349.230 / sr);
+  s12r = exp(-6.9078 / (4.757 * (1 + 0.15 * sunW) * (1 - 0.268 * wetS) * sr));   // 523.25 Hz, dry ring 4.8 s
+  s12la = 2 * s12r * cos(twopi * 522.8874 / sr); s12ra = 2 * s12r * cos(twopi * 523.6128 / sr); s12b = (1 - s12r) * 2 * sin(twopi * 523.250 / sr);
+}
+// room mode 57.2 Hz
+{ let y = m0b * rin + m0a * m0y1 - rmr * rmr * m0y2; m0y2 = m0y1; m0y1 = y; let o = y * 1.5 * (0.6 + 0.4 * shut); rmL = rmL + o; rmR = rmR + o; }
+// room mode 114.3 Hz
+{ let y = m1b * rin + m1a * m1y1 - rmr * rmr * m1y2; m1y2 = m1y1; m1y1 = y; let o = y * 1.5 * (0.6 + 0.4 * shut); rmL = rmL + o; rmR = rmR + o; }
+// strings answering 110 Hz, 1.2 cents either side
+{ let y = s0b * rin + s0la * s0l1 - s0r * s0r * s0l2; s0l2 = s0l1; s0l1 = y; rmL = rmL + y * 0.7917; }
+{ let y = s0b * rin + s0ra * s0r1 - s0r * s0r * s0r2; s0r2 = s0r1; s0r1 = y; rmR = rmR + y * 0.7917; }
+// strings answering 165 Hz, 1.2 cents either side
+{ let y = s1b * rin + s1la * s1l1 - s1r * s1r * s1l2; s1l2 = s1l1; s1l1 = y; rmL = rmL + y * 0.8941; }
+{ let y = s1b * rin + s1ra * s1r1 - s1r * s1r * s1r2; s1r2 = s1r1; s1r1 = y; rmR = rmR + y * 0.8941; }
+// strings answering 220 Hz, 1.2 cents either side
+{ let y = s2b * rin + s2la * s2l1 - s2r * s2r * s2l2; s2l2 = s2l1; s2l1 = y; rmL = rmL + y * 0.9747; }
+{ let y = s2b * rin + s2ra * s2r1 - s2r * s2r * s2r2; s2r2 = s2r1; s2r1 = y; rmR = rmR + y * 0.9747; }
+// strings answering 330 Hz, 1.2 cents either side
+{ let y = s3b * rin + s3la * s3l1 - s3r * s3r * s3l2; s3l2 = s3l1; s3l1 = y; rmL = rmL + y * 2.2016; }
+{ let y = s3b * rin + s3ra * s3r1 - s3r * s3r * s3r2; s3r2 = s3r1; s3r1 = y; rmR = rmR + y * 2.2016; }
+// strings answering 440 Hz, 1.2 cents either side
+{ let y = s4b * rin + s4la * s4l1 - s4r * s4r * s4l2; s4l2 = s4l1; s4l1 = y; rmL = rmL + y * 2.4000; }
+{ let y = s4b * rin + s4ra * s4r1 - s4r * s4r * s4r2; s4r2 = s4r1; s4r1 = y; rmR = rmR + y * 2.4000; }
+// strings answering 495 Hz, 1.2 cents either side
+{ let y = s5b * rin + s5la * s5l1 - s5r * s5r * s5l2; s5l2 = s5l1; s5l1 = y; rmL = rmL + y * 2.4863; }
+{ let y = s5b * rin + s5ra * s5r1 - s5r * s5r * s5r2; s5r2 = s5r1; s5r1 = y; rmR = rmR + y * 2.4863; }
+// strings answering 550 Hz, 1.2 cents either side
+{ let y = s6b * rin + s6la * s6l1 - s6r * s6r * s6l2; s6l2 = s6l1; s6l1 = y; rmL = rmL + y * 2.5662; }
+{ let y = s6b * rin + s6ra * s6r1 - s6r * s6r * s6r2; s6r2 = s6r1; s6r1 = y; rmR = rmR + y * 2.5662; }
+// strings answering 660 Hz, 1.2 cents either side
+{ let y = s7b * rin + s7la * s7l1 - s7r * s7r * s7l2; s7l2 = s7l1; s7l1 = y; rmL = rmL + y * 2.7104; }
+{ let y = s7b * rin + s7ra * s7r1 - s7r * s7r * s7r2; s7r2 = s7r1; s7r1 = y; rmR = rmR + y * 2.7104; }
+// strings answering 770 Hz, 1.2 cents either side
+{ let y = s8b * rin + s8la * s8l1 - s8r * s8r * s8l2; s8l2 = s8l1; s8l1 = y; rmL = rmL + y * 2.8387; }
+{ let y = s8b * rin + s8ra * s8r1 - s8r * s8r * s8r2; s8r2 = s8r1; s8r1 = y; rmR = rmR + y * 2.8387; }
+// strings answering 880 Hz, 1.2 cents either side
+{ let y = s9b * rin + s9la * s9l1 - s9r * s9r * s9l2; s9l2 = s9l1; s9l1 = y; rmL = rmL + y * 2.9547; }
+{ let y = s9b * rin + s9ra * s9r1 - s9r * s9r * s9r2; s9r2 = s9r1; s9r1 = y; rmR = rmR + y * 2.9547; }
+// strings answering 587.33 Hz, 1.2 cents either side
+{ let y = s10b * rin + s10la * s10l1 - s10r * s10r * s10l2; s10l2 = s10l1; s10l1 = y; rmL = rmL + y * 2.6172; }
+{ let y = s10b * rin + s10ra * s10r1 - s10r * s10r * s10r2; s10r2 = s10r1; s10r1 = y; rmR = rmR + y * 2.6172; }
+// strings answering 349.23 Hz, 1.2 cents either side
+{ let y = s11b * rin + s11la * s11l1 - s11r * s11r * s11l2; s11l2 = s11l1; s11l1 = y; rmL = rmL + y * 2.2393; }
+{ let y = s11b * rin + s11ra * s11r1 - s11r * s11r * s11r2; s11r2 = s11r1; s11r1 = y; rmR = rmR + y * 2.2393; }
+// strings answering 523.25 Hz, 1.2 cents either side
+{ let y = s12b * rin + s12la * s12l1 - s12r * s12r * s12l2; s12l2 = s12l1; s12l1 = y; rmL = rmL + y * 2.5281; }
+{ let y = s12b * rin + s12ra * s12r1 - s12r * s12r * s12r2; s12r2 = s12r1; s12r1 = y; rmR = rmR + y * 2.5281; }
+// soffit and wet air take the top off the room's answer
+rlL = rlL + (rmL - rlL) * rka; rlR = rlR + (rmR - rlR) * rka;
+let fp = seasonI == 0 ? -0.7 : (seasonI == 1 ? -0.35 : (seasonI == 2 ? 0.7 : 0.5));
+let rg = 0.75 + 0.25 * (shut > wetS ? shut : wetS);   // open and dry, the skywell lets the room out
+// behind closed shutters everything is nearer and darker
+dkL = dkL + (outL - dkL) * rkb; dkR = dkR + (outR - dkR) * rkb;
+outL = dkL + rlL * rg * (1 + 0.3 * fp); outR = dkR + rlR * rg * (1 - 0.3 * fp);
 out1 = tanh(outL * gain * 1.2);
 out2 = tanh(outR * gain * 1.2);
