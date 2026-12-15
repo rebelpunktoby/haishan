@@ -130,7 +130,8 @@ export class Room {
     const q = Math.floor(sec / 3) % 4; if (q !== this.idx) { const keep = new Set(this.open); this.setQuarter(q); this.open = keep; }
     const r = rng(this.seed0 + 97 * (sec + 1) + 13 * this.idx), P = POOLS[this.idx];
     const size = lean.deep ? 3 : lean.night ? 3 : 4 + (r() < 0.5 ? 1 : 0);
-    const shuffled = [...P.pool].sort(() => r() - 0.5);
+    // Fisher–Yates with the section's own seeded generator: every browser (and R2) draws the same colours
+    const shuffled = [...P.pool]; for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
     this.secPool = shuffled.slice(0, Math.min(size, P.pool.length)).sort((a, b) => a - b);
     const h = this.secPool[Math.floor(r() * Math.min(2, this.secPool.length))];
     this.home = new Set([...P.core, h]);
