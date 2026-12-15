@@ -59,7 +59,7 @@ Signal order, as built and measured:
 2. **節氣 crossing (R3).** When the sun crosses 15°, the walls move twice in a row and one glint names the new term's colour.
 3. **Breath from the body (R4, optional, mic off by default).** A breath detector (envelope of a close mic) can take over the breath clock, so the room follows the listener's real breath. Local only, nothing recorded or sent. This needs the author's approval before shipping.
 4. **The room answers a player (R3).** For live improvisation with piano or flute, a mic or line in excites the room's modes directly (partial tracking, no note guessing), following the OMT Motion partials idea.
-5. **Time travel (R3, alternative entry, never on the main page).** A listener picks a date, time and place, and the engine plays that moment: the sky recomputed, the seed taken from the date, so the same moment always sounds the same. This is a recomputation of the sky, not the engine remembering, so it does not touch the memory gate. It belongs in a separate entry, such as a link or a URL like `?at=2027-03-20T06:00&lat=…`.
+5. **Time travel (R3, alternative entry, never on the main page).** A listener picks a date, time and place, and the engine plays that moment: the sky recomputed, the seed taken from the date, so the same moment always sounds the same. This is a recomputation of the sky, not the engine remembering, so it does not touch the memory gate. Already built on the web at `/circadian/travel/` (`travel.js`: `?at=…&lat=…&lon=…`, seed from `seedFor(at, lat, lon)`). R2 should read the same link and use the same seed, so a moment sounds the same in both.
 6. **Temple input slot (R4).** Named empty inputs for wind speed and direction, rain rate and light (sensors in the future 殿境), mapped to weather{…}, so the same patch can run inside the Temple.
 
 ## Musical tests (every build must pass these, not just level checks)
@@ -115,5 +115,6 @@ Also render one compressed preview (a whole 時辰 in about 8 minutes, breath at
 - **Memory stays an open gate (author, Dec 2026).** The engine must not recall or replay its own past. Leave a named empty slot `om.memory` and nothing in it.
 
 - R2 target: replace the web renderer via RNBO export, or stay a studio and performance instrument?
+- **Core chord vs room colour, one hour apart.** The core chord changes at the clock quarters (00, 06, 12, 18, set in `engine_core.js`), but the room colour changes on 時辰 boundaries (05, 11, 17, 23), so the room leads by about an hour. Build both as a switch (`quarter_source`: `clock` | `shichen`), default to the web behaviour, and let the author choose by ear.
 - Extension 3 (breath from the body): approve as an option, or keep it out?
 - Field recordings: the author will record place sounds (balcony in Coyoacán: wind, rain, birds, city). What file format and length do they want?
