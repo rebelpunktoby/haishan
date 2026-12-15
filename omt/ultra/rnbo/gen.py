@@ -19,9 +19,9 @@ def vimp(h):
     return VT * math.sqrt(1 - math.exp(-2 * G * h / VT ** 2))
 
 E = [0.5 * 65.4e-6 * vimp(h) ** 2 for h in FALL]
-AMP = [math.sqrt(e / E[0]) for e in E]     # higher falls carry more energy: up to x2.07 (+6.4 dB)
+AMP = [(e / E[0]) ** 0.25 for e in E]     # higher falls strike harder; softened to +3.2 dB so no bar jumps out
 TFALL = [math.sqrt(2 * h / G) for h in FALL]
-T60W = [1.5 - 0.9 * i / 8 for i in range(9)]  # wet, mounted ring [H]
+T60W = [2.6 - 1.2 * i / 8 for i in range(9)]  # wet, mounted ring [H], let ring long so the notes sit in the chord
 
 L = []
 w = L.append
@@ -59,7 +59,7 @@ for v in V:
 for i in range(9):
     for q in range(3):
         w(f"@state g{i}{q}y1 = 0; @state g{i}{q}y2 = 0; @state g{i}{q}a1 = 0; @state g{i}{q}a2 = 0;")
-    w(f"@state d{i} = -1; @state tk{i} = 0;")
+    w(f"@state d{i} = -1; @state tk{i} = 0; @state xs{i} = 0;")
 w("")
 w("function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }")
 w("function bipolar() { return rnd() * 2 - 1; }")
@@ -146,14 +146,15 @@ for i, m in enumerate(GL):
     w(f"// glass bar {i}: {f} Hz (harmonic {m}), fall {FALL[i]:.3f} m, wet ring {T60W[i]:.2f} s")
     w("{")
     w(f"  let x = 0;")
-    w(f"  if (d{i} == 0) {{ x = {AMP[i]:.3f} * (0.75 + 0.5 * rnd()); tk{i} = floor(sr * 0.004); d{i} = -1; }} else if (d{i} > 0) {{ d{i} = d{i} - 1; }}")
-    for q, (mul, tt, a) in enumerate([(1.0, T60W[i], 1.0), (2.756, T60W[i] * 0.45, 0.35), (5.404, T60W[i] * 0.25, 0.12)]):
+    w(f"  if (d{i} == 0) {{ x = {AMP[i]:.3f} * (0.9 + 0.2 * rnd()); tk{i} = floor(sr * 0.004); d{i} = -1; }} else if (d{i} > 0) {{ d{i} = d{i} - 1; }}")
+    w(f"  let ka = 1 - exp(-1 / (0.012 * sr)); xs{i} = xs{i} + (x - xs{i}) * ka; x = xs{i} * 0.5 * twopi * {f} * 0.012;   // soft attack (~12 ms), peak at half")
+    for q, (mul, tt, a) in enumerate([(1.0, T60W[i], 1.0), (2.756, T60W[i] * 0.3, 0.10), (5.404, T60W[i] * 0.15, 0.03)]):
         fq = f * mul
         if fq > 9000:
             continue
         w(f"  if (recompute == 1) {{ let r = pow(10, -3 / ({tt:.3f} * sr)); g{i}{q}a1 = 2 * r * cos(twopi * {fq:.3f} / sr); g{i}{q}a2 = -r * r; }}")
         w(f"  let y{q} = x * {a} * 0.1 * sin(twopi * {fq:.3f} / sr) + g{i}{q}a1 * g{i}{q}y1 + g{i}{q}a2 * g{i}{q}y2; g{i}{q}y2 = g{i}{q}y1; g{i}{q}y1 = y{q};")
-    w(f"  let tick = 0; if (tk{i} > 0) {{ tk{i} = tk{i} - 1; tick = bipolar() * 0.012 * {AMP[i]:.3f}; }}   // splash")
+    w(f"  let tick = 0; if (tk{i} > 0) {{ tk{i} = tk{i} - 1; tick = bipolar() * 0.003 * {AMP[i]:.3f}; }}   // splash")
     w(f"  let s = (y0 + y1 + y2) * 1.1 + tick;")
     w(f"  outL = outL + s * {gl:.4f}; outR = outR + s * {gr:.4f};")
     w("}")

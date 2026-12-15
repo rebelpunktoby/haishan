@@ -34,39 +34,39 @@
 @state g00y1 = 0; @state g00y2 = 0; @state g00a1 = 0; @state g00a2 = 0;
 @state g01y1 = 0; @state g01y2 = 0; @state g01a1 = 0; @state g01a2 = 0;
 @state g02y1 = 0; @state g02y2 = 0; @state g02a1 = 0; @state g02a2 = 0;
-@state d0 = -1; @state tk0 = 0;
+@state d0 = -1; @state tk0 = 0; @state xs0 = 0;
 @state g10y1 = 0; @state g10y2 = 0; @state g10a1 = 0; @state g10a2 = 0;
 @state g11y1 = 0; @state g11y2 = 0; @state g11a1 = 0; @state g11a2 = 0;
 @state g12y1 = 0; @state g12y2 = 0; @state g12a1 = 0; @state g12a2 = 0;
-@state d1 = -1; @state tk1 = 0;
+@state d1 = -1; @state tk1 = 0; @state xs1 = 0;
 @state g20y1 = 0; @state g20y2 = 0; @state g20a1 = 0; @state g20a2 = 0;
 @state g21y1 = 0; @state g21y2 = 0; @state g21a1 = 0; @state g21a2 = 0;
 @state g22y1 = 0; @state g22y2 = 0; @state g22a1 = 0; @state g22a2 = 0;
-@state d2 = -1; @state tk2 = 0;
+@state d2 = -1; @state tk2 = 0; @state xs2 = 0;
 @state g30y1 = 0; @state g30y2 = 0; @state g30a1 = 0; @state g30a2 = 0;
 @state g31y1 = 0; @state g31y2 = 0; @state g31a1 = 0; @state g31a2 = 0;
 @state g32y1 = 0; @state g32y2 = 0; @state g32a1 = 0; @state g32a2 = 0;
-@state d3 = -1; @state tk3 = 0;
+@state d3 = -1; @state tk3 = 0; @state xs3 = 0;
 @state g40y1 = 0; @state g40y2 = 0; @state g40a1 = 0; @state g40a2 = 0;
 @state g41y1 = 0; @state g41y2 = 0; @state g41a1 = 0; @state g41a2 = 0;
 @state g42y1 = 0; @state g42y2 = 0; @state g42a1 = 0; @state g42a2 = 0;
-@state d4 = -1; @state tk4 = 0;
+@state d4 = -1; @state tk4 = 0; @state xs4 = 0;
 @state g50y1 = 0; @state g50y2 = 0; @state g50a1 = 0; @state g50a2 = 0;
 @state g51y1 = 0; @state g51y2 = 0; @state g51a1 = 0; @state g51a2 = 0;
 @state g52y1 = 0; @state g52y2 = 0; @state g52a1 = 0; @state g52a2 = 0;
-@state d5 = -1; @state tk5 = 0;
+@state d5 = -1; @state tk5 = 0; @state xs5 = 0;
 @state g60y1 = 0; @state g60y2 = 0; @state g60a1 = 0; @state g60a2 = 0;
 @state g61y1 = 0; @state g61y2 = 0; @state g61a1 = 0; @state g61a2 = 0;
 @state g62y1 = 0; @state g62y2 = 0; @state g62a1 = 0; @state g62a2 = 0;
-@state d6 = -1; @state tk6 = 0;
+@state d6 = -1; @state tk6 = 0; @state xs6 = 0;
 @state g70y1 = 0; @state g70y2 = 0; @state g70a1 = 0; @state g70a2 = 0;
 @state g71y1 = 0; @state g71y2 = 0; @state g71a1 = 0; @state g71a2 = 0;
 @state g72y1 = 0; @state g72y2 = 0; @state g72a1 = 0; @state g72a2 = 0;
-@state d7 = -1; @state tk7 = 0;
+@state d7 = -1; @state tk7 = 0; @state xs7 = 0;
 @state g80y1 = 0; @state g80y2 = 0; @state g80a1 = 0; @state g80a2 = 0;
 @state g81y1 = 0; @state g81y2 = 0; @state g81a1 = 0; @state g81a2 = 0;
 @state g82y1 = 0; @state g82y2 = 0; @state g82a1 = 0; @state g82a2 = 0;
-@state d8 = -1; @state tk8 = 0;
+@state d8 = -1; @state tk8 = 0; @state xs8 = 0;
 
 function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
 function bipolar() { return rnd() * 2 - 1; }
@@ -412,129 +412,138 @@ if (d7 < 0 && rnd() < pb2) d7 = 0;
 if (shake == 1 && d7 < 0 && q2 > 0 && rnd() < 0.5) d7 = floor(sr * 0.461);
 if (d8 < 0 && rnd() < pb1) d8 = 0;
 if (shake == 1 && d8 < 0 && q1 > 0 && rnd() < 0.5) d8 = floor(sr * 0.507);
-// glass bar 0: 330 Hz (harmonic 6), fall 0.600 m, wet ring 1.50 s
+// glass bar 0: 330 Hz (harmonic 6), fall 0.600 m, wet ring 2.60 s
 {
   let x = 0;
-  if (d0 == 0) { x = 1.000 * (0.75 + 0.5 * rnd()); tk0 = floor(sr * 0.004); d0 = -1; } else if (d0 > 0) { d0 = d0 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (1.500 * sr)); g00a1 = 2 * r * cos(twopi * 330.000 / sr); g00a2 = -r * r; }
+  if (d0 == 0) { x = 1.000 * (0.9 + 0.2 * rnd()); tk0 = floor(sr * 0.004); d0 = -1; } else if (d0 > 0) { d0 = d0 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs0 = xs0 + (x - xs0) * ka; x = xs0 * 0.5 * twopi * 330 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (2.600 * sr)); g00a1 = 2 * r * cos(twopi * 330.000 / sr); g00a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 330.000 / sr) + g00a1 * g00y1 + g00a2 * g00y2; g00y2 = g00y1; g00y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.675 * sr)); g01a1 = 2 * r * cos(twopi * 909.480 / sr); g01a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 909.480 / sr) + g01a1 * g01y1 + g01a2 * g01y2; g01y2 = g01y1; g01y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.375 * sr)); g02a1 = 2 * r * cos(twopi * 1783.320 / sr); g02a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 1783.320 / sr) + g02a1 * g02y1 + g02a2 * g02y2; g02y2 = g02y1; g02y1 = y2;
-  let tick = 0; if (tk0 > 0) { tk0 = tk0 - 1; tick = bipolar() * 0.012 * 1.000; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.780 * sr)); g01a1 = 2 * r * cos(twopi * 909.480 / sr); g01a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 909.480 / sr) + g01a1 * g01y1 + g01a2 * g01y2; g01y2 = g01y1; g01y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.390 * sr)); g02a1 = 2 * r * cos(twopi * 1783.320 / sr); g02a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 1783.320 / sr) + g02a1 * g02y1 + g02a2 * g02y2; g02y2 = g02y1; g02y1 = y2;
+  let tick = 0; if (tk0 > 0) { tk0 = tk0 - 1; tick = bipolar() * 0.003 * 1.000; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.8315; outR = outR + s * 0.5556;
 }
-// glass bar 1: 440 Hz (harmonic 8), fall 0.975 m, wet ring 1.39 s
+// glass bar 1: 440 Hz (harmonic 8), fall 0.975 m, wet ring 2.45 s
 {
   let x = 0;
-  if (d1 == 0) { x = 1.248 * (0.75 + 0.5 * rnd()); tk1 = floor(sr * 0.004); d1 = -1; } else if (d1 > 0) { d1 = d1 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (1.387 * sr)); g10a1 = 2 * r * cos(twopi * 440.000 / sr); g10a2 = -r * r; }
+  if (d1 == 0) { x = 1.117 * (0.9 + 0.2 * rnd()); tk1 = floor(sr * 0.004); d1 = -1; } else if (d1 > 0) { d1 = d1 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs1 = xs1 + (x - xs1) * ka; x = xs1 * 0.5 * twopi * 440 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (2.450 * sr)); g10a1 = 2 * r * cos(twopi * 440.000 / sr); g10a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 440.000 / sr) + g10a1 * g10y1 + g10a2 * g10y2; g10y2 = g10y1; g10y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.624 * sr)); g11a1 = 2 * r * cos(twopi * 1212.640 / sr); g11a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 1212.640 / sr) + g11a1 * g11y1 + g11a2 * g11y2; g11y2 = g11y1; g11y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.347 * sr)); g12a1 = 2 * r * cos(twopi * 2377.760 / sr); g12a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 2377.760 / sr) + g12a1 * g12y1 + g12a2 * g12y2; g12y2 = g12y1; g12y1 = y2;
-  let tick = 0; if (tk1 > 0) { tk1 = tk1 - 1; tick = bipolar() * 0.012 * 1.248; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.735 * sr)); g11a1 = 2 * r * cos(twopi * 1212.640 / sr); g11a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 1212.640 / sr) + g11a1 * g11y1 + g11a2 * g11y2; g11y2 = g11y1; g11y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.367 * sr)); g12a1 = 2 * r * cos(twopi * 2377.760 / sr); g12a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 2377.760 / sr) + g12a1 * g12y1 + g12a2 * g12y2; g12y2 = g12y1; g12y1 = y2;
+  let tick = 0; if (tk1 > 0) { tk1 = tk1 - 1; tick = bipolar() * 0.003 * 1.117; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.8032; outR = outR + s * 0.5957;
 }
-// glass bar 2: 495 Hz (harmonic 9), fall 1.350 m, wet ring 1.27 s
+// glass bar 2: 495 Hz (harmonic 9), fall 1.350 m, wet ring 2.30 s
 {
   let x = 0;
-  if (d2 == 0) { x = 1.437 * (0.75 + 0.5 * rnd()); tk2 = floor(sr * 0.004); d2 = -1; } else if (d2 > 0) { d2 = d2 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (1.275 * sr)); g20a1 = 2 * r * cos(twopi * 495.000 / sr); g20a2 = -r * r; }
+  if (d2 == 0) { x = 1.199 * (0.9 + 0.2 * rnd()); tk2 = floor(sr * 0.004); d2 = -1; } else if (d2 > 0) { d2 = d2 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs2 = xs2 + (x - xs2) * ka; x = xs2 * 0.5 * twopi * 495 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (2.300 * sr)); g20a1 = 2 * r * cos(twopi * 495.000 / sr); g20a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 495.000 / sr) + g20a1 * g20y1 + g20a2 * g20y2; g20y2 = g20y1; g20y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.574 * sr)); g21a1 = 2 * r * cos(twopi * 1364.220 / sr); g21a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 1364.220 / sr) + g21a1 * g21y1 + g21a2 * g21y2; g21y2 = g21y1; g21y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.319 * sr)); g22a1 = 2 * r * cos(twopi * 2674.980 / sr); g22a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 2674.980 / sr) + g22a1 * g22y1 + g22a2 * g22y2; g22y2 = g22y1; g22y1 = y2;
-  let tick = 0; if (tk2 > 0) { tk2 = tk2 - 1; tick = bipolar() * 0.012 * 1.437; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.690 * sr)); g21a1 = 2 * r * cos(twopi * 1364.220 / sr); g21a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 1364.220 / sr) + g21a1 * g21y1 + g21a2 * g21y2; g21y2 = g21y1; g21y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.345 * sr)); g22a1 = 2 * r * cos(twopi * 2674.980 / sr); g22a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 2674.980 / sr) + g22a1 * g22y1 + g22a2 * g22y2; g22y2 = g22y1; g22y1 = y2;
+  let tick = 0; if (tk2 > 0) { tk2 = tk2 - 1; tick = bipolar() * 0.003 * 1.199; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.7730; outR = outR + s * 0.6344;
 }
-// glass bar 3: 550 Hz (harmonic 10), fall 1.725 m, wet ring 1.16 s
+// glass bar 3: 550 Hz (harmonic 10), fall 1.725 m, wet ring 2.15 s
 {
   let x = 0;
-  if (d3 == 0) { x = 1.591 * (0.75 + 0.5 * rnd()); tk3 = floor(sr * 0.004); d3 = -1; } else if (d3 > 0) { d3 = d3 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (1.163 * sr)); g30a1 = 2 * r * cos(twopi * 550.000 / sr); g30a2 = -r * r; }
+  if (d3 == 0) { x = 1.261 * (0.9 + 0.2 * rnd()); tk3 = floor(sr * 0.004); d3 = -1; } else if (d3 > 0) { d3 = d3 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs3 = xs3 + (x - xs3) * ka; x = xs3 * 0.5 * twopi * 550 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (2.150 * sr)); g30a1 = 2 * r * cos(twopi * 550.000 / sr); g30a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 550.000 / sr) + g30a1 * g30y1 + g30a2 * g30y2; g30y2 = g30y1; g30y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.523 * sr)); g31a1 = 2 * r * cos(twopi * 1515.800 / sr); g31a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 1515.800 / sr) + g31a1 * g31y1 + g31a2 * g31y2; g31y2 = g31y1; g31y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.291 * sr)); g32a1 = 2 * r * cos(twopi * 2972.200 / sr); g32a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 2972.200 / sr) + g32a1 * g32y1 + g32a2 * g32y2; g32y2 = g32y1; g32y1 = y2;
-  let tick = 0; if (tk3 > 0) { tk3 = tk3 - 1; tick = bipolar() * 0.012 * 1.591; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.645 * sr)); g31a1 = 2 * r * cos(twopi * 1515.800 / sr); g31a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 1515.800 / sr) + g31a1 * g31y1 + g31a2 * g31y2; g31y2 = g31y1; g31y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.323 * sr)); g32a1 = 2 * r * cos(twopi * 2972.200 / sr); g32a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 2972.200 / sr) + g32a1 * g32y1 + g32a2 * g32y2; g32y2 = g32y1; g32y1 = y2;
+  let tick = 0; if (tk3 > 0) { tk3 = tk3 - 1; tick = bipolar() * 0.003 * 1.261; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.7410; outR = outR + s * 0.6716;
 }
-// glass bar 4: 605 Hz (harmonic 11), fall 2.100 m, wet ring 1.05 s
+// glass bar 4: 605 Hz (harmonic 11), fall 2.100 m, wet ring 2.00 s
 {
   let x = 0;
-  if (d4 == 0) { x = 1.720 * (0.75 + 0.5 * rnd()); tk4 = floor(sr * 0.004); d4 = -1; } else if (d4 > 0) { d4 = d4 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (1.050 * sr)); g40a1 = 2 * r * cos(twopi * 605.000 / sr); g40a2 = -r * r; }
+  if (d4 == 0) { x = 1.311 * (0.9 + 0.2 * rnd()); tk4 = floor(sr * 0.004); d4 = -1; } else if (d4 > 0) { d4 = d4 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs4 = xs4 + (x - xs4) * ka; x = xs4 * 0.5 * twopi * 605 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (2.000 * sr)); g40a1 = 2 * r * cos(twopi * 605.000 / sr); g40a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 605.000 / sr) + g40a1 * g40y1 + g40a2 * g40y2; g40y2 = g40y1; g40y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.473 * sr)); g41a1 = 2 * r * cos(twopi * 1667.380 / sr); g41a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 1667.380 / sr) + g41a1 * g41y1 + g41a2 * g41y2; g41y2 = g41y1; g41y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.263 * sr)); g42a1 = 2 * r * cos(twopi * 3269.420 / sr); g42a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 3269.420 / sr) + g42a1 * g42y1 + g42a2 * g42y2; g42y2 = g42y1; g42y1 = y2;
-  let tick = 0; if (tk4 > 0) { tk4 = tk4 - 1; tick = bipolar() * 0.012 * 1.720; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.600 * sr)); g41a1 = 2 * r * cos(twopi * 1667.380 / sr); g41a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 1667.380 / sr) + g41a1 * g41y1 + g41a2 * g41y2; g41y2 = g41y1; g41y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.300 * sr)); g42a1 = 2 * r * cos(twopi * 3269.420 / sr); g42a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 3269.420 / sr) + g42a1 * g42y1 + g42a2 * g42y2; g42y2 = g42y1; g42y1 = y2;
+  let tick = 0; if (tk4 > 0) { tk4 = tk4 - 1; tick = bipolar() * 0.003 * 1.311; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.7071; outR = outR + s * 0.7071;
 }
-// glass bar 5: 660 Hz (harmonic 12), fall 2.475 m, wet ring 0.94 s
+// glass bar 5: 660 Hz (harmonic 12), fall 2.475 m, wet ring 1.85 s
 {
   let x = 0;
-  if (d5 == 0) { x = 1.829 * (0.75 + 0.5 * rnd()); tk5 = floor(sr * 0.004); d5 = -1; } else if (d5 > 0) { d5 = d5 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (0.938 * sr)); g50a1 = 2 * r * cos(twopi * 660.000 / sr); g50a2 = -r * r; }
+  if (d5 == 0) { x = 1.353 * (0.9 + 0.2 * rnd()); tk5 = floor(sr * 0.004); d5 = -1; } else if (d5 > 0) { d5 = d5 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs5 = xs5 + (x - xs5) * ka; x = xs5 * 0.5 * twopi * 660 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (1.850 * sr)); g50a1 = 2 * r * cos(twopi * 660.000 / sr); g50a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 660.000 / sr) + g50a1 * g50y1 + g50a2 * g50y2; g50y2 = g50y1; g50y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.422 * sr)); g51a1 = 2 * r * cos(twopi * 1818.960 / sr); g51a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 1818.960 / sr) + g51a1 * g51y1 + g51a2 * g51y2; g51y2 = g51y1; g51y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.234 * sr)); g52a1 = 2 * r * cos(twopi * 3566.640 / sr); g52a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 3566.640 / sr) + g52a1 * g52y1 + g52a2 * g52y2; g52y2 = g52y1; g52y1 = y2;
-  let tick = 0; if (tk5 > 0) { tk5 = tk5 - 1; tick = bipolar() * 0.012 * 1.829; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.555 * sr)); g51a1 = 2 * r * cos(twopi * 1818.960 / sr); g51a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 1818.960 / sr) + g51a1 * g51y1 + g51a2 * g51y2; g51y2 = g51y1; g51y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.278 * sr)); g52a1 = 2 * r * cos(twopi * 3566.640 / sr); g52a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 3566.640 / sr) + g52a1 * g52y1 + g52a2 * g52y2; g52y2 = g52y1; g52y1 = y2;
+  let tick = 0; if (tk5 > 0) { tk5 = tk5 - 1; tick = bipolar() * 0.003 * 1.353; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.6716; outR = outR + s * 0.7410;
 }
-// glass bar 6: 715 Hz (harmonic 13), fall 2.850 m, wet ring 0.82 s
+// glass bar 6: 715 Hz (harmonic 13), fall 2.850 m, wet ring 1.70 s
 {
   let x = 0;
-  if (d6 == 0) { x = 1.924 * (0.75 + 0.5 * rnd()); tk6 = floor(sr * 0.004); d6 = -1; } else if (d6 > 0) { d6 = d6 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (0.825 * sr)); g60a1 = 2 * r * cos(twopi * 715.000 / sr); g60a2 = -r * r; }
+  if (d6 == 0) { x = 1.387 * (0.9 + 0.2 * rnd()); tk6 = floor(sr * 0.004); d6 = -1; } else if (d6 > 0) { d6 = d6 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs6 = xs6 + (x - xs6) * ka; x = xs6 * 0.5 * twopi * 715 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (1.700 * sr)); g60a1 = 2 * r * cos(twopi * 715.000 / sr); g60a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 715.000 / sr) + g60a1 * g60y1 + g60a2 * g60y2; g60y2 = g60y1; g60y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.371 * sr)); g61a1 = 2 * r * cos(twopi * 1970.540 / sr); g61a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 1970.540 / sr) + g61a1 * g61y1 + g61a2 * g61y2; g61y2 = g61y1; g61y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.206 * sr)); g62a1 = 2 * r * cos(twopi * 3863.860 / sr); g62a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 3863.860 / sr) + g62a1 * g62y1 + g62a2 * g62y2; g62y2 = g62y1; g62y1 = y2;
-  let tick = 0; if (tk6 > 0) { tk6 = tk6 - 1; tick = bipolar() * 0.012 * 1.924; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.510 * sr)); g61a1 = 2 * r * cos(twopi * 1970.540 / sr); g61a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 1970.540 / sr) + g61a1 * g61y1 + g61a2 * g61y2; g61y2 = g61y1; g61y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.255 * sr)); g62a1 = 2 * r * cos(twopi * 3863.860 / sr); g62a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 3863.860 / sr) + g62a1 * g62y1 + g62a2 * g62y2; g62y2 = g62y1; g62y1 = y2;
+  let tick = 0; if (tk6 > 0) { tk6 = tk6 - 1; tick = bipolar() * 0.003 * 1.387; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.6344; outR = outR + s * 0.7730;
 }
-// glass bar 7: 770 Hz (harmonic 14), fall 3.225 m, wet ring 0.71 s
+// glass bar 7: 770 Hz (harmonic 14), fall 3.225 m, wet ring 1.55 s
 {
   let x = 0;
-  if (d7 == 0) { x = 2.007 * (0.75 + 0.5 * rnd()); tk7 = floor(sr * 0.004); d7 = -1; } else if (d7 > 0) { d7 = d7 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (0.713 * sr)); g70a1 = 2 * r * cos(twopi * 770.000 / sr); g70a2 = -r * r; }
+  if (d7 == 0) { x = 1.417 * (0.9 + 0.2 * rnd()); tk7 = floor(sr * 0.004); d7 = -1; } else if (d7 > 0) { d7 = d7 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs7 = xs7 + (x - xs7) * ka; x = xs7 * 0.5 * twopi * 770 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (1.550 * sr)); g70a1 = 2 * r * cos(twopi * 770.000 / sr); g70a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 770.000 / sr) + g70a1 * g70y1 + g70a2 * g70y2; g70y2 = g70y1; g70y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.321 * sr)); g71a1 = 2 * r * cos(twopi * 2122.120 / sr); g71a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 2122.120 / sr) + g71a1 * g71y1 + g71a2 * g71y2; g71y2 = g71y1; g71y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.178 * sr)); g72a1 = 2 * r * cos(twopi * 4161.080 / sr); g72a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 4161.080 / sr) + g72a1 * g72y1 + g72a2 * g72y2; g72y2 = g72y1; g72y1 = y2;
-  let tick = 0; if (tk7 > 0) { tk7 = tk7 - 1; tick = bipolar() * 0.012 * 2.007; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.465 * sr)); g71a1 = 2 * r * cos(twopi * 2122.120 / sr); g71a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 2122.120 / sr) + g71a1 * g71y1 + g71a2 * g71y2; g71y2 = g71y1; g71y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.232 * sr)); g72a1 = 2 * r * cos(twopi * 4161.080 / sr); g72a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 4161.080 / sr) + g72a1 * g72y1 + g72a2 * g72y2; g72y2 = g72y1; g72y1 = y2;
+  let tick = 0; if (tk7 > 0) { tk7 = tk7 - 1; tick = bipolar() * 0.003 * 1.417; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.5957; outR = outR + s * 0.8032;
 }
-// glass bar 8: 880 Hz (harmonic 16), fall 3.600 m, wet ring 0.60 s
+// glass bar 8: 880 Hz (harmonic 16), fall 3.600 m, wet ring 1.40 s
 {
   let x = 0;
-  if (d8 == 0) { x = 2.080 * (0.75 + 0.5 * rnd()); tk8 = floor(sr * 0.004); d8 = -1; } else if (d8 > 0) { d8 = d8 - 1; }
-  if (recompute == 1) { let r = pow(10, -3 / (0.600 * sr)); g80a1 = 2 * r * cos(twopi * 880.000 / sr); g80a2 = -r * r; }
+  if (d8 == 0) { x = 1.442 * (0.9 + 0.2 * rnd()); tk8 = floor(sr * 0.004); d8 = -1; } else if (d8 > 0) { d8 = d8 - 1; }
+  let ka = 1 - exp(-1 / (0.012 * sr)); xs8 = xs8 + (x - xs8) * ka; x = xs8 * 0.5 * twopi * 880 * 0.012;   // soft attack (~12 ms), peak at half
+  if (recompute == 1) { let r = pow(10, -3 / (1.400 * sr)); g80a1 = 2 * r * cos(twopi * 880.000 / sr); g80a2 = -r * r; }
   let y0 = x * 1.0 * 0.1 * sin(twopi * 880.000 / sr) + g80a1 * g80y1 + g80a2 * g80y2; g80y2 = g80y1; g80y1 = y0;
-  if (recompute == 1) { let r = pow(10, -3 / (0.270 * sr)); g81a1 = 2 * r * cos(twopi * 2425.280 / sr); g81a2 = -r * r; }
-  let y1 = x * 0.35 * 0.1 * sin(twopi * 2425.280 / sr) + g81a1 * g81y1 + g81a2 * g81y2; g81y2 = g81y1; g81y1 = y1;
-  if (recompute == 1) { let r = pow(10, -3 / (0.150 * sr)); g82a1 = 2 * r * cos(twopi * 4755.520 / sr); g82a2 = -r * r; }
-  let y2 = x * 0.12 * 0.1 * sin(twopi * 4755.520 / sr) + g82a1 * g82y1 + g82a2 * g82y2; g82y2 = g82y1; g82y1 = y2;
-  let tick = 0; if (tk8 > 0) { tk8 = tk8 - 1; tick = bipolar() * 0.012 * 2.080; }   // splash
+  if (recompute == 1) { let r = pow(10, -3 / (0.420 * sr)); g81a1 = 2 * r * cos(twopi * 2425.280 / sr); g81a2 = -r * r; }
+  let y1 = x * 0.1 * 0.1 * sin(twopi * 2425.280 / sr) + g81a1 * g81y1 + g81a2 * g81y2; g81y2 = g81y1; g81y1 = y1;
+  if (recompute == 1) { let r = pow(10, -3 / (0.210 * sr)); g82a1 = 2 * r * cos(twopi * 4755.520 / sr); g82a2 = -r * r; }
+  let y2 = x * 0.03 * 0.1 * sin(twopi * 4755.520 / sr) + g82a1 * g82y1 + g82a2 * g82y2; g82y2 = g82y1; g82y1 = y2;
+  let tick = 0; if (tk8 > 0) { tk8 = tk8 - 1; tick = bipolar() * 0.003 * 1.442; }   // splash
   let s = (y0 + y1 + y2) * 1.1 + tick;
   outL = outL + s * 0.5556; outR = outR + s * 0.8315;
 }
