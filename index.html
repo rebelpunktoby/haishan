@@ -225,7 +225,20 @@
   .links a{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding-block:1.25rem;border-top:1px solid var(--line);
     font-family:var(--sans);font-size:1.05rem;color:var(--mist);transition:padding-left .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease);}
   .links a:last-child{border-bottom:1px solid var(--line);}
-  .ls-line{display:block;margin-top:.9rem;}.ls-line a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-block:.35rem;}.ls-line a:hover{border-color:var(--lumen);}
+  .ls-line{display:block;margin-top:.9rem;}
+  .ls-t{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:.35rem 0;cursor:pointer;text-align:left;transition:border-color .4s var(--ease);}
+  .ls-t:hover,.ls-t[aria-expanded="true"]{border-color:var(--lumen);}
+  .ls-t i{display:inline-block;font-style:normal;font-family:var(--mono);color:var(--lumen);margin-left:.6em;transition:transform .6s var(--ease);}
+  .ls-t[aria-expanded="true"] i{transform:rotate(45deg);}
+  .ls-fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .8s var(--ease),visibility 0s .8s;}
+  .ls-fold.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .8s var(--ease);}
+  .ls-in{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:.55rem;font-size:.9rem;line-height:1.55;max-width:24rem;}
+  .ls-in .ls-a{padding-top:1rem;color:var(--mist);font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.45;}
+  body.lang-zh .ls-in .ls-a{font-style:normal;}
+  .ls-go{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;padding:.3rem 0 .2rem;}
+  .ls-go a{color:var(--mist);text-decoration:none;border-bottom:1px solid var(--line);padding:.45rem 0;}
+  .ls-go a:hover{border-color:var(--lumen);color:#fff;}
+  @media(prefers-reduced-motion:reduce){.ls-fold,.ls-t i{transition:none;}}
   .links a .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--haze);transition:color .4s var(--ease);}
   .links a .arr{font-family:var(--mono);color:var(--faint);transition:transform .4s var(--ease),color .4s var(--ease);}
   .links a:hover{padding-left:.9rem;border-top-color:var(--lumen);color:#fff;}
@@ -1388,7 +1401,7 @@ body.lang-zh .onow-t{font-family:"Noto Serif TC",serif;font-style:normal;font-si
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_contact">Contact</span><span class="tx" aria-hidden="true">聯絡</span><span class="rule"></span><span class="idx" data-i18n="idx_contact"></span></div>
       <h2 class="contact-head" data-reveal data-i18n="contact_head"><span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span></h2>
-      <p class="mentor" data-reveal><span class="lbl" data-i18n="lbl_based">Based</span><b data-i18n="based_cities">Mexico City · New York</b><span class="ls-line"><span class="lbl" data-i18n="link_ls_k">Lessons</span><b><a href="/lessons/"><span data-i18n="link_ls_v">A few private students, any level</span> →</a></b></span></p>
+      <p class="mentor" data-reveal><span class="lbl" data-i18n="lbl_based">Based</span><b data-i18n="based_cities">Mexico City · New York</b><span class="ls-line"><span class="lbl" data-i18n="link_ls_k">Lessons</span><b><button class="ls-t" id="lsT" type="button" aria-expanded="false" aria-controls="lsFold"><span data-i18n="link_ls_v">A few private students, any level</span><i aria-hidden="true">+</i></button></b></span><span class="ls-fold" id="lsFold"><span class="ls-in"><span class="ls-a" data-i18n="ls_a">Press a key and there is a sound. Learning to listen to it can last you a whole life.</span><span data-i18n="ls_b">Come with nothing, or with years of playing.</span><span class="ls-go"><a href="mailto:Tobycantonese@gmail.com" data-i18n="ls_w">Write to me →</a><a href="/lessons/" data-i18n="ls_p">Open the page ↗</a></span></span></span></p>
       <div class="links" data-reveal>
         <a href="mailto:Tobycantonese@gmail.com"><span><span class="k" data-i18n="link_email_k">Email</span><br>Tobycantonese@gmail.com</span><span class="arr">→</span></a>
         <a href="https://soundcloud.com/tobyhysan" target="_blank" rel="noopener"><span><span class="k" data-i18n="link_sc_k">SoundCloud</span><br>soundcloud.com/tobyhysan</span><span class="arr">↗</span></a>
@@ -1533,6 +1546,7 @@ body.lang-zh .onow-t{font-family:"Noto Serif TC",serif;font-style:normal;font-si
       contact_head:{en:'<span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span>',zh:'<span class="ln">開放<em>配樂</em></span><span class="ln">與<em>合作</em>。</span>'},
       link_email_k:{en:"Email",zh:"電子郵件"},
       link_ls_k:{en:"Lessons",zh:"私人課"},link_ls_v:{en:"A few private students, any level",zh:"只收幾位，程度不限"},
+      ls_a:{en:"Press a key and there is a sound. Learning to listen to it can last you a whole life.",zh:"琴鍵一按，就有聲音。怎麼聽它，可以學一輩子。"},ls_b:{en:"Come with nothing, or with years of playing.",zh:"從零開始也好，彈了很多年也好。"},ls_w:{en:"Write to me →",zh:"寫信給我 →"},ls_p:{en:"Open the page ↗",zh:"打開這一頁 ↗"},
       link_sc_k:{en:"SoundCloud",zh:"SoundCloud"},
       link_bc_k:{en:"Bandcamp",zh:"Bandcamp"},
       link_links_k:{en:"Links",zh:"連結"},
@@ -1632,6 +1646,10 @@ body.lang-zh .onow-t{font-family:"Noto Serif TC",serif;font-style:normal;font-si
       var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{threshold:0.12,rootMargin:'0px 0px -7% 0px'});
       items.forEach(function(el){ io.observe(el); });
     }
+
+    // lessons: a small fold inside Contact
+    var lsT=document.getElementById('lsT'), lsF=document.getElementById('lsFold');
+    if(lsT&&lsF){ lsT.addEventListener('click',function(){ var on=lsF.classList.toggle('open'); lsT.setAttribute('aria-expanded',on); }); }
 
     // MODAL WINDOW SCRIPT LOGIC
     var modal = document.getElementById('contactModal');
