@@ -1,13 +1,23 @@
 # 風雨殿 · RNBO engine
 
-`temple.codebox.txt` is the temple's sound engine for Max/RNBO: wind through slot-and-chamber voices (air first, tone above an onset speed, pitch bending with the flow) over the low A at 55 and 110 Hz, and rain on nine tuned glass bars of the A series, each drop ringing on through a few more bars. It uses plain arithmetic only, so it runs inside a single `codebox~`.
+`temple.codebox.txt` is the temple's sound engine for Max/RNBO, version 2. It follows the Acoustic System v1.0 and the decisions of 14 December 2026. It uses plain arithmetic only, so it runs inside a single `codebox~`.
+
+- **Still, dry air is silent.** Voices enter in turn as the wind rises: the pedal at 12 km/h, then the colour voices at 15, 18 and 22 km/h, each with a breath of air just before its tone.
+- **A regulator** holds pressure near 45 Pa, so the voices hear at most about 31 km/h. Colour voices are open pipes and overblow to the octave in a strong gust. **Shutters close above 40 km/h** and the room falls quiet.
+- **Pedal:** 55 Hz, plus two 110 Hz chambers, one shaded and one sunlit. `sundt` warms the sunlit one, giving a slow 0.1–0.5 Hz beat.
+- **Shimmer** (twin strings, 1.56 Hz beat) is on the winter face only.
+- **Rain** fills three weir tiers: harmonics 6 8 12 16 of 55 Hz, then 9 10 14, then 11 13, at most 12.5 drops a second. A gust shakes drops loose, and they land in order of their real fall times (0.35–0.86 s). Higher bars fall further and strike harder (+6.4 dB top to bottom). Each strike has a splash tick and partials at 1, 2.76 and 5.40.
+- **Pan** follows each face's bearing, with the listener facing south. The glass sits in the centre.
+- **drift** shifts the air voices by 2.95 cents per °C, away from the face's reference temperature.
+
+`gen.py` writes the codebox. `sim.py` turns it into JavaScript and renders a 56-second test: still air, rising wind, rain, then a storm with the shutters closed.
 
 ## Build it in Max (about two minutes)
 
 1. New patcher → create an `rnbo~` object → open it.
 2. Inside, create `codebox~`, paste the whole of `temple.codebox.txt`.
 3. Add `out~ 1` and `out~ 2`; connect codebox outlet 1 → `out~ 1`, outlet 2 → `out~ 2`.
-4. Outside: `rnbo~` → `live.gain~` → `ezdac~`. Turn audio on. The parameters (wind, gust, rain, season, sun, gain) show in the rnbo~ inspector; drag them to hear the building.
+4. Outside: `rnbo~` → `live.gain~` → `ezdac~`. Turn audio on. The parameters (wind, gust, rain, season, sundt, drift, gain) show in the rnbo~ inspector; drag them to hear the building.
 
 ## Put it on the page
 
@@ -17,9 +27,12 @@
 
 | Parameter | Range | Meaning |
 | --- | --- | --- |
-| wind | 0–1 | wind through the active face |
-| gust | 0–1 | gust strength (raises breath noise) |
-| rain | 0–1 | rain intensity; heavier rain reaches higher bars |
-| season | 0–3 | spring, summer, autumn, winter |
-| sun | 0/1 | sun warms the shaded pedal chamber (+1.5 cents) |
+| wind | 0–60 km/h | mean wind at the wall |
+| gust | 0–1 | gust strength; a sharp gust shakes drops loose |
+| rain | 0–20 mm/h | rainfall on the 0.31 m² collector |
+| season | 0–3 | spring, summer, autumn, winter (face E, SE, W, NW) |
+| sundt | 0–3 °C | how much warmer the sunlit 110 Hz chamber is than the shaded one |
+| drift | −12–12 °C | air temperature against the face's reference |
 | gain | 0–1 | output level |
+
+The page drives `wind` at 8–38 km/h, `rain` at 0–16 mm/h and `sundt` at 0 or 1.5 °C. An export of the v1 engine (wind and rain 0–1) would clip to full wind and rain here, so export from this codebox.
