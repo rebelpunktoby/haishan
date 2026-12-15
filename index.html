@@ -238,7 +238,16 @@
   .ls-go{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;padding:.3rem 0 .2rem;}
   .ls-go a{color:var(--mist);text-decoration:none;border-bottom:1px solid var(--line);padding:.45rem 0;}
   .ls-go a:hover{border-color:var(--lumen);color:#fff;}
-  @media(prefers-reduced-motion:reduce){.ls-fold,.ls-t i{transition:none;}}
+  /* opening the lessons fold lets the Wind Field poster drift in behind Contact */
+  .ls-wind{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  .ls-wind path{opacity:0;transform:translate(-5%,7%);transition:opacity 1.1s var(--ease),transform 1.6s var(--ease);}
+  #contact.ls-open .ls-wind path{opacity:var(--o);transform:none;transition:opacity 1.6s var(--ease) var(--d),transform 2.2s var(--ease) var(--d);}
+  #contact .ls-line .lbl,#contact .ls-t,#contact .ls-t i,#contact .ls-go a{transition:color .9s var(--ease),border-color .9s var(--ease);}
+  #contact.ls-open .ls-line .lbl,#contact.ls-open .ls-t i{color:#EE9A7C;}
+  #contact.ls-open .ls-t{border-color:#EE9A7C;}
+  #contact.ls-open .ls-in .ls-a{color:#F7EFDF;}
+  #contact.ls-open .ls-go a:hover{border-color:#EE9A7C;}
+  @media(prefers-reduced-motion:reduce){.ls-fold,.ls-t i,.ls-wind path,#contact.ls-open .ls-wind path{transition:none;transform:none;}}
   .links a .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--haze);transition:color .4s var(--ease);}
   .links a .arr{font-family:var(--mono);color:var(--faint);transition:transform .4s var(--ease),color .4s var(--ease);}
   .links a:hover{padding-left:.9rem;border-top-color:var(--lumen);color:#fff;}
@@ -1404,6 +1413,14 @@ body.lang-zh .nr-d{font-family:"Noto Serif TC",serif;font-size:.9rem;letter-spac
   </section>
 
   <section class="block" id="contact">
+    <svg class="ls-wind" viewBox="0 0 480 606" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path style="--o:.2;--d:.25s" fill="#2F4A38" d="M-16 452C60 408 150 392 236 416C250 480 244 542 214 596C130 612 50 604-16 574Z"/>
+      <path style="--o:.2;--d:.4s" fill="#31517C" d="M300 500C360 470 428 466 492 490L492 620L268 620C270 576 280 536 300 500Z"/>
+      <path style="--o:.24;--d:0s" fill="#D96F4E" d="M96 560C80 430 130 290 250 190C310 140 372 110 428 98C442 128 448 160 446 194C380 214 316 252 262 308C194 380 156 466 152 556C132 562 112 562 96 560Z"/>
+      <path style="--o:.22;--d:.1s" fill="#B85C3E" d="M250 190C310 140 372 110 428 98C434 112 438 126 441 142C384 150 326 172 274 210C262 204 254 198 250 190Z"/>
+      <path style="--o:.17;--d:.55s" fill="#D6A08D" d="M-16 262C70 216 180 196 290 216C276 240 254 260 224 274C148 262 66 268-16 296Z"/>
+      <path style="--o:.2;--d:.7s" fill="#DD7E5C" d="M368 260C396 246 424 240 448 242C446 264 436 284 418 300C396 302 378 296 366 284C364 276 364 268 368 260Z"/>
+    </svg>
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_contact">Contact</span><span class="tx" aria-hidden="true">聯絡</span><span class="rule"></span><span class="idx" data-i18n="idx_contact"></span></div>
       <h2 class="contact-head" data-reveal data-i18n="contact_head"><span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span></h2>
@@ -1656,7 +1673,7 @@ body.lang-zh .nr-d{font-family:"Noto Serif TC",serif;font-size:.9rem;letter-spac
 
     // lessons: a small fold inside Contact
     var lsT=document.getElementById('lsT'), lsF=document.getElementById('lsFold');
-    if(lsT&&lsF){ lsT.addEventListener('click',function(){ var on=lsF.classList.toggle('open'); lsT.setAttribute('aria-expanded',on); }); }
+    if(lsT&&lsF){ lsT.addEventListener('click',function(){ var on=lsF.classList.toggle('open'); lsT.setAttribute('aria-expanded',on); document.getElementById('contact').classList.toggle('ls-open',on); }); }
 
     // MODAL WINDOW SCRIPT LOGIC
     var modal = document.getElementById('contactModal');
