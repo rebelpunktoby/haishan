@@ -127,10 +127,10 @@ function draw() {
   const hz = Math.round((ICHING[m.hour] ?? ICHING[0])[0] * (SEASON_OCT[m.month] ?? 1));
   $("rEng").innerHTML = zh ? `<b>${sc[0]}時</b>。載波落在 ${hz} Hz，晷影指向此刻。` : `The <b>${sc[1]}</b> hour. The carrier sits at ${hz} Hz; the shadow points at now.`;
   const w = WET[m.jieqi], snow = m.jieqi >= 19, site = $("siteRm"); site.classList.toggle("snow", snow);
-  site.style.setProperty("--rain-o", (0.22 + 0.6 * w).toFixed(2)); site.style.setProperty("--rain-t", (snow ? 9 : 4.4 - 2.6 * w).toFixed(1) + "s"); site.style.setProperty("--rain-dx", (snow ? 10 : -4 - 14 * w).toFixed(0) + "px");
+  site.style.setProperty("--rain-o", (0.22 + 0.6 * w).toFixed(2)); site.style.setProperty("--rain-t", (snow ? 16 : 8.8 - 5.2 * w).toFixed(1) + "s"); site.style.setProperty("--rain-dx", (snow ? 10 : -4 - 14 * w).toFixed(0) + "px");
   const wx = snow ? ["slow snow", "緩雪"] : w > .65 ? ["heavy, leaning rain", "斜而密的雨"] : w > .4 ? ["steady rain", "綿雨"] : ["thin rain", "疏雨"];
   $("rSite").innerHTML = zh ? `<b>${jq[0]}</b>。簷上是${wx[1]}。` : `<b>${jq[1]}</b>. ${wx[0][0].toUpperCase() + wx[0].slice(1)} over the eave.`;
-  $("rBody").innerHTML = zh ? `太陽時 <b>${hm(m.hourF)}</b> 的房間。每兩次呼吸，橫越一回。` : `The room at <b>${hm(m.hourF)}</b> by the sun. One crossing every two breaths.`;
+  $("rBody").innerHTML = zh ? `太陽時 <b>${hm(m.hourF)}</b> 的房間。每四次呼吸，橫越一回。` : `The room at <b>${hm(m.hourF)}</b> by the sun. One crossing every four breaths.`;
   // world
   const put = (g, c, sel) => {
     g._c = c; const x = solarHours(now, c.lon) / 24 * 1000; g.classList.toggle("sel", sel); g.setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
@@ -192,7 +192,7 @@ function breathe() {
   if (!still) {
     root.style.setProperty("--b", b.toFixed(3));
     $("bHead").setAttribute("cx", (20 + 80 * t / PERIOD).toFixed(1));
-    const u = (ms % (2 * PERIOD)) / (2 * PERIOD), k = ease(u < .5 ? u * 2 : 2 - u * 2), pt = path.getPointAtLength(len * k);
+    const u = (ms % (4 * PERIOD)) / (4 * PERIOD), k = ease(u < .5 ? u * 2 : 2 - u * 2), pt = path.getPointAtLength(len * k);
     for (const id of ["walker", "walker2"]) { $(id).setAttribute("cx", pt.x.toFixed(1)); $(id).setAttribute("cy", pt.y.toFixed(1)); }
   }
   const left = Math.ceil(((inhale ? IN : PERIOD) - t) / 1000);
