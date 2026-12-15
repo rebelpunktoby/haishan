@@ -6,7 +6,7 @@
 - **A regulator** holds pressure near 45 Pa, so the voices hear at most about 31 km/h. Colour voices are open pipes and overblow to the octave in a strong gust. **Shutters close above 40 km/h** and the room falls quiet.
 - **Pedal:** 55 Hz, plus two 110 Hz chambers, one shaded and one sunlit. `sundt` warms the sunlit one, giving a slow 0.1–0.5 Hz beat.
 - **Shimmer** (twin strings, 1.56 Hz beat) is on the winter face only.
-- **Rain** fills three weir tiers: harmonics 6 8 12 16 of 55 Hz, then 9 10 14, then 11 13, at most 12.5 drops a second. A gust shakes drops loose, and they land in order of their real fall times (0.35–0.86 s). Higher bars fall further and strike a little harder (+3.2 dB top to bottom). There is no strike: each drop swells its glass in over about 60 ms, like a muted harp string, then rings in the chord (2.2 s low to 1.2 s high). Only soft harmonic partials (2 and 3), no splash.
+- **Rain** fills three weir tiers: harmonics 6 8 12 16 of 55 Hz, then 9 10 14, then 11 13, at most 12.5 drops a second. A gust shakes drops loose, and they land in order of their real fall times (0.35–0.86 s). Higher bars fall further and strike a little harder (+3.2 dB top to bottom). There is no strike: each drop swells its glass in over about 200 ms, like a muted harp string, and what you hear is mostly tail, ringing in the chord (3.4 s low to 2.0 s high). Only soft harmonic partials (2 and 3), no splash.
 - **Pan** follows each face's bearing, with the listener facing south. The glass sits in the centre.
 - **drift** shifts the air voices by 2.95 cents per °C, away from the face's reference temperature.
 

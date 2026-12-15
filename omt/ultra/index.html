@@ -623,10 +623,10 @@ function Engine(){
     if(rnbo)return;
     var when=ctx.currentTime+.02+s.delay,out=ctx.createGain();out.gain.value=s.gain;var pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
     if(pn){pn.pan.value=Math.max(-1,Math.min(1,s.pan));out.connect(pn);pn.connect(rainBus);}else out.connect(rainBus);
-    /* no strike, only resonance: the drop wakes the glass like a muted harp string — a ~80 ms swell, then a soft ring in the chord */
-    [[1,.2,s.long?.8:.5],[2,.022,.22],[3,.007,.12]].forEach(function(q){
+    /* no strike, only resonance: the drop wakes the glass like a muted harp string — a slow ~300 ms swell, then mostly tail, ringing on in the chord */
+    [[1,.15,s.long?1.8:1.2],[2,.014,.4],[3,.004,.2]].forEach(function(q){
       var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=s.f*q[0];
-      g.gain.setValueAtTime(0,when);g.gain.setTargetAtTime(q[1],when,.03);g.gain.setTargetAtTime(0,when+.09,q[2]);
+      g.gain.setValueAtTime(0,when);g.gain.setTargetAtTime(q[1],when,.1);g.gain.setTargetAtTime(0,when+.3,q[2]);
       o.connect(g);g.connect(out);o.start(when);o.stop(when+q[2]*7+.05);
     });
   }

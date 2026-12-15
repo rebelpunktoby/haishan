@@ -21,7 +21,7 @@ def vimp(h):
 E = [0.5 * 65.4e-6 * vimp(h) ** 2 for h in FALL]
 AMP = [(e / E[0]) ** 0.25 for e in E]     # higher falls strike harder; softened to +3.2 dB so no bar jumps out
 TFALL = [math.sqrt(2 * h / G) for h in FALL]
-T60W = [2.2 - 1.0 * i / 8 for i in range(9)]  # wet, mounted ring [H], let ring long so the notes sit in the chord
+T60W = [3.4 - 1.4 * i / 8 for i in range(9)]  # wet, mounted ring [H], let ring long so the notes sit in the chord
 
 L = []
 w = L.append
@@ -147,8 +147,8 @@ for i, m in enumerate(GL):
     w("{")
     w(f"  let x = 0;")
     w(f"  if (d{i} == 0) {{ x = {AMP[i]:.3f} * (0.9 + 0.2 * rnd()); tk{i} = floor(sr * 0.004); d{i} = -1; }} else if (d{i} > 0) {{ d{i} = d{i} - 1; }}")
-    w(f"  let ka = 1 - exp(-1 / (0.06 * sr)); xs{i} = xs{i} + (x - xs{i}) * ka; x = xs{i} * 0.3 * twopi * {f} * 0.06;   // no strike: the drop swells the glass in over ~60 ms, like a muted harp string")
-    for q, (mul, tt, a) in enumerate([(1.0, T60W[i], 1.0), (2.0, T60W[i] * 0.35, 0.12), (3.0, T60W[i] * 0.18, 0.04)]):
+    w(f"  let ka = 1 - exp(-1 / (0.2 * sr)); xs{i} = xs{i} + (x - xs{i}) * ka; x = xs{i} * 0.2 * twopi * {f} * 0.2;   // no strike: the drop swells the glass in over ~200 ms; the sound is mostly tail")
+    for q, (mul, tt, a) in enumerate([(1.0, T60W[i], 1.0), (2.0, T60W[i] * 0.35, 0.08), (3.0, T60W[i] * 0.18, 0.02)]):
         fq = f * mul
         if fq > 9000:
             continue
