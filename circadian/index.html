@@ -563,20 +563,26 @@
   .mt-t,.mt-d{letter-spacing:.42em!important}
   .moment .mo-hour::after{left:calc(100% + 1.6rem - .62em)!important}
 
-  /* console order: knobs → play → switches → about · timer */
-  .row-play{display:flex;justify-content:center;margin-top:.5rem}
+  /* console order: knobs → play → switches → about · timer, all on the knobs' three columns */
+  .console{--kw:clamp(58px,9vmin,74px);--kg:clamp(1.6rem,5vw,3.4rem)}
+  .row-play{display:flex;justify-content:center;margin-top:.2rem}
   .row-play .pill{min-width:9.5rem;min-height:42px;padding:.6rem 1.6rem}
   body:not(.on) .row-play{display:none}
-  .row-sw{gap:0;margin-top:.5rem}
-  .row-sw .sw + .sw{margin-left:1.5rem;padding-left:1.5rem;position:relative}
-  .row-sw .sw + .sw::before{content:"";position:absolute;left:0;top:50%;height:.9rem;margin-top:-.45rem;border-left:1px solid var(--line-2)}
-  .row-more{gap:0 2.6rem;margin-top:-.7rem}
   .console .msg:empty{display:none}
   body.on .console{gap:.9rem}
-  .row-play{margin-top:.2rem}.row-sw{margin-top:.15rem}
+  body.on .dials{grid-template-columns:repeat(3,var(--kw));column-gap:var(--kg)}
+  body.on .row-sw{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);column-gap:1.3rem;align-items:center;width:100%;margin-top:.15rem}
+  body.on .row-sw::before{content:"";order:2;height:.9rem;border-left:1px solid var(--line-2)}
+  body.on .row-sw #modeBtn{order:1;justify-self:end}
+  body.on .row-sw #timeBtn{order:3;justify-self:start}
+  body.on .row-more{display:grid;grid-template-columns:repeat(3,var(--kw));column-gap:var(--kg);justify-content:center;margin-top:-.7rem}
+  body.on .row-more > *{justify-self:center}
+  body.on .row-more #aboutBtn{grid-column:1}
+  body.on .row-more #timerBtn{grid-column:3;min-width:0}
+  @media(max-width:600px){.console{--kg:1rem}body.on .row-sw{column-gap:.8rem}.console .sw{letter-spacing:.13em;column-gap:.45em}}
+  @media(max-height:520px){.console{--kg:1.2rem}}
+  @media(max-width:360px){body.on .row-sw{grid-template-columns:1fr;row-gap:.1rem}body.on .row-sw::before{display:none}body.on .row-sw #modeBtn,body.on .row-sw #timeBtn{justify-self:center}}
   .dial label output{color:var(--haze)}
-  @media(max-width:600px){.row-sw .sw + .sw{margin-left:1rem;padding-left:1rem}.console .sw{letter-spacing:.2em}}
-  @media(max-width:360px){.row-sw{flex-direction:column;gap:.1rem}.row-sw .sw + .sw{margin:0;padding:0}.row-sw .sw + .sw::before{display:none}}
 </style>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}</style>
 </head>
