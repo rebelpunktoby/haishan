@@ -5,32 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Private lessons — Haishan Lai</title>
-<meta name="description" content="Private piano lessons with Haishan Lai: classical, jazz and modern, with theory, performance and composition. All levels, in person or online.">
+<meta name="description" content="Private piano lessons with Haishan Lai. Classical, jazz, modern. Any level, in person or online.">
 <meta name="theme-color" content="#EFE9DC">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#262521;--soft:#4A483F;--paper:#F3EEE2;--pine:#33402C;--pad:clamp(1.4rem,6vw,4.5rem)}
+:root{--ink:#1E1D19;--soft:#45433A;--paper:#F3EEE2;--pine:#2A3824;--pad:clamp(1.4rem,6vw,4.5rem)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--paper);color:var(--ink);font-family:"EB Garamond","Noto Serif TC",Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .en,.zh{display:none}
 html[lang="en"] .en,html[lang="zh-Hant"] .zh{display:revert}
 main[data-open="yes"] .full,main[data-open="no"] .taking{display:none}
-main{position:relative;min-height:100svh;padding:1.5rem var(--pad) min(108vw,640px);background:#F0EADD url(sky-tall.webp) 22% 100%/cover no-repeat}
+main{position:relative;min-height:100svh;padding:1.5rem var(--pad) min(96vw,640px);background:#F0EADD url(sky-tall.webp?2) 6% 100%/cover no-repeat}
 nav{display:flex;gap:.3rem;margin-left:-.7rem}
 nav button{font:inherit;font-size:1.05rem;min-width:44px;min-height:44px;background:none;border:0;color:var(--soft);cursor:pointer}
 nav button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
 .name{position:absolute;top:2rem;right:var(--pad);writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-size:1.35rem;line-height:1;letter-spacing:.34em}
 .body{padding:1.6rem 3.4rem 0 0}
-h1{font-weight:400;font-style:italic;font-size:clamp(2.2rem,9.6vw,3.5rem);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+h1{font-weight:400;font-style:italic;font-size:clamp(2.4rem,10.6vw,3.6rem);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
 html[lang="zh-Hant"] h1{font-style:normal;font-family:"Noto Serif TC",serif;font-size:clamp(1.7rem,7.2vw,2.6rem);line-height:1.4;letter-spacing:.04em}
-.about{font-size:1.2rem;line-height:1.45;margin-top:1.3rem;max-width:29em;text-wrap:pretty}
-html[lang="zh-Hant"] .about{line-height:1.75;font-size:1.1rem}
-dl{margin-top:1.4rem;font-size:1.08rem;line-height:1.45;width:calc(100% + 3.4rem);max-width:27em}
-dl div{display:grid;grid-template-columns:3.6em 1fr;gap:.8rem;padding:.42rem 0;border-top:1px solid rgba(51,64,44,.22)}
+.ph{display:inline-block}.nw{white-space:nowrap}
+.about{font-size:1.28rem;line-height:1.42;margin-top:1.2rem;max-width:25em;text-wrap:pretty}
+.about+.about{margin-top:.75rem;font-size:1.14rem;color:var(--soft)}
+html[lang="zh-Hant"] .about{line-height:1.7;font-size:1.2rem}html[lang="zh-Hant"] .about+.about{font-size:1.06rem}
+dl{margin-top:1.3rem;font-size:1.08rem;line-height:1.45;width:calc(100% + 3.4rem);max-width:27em}
+dl div{display:grid;grid-template-columns:3.6em 1fr;gap:.8rem;padding:.42rem 0;border-top:1px solid rgba(42,56,36,.38)}
 dt{font-style:italic;color:var(--soft)}
 html[lang="zh-Hant"] dt{font-style:normal}
 dd{margin:0}
@@ -44,7 +46,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offse
 .home{display:inline-block;margin-top:1.1rem;padding:.6rem 0;font-size:1.05rem;color:var(--soft);text-underline-offset:.3em;text-decoration-thickness:1px}
 @media(min-width:960px){
   main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;background:var(--paper)}
-  main::before{content:"";background:url(sky-wide.webp) 30% 100%/cover no-repeat}
+  main::before{content:"";background:url(sky-wide.webp?2) 34% 100%/cover no-repeat}
   .side{position:relative;padding:2rem var(--pad) 3rem;display:flex;flex-direction:column}
   .body{margin:auto 0;padding:2rem 5rem 2rem 0}
   .name{top:2.4rem;font-size:1.6rem}
@@ -64,23 +66,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offse
   <nav aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh-Hant" lang="zh-Hant">中文</button></nav>
   <p class="name" lang="zh-Hant">海山創意音樂工作室</p>
   <div class="body">
-    <h1><span class="en">Discover your musical voice</span><span class="zh">在即興音樂中，發現自己的聲音</span></h1>
-    <p class="about"><span class="en">I started classical piano at five, studied jazz in New York, and now write and play my own music. In a lesson, I use all three.</span><span class="zh">五歲開始彈古典，後來在紐約讀爵士，現在寫自己的音樂、彈自己的現場。上課時，三樣都用得上。</span></p>
-    <p class="about taking"><span class="en">I teach only a few people at a time. Any level is welcome.</span><span class="zh">學生一次只收幾位，什麼程度都可以來。</span></p>
-    <p class="about full"><span class="en">My hours are full right now. Write anyway, and I’ll tell you when one opens.</span><span class="zh">目前時段已滿。還是歡迎來信，有空位我會告訴你。</span></p>
+    <h1><span class="en">Discover your musical voice</span><span class="zh"><span class="ph">在即興音樂中，</span><span class="ph">發現自己的聲音</span></span></h1>
+    <p class="about"><span class="en">Press a key and there is a sound. Learning to listen to it can last you a&nbsp;whole&nbsp;life.</span><span class="zh"><span class="ph"><span class="ph">琴鍵一按，</span><span class="ph">就有聲音。</span></span><span class="ph"><span class="ph">怎麼聽它，</span><span class="ph">可以學一輩子。</span></span></span></p>
+    <p class="about taking"><span class="en">I teach a few people at a time. Come with nothing, or with years of&nbsp;playing.</span><span class="zh"><span class="ph">學生只收幾位。</span><span class="ph"><span class="ph">從零開始也好，</span><span class="ph">彈了很多年也好。</span></span></span></p>
+    <p class="about full"><span class="en">My hours are full right now. Write anyway, and I’ll tell you when one&nbsp;opens.</span><span class="zh"><span class="ph">目前時段已滿。</span><span class="ph"><span class="ph">還是歡迎來信，</span><span class="ph">有空位我會告訴你。</span></span></span></p>
     <dl>
-      <div><dt><span class="en">Piano</span><span class="zh">鋼琴</span></dt><dd><span class="en">Classical, jazz, modern</span><span class="zh">古典、爵士、現代</span></dd></div>
-      <div><dt><span class="en">Also</span><span class="zh">還有</span></dt><dd><span class="en">Improvisation, theory, performance, composition</span><span class="zh">即興、樂理、演奏、作曲</span></dd></div>
-      <div><dt><span class="en">Where</span><span class="zh">上課</span></dt><dd><span class="en">In person or online, in English or Chinese</span><span class="zh">面授或線上，中文或英文</span></dd></div>
-      <div><dt><span class="en">Played</span><span class="zh">演出</span></dt><dd><span class="en">Carnegie Hall, Merkin Hall, The Green Room</span><span class="zh" >Carnegie Hall、Merkin Hall、The Green Room</span></dd></div>
-      <div><dt><span class="en">Rates</span><span class="zh">學費</span></dt><dd><span class="en">Just ask</span><span class="zh">來信聊</span></dd></div>
+      <div><dt><span class="en">Play</span><span class="zh">彈</span></dt><dd><span class="en">Classical, jazz, modern</span><span class="zh">古典、爵士、現代</span></dd></div>
+      <div><dt><span class="en">Study</span><span class="zh">學</span></dt><dd><span class="en">Improvisation, theory, <span class="nw">performance, composition</span></span><span class="zh">即興、樂理、演奏、作曲</span></dd></div>
+      <div><dt><span class="en">Meet</span><span class="zh">上課</span></dt><dd><span class="en">In person or online, <span class="nw">English or Chinese</span></span><span class="zh"><span class="ph">面授或線上，</span><span class="ph">中文或英文</span></span></dd></div>
     </dl>
     <div class="go">
       <a class="btn" id="wa" hidden rel="noopener">WhatsApp</a>
       <a class="btn" id="em" href="mailto:Tobycantonese@gmail.com"><span class="en">Write to me</span><span class="zh">寫信給我</span></a>
       <a class="mail" id="addr" href="mailto:Tobycantonese@gmail.com">Tobycantonese@gmail.com</a>
     </div>
-    <a class="home" href="/#work"><span class="en">Hear me play</span><span class="zh">先聽我彈</span></a>
+    <a class="home" href="/#work"><span class="en">Listen first</span><span class="zh">先聽聽看</span></a>
   </div>
 </div>
 </main>
