@@ -1,0 +1,938 @@
+{
+ "core": {
+  "ins": [],
+  "outs": [
+   "coreL",
+   "coreR"
+  ],
+  "params": {
+   "v0_fl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v0_fr": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v0_fm": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v0_dev": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v0_fs": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v0_env": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v0_en": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v0_br": {
+    "kind": "slew",
+    "init": 0.9
+   },
+   "v1_fl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v1_fr": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v1_fm": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v1_dev": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v1_fs": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v1_env": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v1_en": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v1_br": {
+    "kind": "slew",
+    "init": 0.9
+   },
+   "v2_fl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v2_fr": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v2_fm": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v2_dev": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v2_fs": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v2_env": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v2_en": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v2_br": {
+    "kind": "slew",
+    "init": 0.9
+   },
+   "v3_fl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v3_fr": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v3_fm": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v3_dev": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v3_fs": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v3_env": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v3_en": {
+    "kind": "slew",
+    "init": 0
+   },
+   "v3_br": {
+    "kind": "slew",
+    "init": 0.9
+   },
+   "d0_f": {
+    "kind": "slew",
+    "init": 0
+   },
+   "d1_f": {
+    "kind": "slew",
+    "init": 0
+   },
+   "d2_f": {
+    "kind": "slew",
+    "init": 0
+   },
+   "swell": {
+    "kind": "slew",
+    "init": 0.8
+   },
+   "pres": {
+    "kind": "slew",
+    "init": 0
+   },
+   "makeup": {
+    "kind": "slew",
+    "init": 1.4
+   }
+  }
+ },
+ "room": {
+  "ins": [
+   "coreL",
+   "coreR"
+  ],
+  "outs": [
+   "roomL",
+   "roomR"
+  ],
+  "params": {
+   "sym": {
+    "kind": "slew",
+    "init": 0.00013333333333333334
+   },
+   "flick": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m0_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m0_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m0_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m0_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m0_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m0_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m0_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m0_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m1_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m1_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m1_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m1_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m1_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m1_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m1_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m1_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m2_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m2_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m2_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m2_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m2_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m2_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m2_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m2_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m3_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m3_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m3_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m3_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m3_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m3_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m3_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m3_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m4_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m4_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m4_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m4_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m4_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m4_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m4_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m4_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m5_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m5_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m5_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m5_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m5_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m5_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m5_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m5_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m6_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m6_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m6_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m6_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m6_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m6_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m6_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m6_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m7_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m7_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m7_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m7_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m7_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m7_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m7_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m7_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m8_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m8_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m8_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m8_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m8_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m8_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m8_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m8_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m9_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m9_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m9_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m9_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m9_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m9_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m9_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m9_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m10_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m10_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m10_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m10_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m10_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m10_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m10_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m10_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m11_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m11_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m11_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m11_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m11_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m11_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m11_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m11_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m12_f": {
+    "kind": "set",
+    "init": 220
+   },
+   "m12_t60": {
+    "kind": "set",
+    "init": 4
+   },
+   "m12_og": {
+    "kind": "set",
+    "init": 0.5
+   },
+   "m12_pan": {
+    "kind": "set",
+    "init": 0
+   },
+   "m12_fl": {
+    "kind": "set",
+    "init": 0
+   },
+   "m12_in": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m12_gl": {
+    "kind": "slew",
+    "init": 0
+   },
+   "m12_go": {
+    "kind": "slew",
+    "init": 0
+   },
+   "rout": {
+    "kind": "slew",
+    "init": 1
+   }
+  }
+ },
+ "texture": {
+  "ins": [],
+  "outs": [
+   "texL",
+   "texR"
+  ],
+  "params": {
+   "u0_f": {
+    "kind": "slew",
+    "init": 110
+   },
+   "u0_drift": {
+    "kind": "slew",
+    "init": 0.5
+   },
+   "u0_det": {
+    "kind": "slew",
+    "init": 0
+   },
+   "u0_g": {
+    "kind": "slew",
+    "init": 0.15
+   },
+   "u1_f": {
+    "kind": "slew",
+    "init": 110
+   },
+   "u1_drift": {
+    "kind": "slew",
+    "init": 0.5
+   },
+   "u1_det": {
+    "kind": "slew",
+    "init": 0
+   },
+   "u1_g": {
+    "kind": "slew",
+    "init": 0.15
+   },
+   "air": {
+    "kind": "slew",
+    "init": 0.03
+   },
+   "a0_f": {
+    "kind": "slew",
+    "init": 880
+   },
+   "a1_f": {
+    "kind": "slew",
+    "init": 880
+   },
+   "a2_f": {
+    "kind": "slew",
+    "init": 880
+   },
+   "ans_f": {
+    "kind": "slew",
+    "init": 300
+   },
+   "ans_lp": {
+    "kind": "slew",
+    "init": 660
+   },
+   "ans_env": {
+    "kind": "slew",
+    "init": 0
+   }
+  }
+ },
+ "air": {
+  "ins": [],
+  "outs": [
+   "airL",
+   "airR"
+  ],
+  "params": {
+   "bair": {
+    "kind": "slew",
+    "init": 0
+   }
+  }
+ },
+ "place": {
+  "ins": [
+   "field0L",
+   "field0R",
+   "field1L",
+   "field1R",
+   "field2L",
+   "field2R",
+   "field3L",
+   "field3R",
+   "field4L",
+   "field4R",
+   "field5L",
+   "field5R",
+   "field6L",
+   "field6R"
+  ],
+  "outs": [
+   "placeL",
+   "placeR"
+  ],
+  "params": {
+   "e0_out": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e1_out": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e2_out": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e3_out": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e4_out": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e5_out": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e6_out": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e0_syn": {
+    "kind": "slew",
+    "init": 1
+   },
+   "e1_syn": {
+    "kind": "slew",
+    "init": 1
+   },
+   "e2_syn": {
+    "kind": "slew",
+    "init": 1
+   },
+   "e3_syn": {
+    "kind": "slew",
+    "init": 1
+   },
+   "e4_syn": {
+    "kind": "slew",
+    "init": 1
+   },
+   "e5_syn": {
+    "kind": "slew",
+    "init": 1
+   },
+   "e6_syn": {
+    "kind": "slew",
+    "init": 1
+   },
+   "e0_fld": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e1_fld": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e2_fld": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e3_fld": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e4_fld": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e5_fld": {
+    "kind": "slew",
+    "init": 0
+   },
+   "e6_fld": {
+    "kind": "slew",
+    "init": 0
+   },
+   "rain_r0": {
+    "kind": "slew",
+    "init": 1000
+   },
+   "rain_r1": {
+    "kind": "slew",
+    "init": 1000
+   },
+   "rain_r2": {
+    "kind": "slew",
+    "init": 1000
+   },
+   "ins0_f": {
+    "kind": "slew",
+    "init": 4000
+   },
+   "ins0_gate": {
+    "kind": "slew",
+    "init": 0
+   },
+   "ins1_f": {
+    "kind": "slew",
+    "init": 4000
+   },
+   "ins1_gate": {
+    "kind": "slew",
+    "init": 0
+   },
+   "bird_f1": {
+    "kind": "set",
+    "init": 0
+   },
+   "bird_f2": {
+    "kind": "set",
+    "init": 0
+   },
+   "bird_dur": {
+    "kind": "set",
+    "init": 0.1
+   },
+   "bird_go": {
+    "kind": "set",
+    "init": 0
+   },
+   "ebus": {
+    "kind": "slew",
+    "init": 1
+   }
+  }
+ },
+ "stage": {
+  "ins": [
+   "coreL",
+   "coreR",
+   "roomL",
+   "roomR",
+   "texL",
+   "texR",
+   "airL",
+   "airR",
+   "placeL",
+   "placeR"
+  ],
+  "outs": [
+   "stageL",
+   "stageR"
+  ],
+  "params": {
+   "coreg": {
+    "kind": "slew",
+    "init": 0.62
+   },
+   "roomg": {
+    "kind": "slew",
+    "init": 300
+   },
+   "placeg": {
+    "kind": "slew",
+    "init": 4
+   },
+   "tilt": {
+    "kind": "slew",
+    "init": 2300
+   },
+   "breath": {
+    "kind": "slew",
+    "init": 0.9
+   },
+   "dry": {
+    "kind": "slew",
+    "init": 0.89
+   },
+   "send": {
+    "kind": "slew",
+    "init": 0.76
+   },
+   "wet": {
+    "kind": "slew",
+    "init": 0.66
+   },
+   "pre": {
+    "kind": "slew",
+    "init": 0.026
+   },
+   "rev_size": {
+    "kind": "slew",
+    "init": 3
+   },
+   "rev_bright": {
+    "kind": "slew",
+    "init": 3000
+   }
+  }
+ },
+ "master": {
+  "ins": [
+   "stageL",
+   "stageR"
+  ],
+  "outs": [
+   "outL",
+   "outR"
+  ],
+  "params": {
+   "headroom": {
+    "kind": "slew",
+    "init": 0.2
+   }
+  }
+ },
+ "meter": {
+  "ins": [
+   "outL",
+   "outR"
+  ],
+  "outs": [
+   "lufsMomentary",
+   "lufsSinceStart",
+   "peakDb"
+  ],
+  "params": {
+   "reset": {
+    "kind": "set",
+    "init": 0
+   }
+  }
+ }
+}
