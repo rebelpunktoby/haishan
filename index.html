@@ -21,7 +21,9 @@
 <meta name="twitter:image" content="https://oceanmountainlai.art/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Host+Grotesk:wght@300;400;500;600&family=Sometype+Mono:wght@400;500&family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+<!-- 霞鶩文楷 for the large 繁 lines only (hero, the sky line). Refresh text= if those lines change. -->
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;500;600;700&text=%E8%A1%A8%E9%81%94%E8%BF%91%E6%96%BC%E5%8D%B0%E8%B1%A1%EF%BC%8C%E5%BD%A2%E5%BC%8F%E5%89%8D%E8%A1%9B%E2%80%94%E8%AE%93%E9%9F%B3%E6%A8%82%E6%B6%88%E8%9E%8D%E9%82%8A%E7%95%8C%E3%80%82%C2%B7%E5%AD%90%E4%B8%91%E5%AF%85%E5%8D%AF%E8%BE%B0%E5%B7%B3%E5%8D%88%E6%9C%AA%E7%94%B3%E9%85%89%E6%88%8C%E4%BA%A5%E6%99%82%E7%AB%8B%E6%98%A5%E9%9B%A8%E6%B0%B4%E9%A9%9A%E8%9F%84%E5%88%86%E6%B8%85%E6%98%8E%E7%A9%80%E5%A4%8F%E5%B0%8F%E6%BB%BF%E8%8A%92%E7%A8%AE%E8%87%B3%E6%9A%91%E5%A4%A7%E7%A7%8B%E8%99%95%E7%99%BD%E9%9C%B2%E5%AF%92%E9%9C%9C%E9%99%8D%E5%86%AC%E9%9B%AA&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#090B14; --ink-2:#0C0F1C;
@@ -31,9 +33,10 @@
     --violet:#7C6BB3; --indigo:#5664C6; --teal:#3FA89C; --rose:#CE7E8E; --amber:#E2AC6E; --sun:#E8D47A;
     --wrap:1180px; --ease:cubic-bezier(.2,.7,.2,1);
     --serif:"Fraunces","Noto Serif TC",Georgia,serif;
-    --sans:"Space Grotesk","Noto Sans TC",system-ui,sans-serif;
-    --mono:"Space Mono","Noto Sans TC",ui-monospace,monospace;
+    --sans:"Host Grotesk","Noto Sans TC",system-ui,sans-serif;
+    --mono:"Sometype Mono","Noto Sans TC",ui-monospace,monospace;
     --zh-font:"Noto Serif TC","Noto Sans TC",serif;
+    --zh-hand:"Chiron Sung HK","Noto Serif TC",serif;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -42,7 +45,7 @@
     text-rendering:optimizeLegibility;overflow-x:hidden;}
   
   /* Chinese view — western-driven minimal: Ming serif display + light grotesque body, scaled down a step */
-  body.lang-zh{--serif:"Fraunces","Noto Serif TC",Georgia,serif;--sans:"Space Grotesk","Noto Sans TC",system-ui,sans-serif;--mono:"Space Mono","Noto Sans TC",ui-monospace,monospace;
+  body.lang-zh{--serif:"Fraunces","Noto Serif TC",Georgia,serif;--sans:"Host Grotesk","Noto Sans TC",system-ui,sans-serif;--mono:"Sometype Mono","Noto Sans TC",ui-monospace,monospace;
     font-family:var(--sans);font-weight:300;font-size:.84rem;letter-spacing:.09em;line-height:1.9;}
   body.lang-zh .thesis{font-style:normal;font-weight:300;font-size:clamp(1.1rem,1rem + 1.1vw,1.75rem);line-height:1.62;letter-spacing:.06em;}
   body.lang-zh .statement{font-family:var(--sans);font-weight:300;font-size:clamp(1rem,.8rem + 1vw,1.55rem);line-height:1.6;letter-spacing:.02em;}
@@ -862,7 +865,7 @@ body.lang-zh .il-cap .en{display:none}body.lang-zh .il-cap .zh-i{display:inline}
 .il-fib .fd circle{fill:rgba(170,225,215,.38);}
 .il-fib .fs{fill:none;stroke:rgba(120,200,190,.32);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;}
 .il-fib .fs2{stroke:rgba(120,200,190,.16);}
-.il-fib .fn text{font-family:"Space Mono",monospace;font-size:13px;fill:rgba(155,152,182,.55);text-anchor:middle;dominant-baseline:middle;letter-spacing:.08em;}
+.il-fib .fn text{font-family:var(--mono);font-size:13px;fill:rgba(155,152,182,.55);text-anchor:middle;dominant-baseline:middle;letter-spacing:.08em;}
 @media (prefers-reduced-motion:no-preference){
   .il-fib{animation:ilTurn 140s linear infinite;}
   .il-fib .fd{animation:ilTw 5s ease-in-out infinite;}
@@ -918,6 +921,126 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
   #omt .omt-item.site .go{left:0;right:auto;}
 }
 </style>
+<style>
+/* ================= CREATIVE PASS 12.2026 ================= */
+/* 1 · the hero's light follows the real sky (home-sky.js sets --sk1…5 and --skg); without it, the original dusk palette stays */
+.hero .o1{background:radial-gradient(circle at 50% 50%,var(--sk1,var(--violet)) 0%,transparent 62%);}
+.hero .o2{background:radial-gradient(circle at 50% 50%,var(--sk2,var(--teal)) 0%,transparent 60%);}
+.hero .o3{background:radial-gradient(circle at 50% 50%,var(--sk3,var(--rose)) 0%,transparent 62%);}
+.hero .o4{background:radial-gradient(circle at 50% 50%,var(--sk4,var(--indigo)) 0%,transparent 62%);}
+.hero .o5{background:radial-gradient(circle at 50% 50%,var(--sk5,var(--amber)) 0%,transparent 64%);}
+.hero-E .o1{opacity:calc(.4*var(--skg,1));}.hero-E .o2{opacity:calc(.56*var(--skg,1));}.hero-E .o3{opacity:calc(.42*var(--skg,1));}
+.hero-E .o4{opacity:calc(.28*var(--skg,1));}.hero-E .o5{opacity:calc(.46*var(--skg,1));}
+/* the hour and the season, small, under the tempo line; it opens the Engine */
+.skyline{position:absolute;z-index:4;left:clamp(5rem,9vw,8.5rem);top:calc(21% + 1.7rem);display:inline-flex;align-items:baseline;gap:.7rem;text-decoration:none;white-space:nowrap;
+  color:var(--haze);opacity:0;animation:skyIn 2.4s var(--ease) 2.2s forwards;}
+.skyline[hidden]{display:none;}
+.skyline .sun{width:5px;height:5px;border-radius:50%;background:var(--sun);align-self:center;flex:none;box-shadow:0 0 9px rgba(232,212,122,.55);}
+.skyline .sk-zh{font-family:var(--zh-hand);font-weight:300;font-size:.98rem;letter-spacing:.22em;color:#D9D4E4;}
+.skyline .sk-en{font-family:var(--mono);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);}
+.skyline .sk-go{font-family:var(--mono);font-size:.62rem;color:var(--sun);opacity:0;transform:translateX(-4px);transition:opacity .5s var(--ease),transform .5s var(--ease);}
+.skyline:hover .sk-go,.skyline:focus-visible .sk-go{opacity:1;transform:none;}
+.skyline:hover .sk-zh{color:var(--mist);}
+body.lang-zh .skyline .sk-en{display:none;}
+@keyframes skyIn{to{opacity:.9}}
+@media(max-width:760px){.skyline{left:1.4rem;top:calc(16% + 1.45rem);}.skyline .sk-zh{font-size:.9rem;}.skyline .sk-en{display:none;}}
+@media(prefers-reduced-motion:reduce){.skyline{animation:none;opacity:.9;}}
+/* 2 · 昭源宋體 (Chiron Sung HK) on the large 繁 lines: a real weight, not a whisper */
+body.lang-zh .hero-E .l1,body.lang-zh .hero-E .l2,body.lang-zh .hero-E .l3,body.lang-zh .hero-E .pp,body.lang-zh .hero-E .ffw{font-family:var(--zh-hand);}
+body.lang-zh .hero-E .l1{--o:.8;font-weight:500;font-size:clamp(1.05rem,.95rem + .45vw,1.35rem);letter-spacing:.2em;color:#D6D1E2;}
+body.lang-zh .hero-E .l2{--o:.92;font-weight:600;font-size:clamp(1.75rem,1.3rem + 1.4vw,2.7rem);letter-spacing:.16em;color:#ECE7F2;}
+body.lang-zh .hero-E .l3{--o:.82;font-weight:500;font-size:clamp(1.05rem,.95rem + .45vw,1.35rem);letter-spacing:.24em;color:#D6D1E2;}
+body.lang-zh .hero-E .pp{--o:.9;font-weight:600;font-size:clamp(1.3rem,1.1rem + .8vw,1.9rem);letter-spacing:.3em;}
+body.lang-zh .hero-E .ffw{font-weight:700;}
+@media(max-width:760px){body.lang-zh .hero-E .l2{font-size:1.55rem;letter-spacing:.12em;left:12vw;}body.lang-zh .hero-E .l1,body.lang-zh .hero-E .l3{font-size:1.02rem;}}
+.skyline .sk-zh{font-weight:500;}
+.dash{letter-spacing:0;}
+/* 4 · Work, covers first */
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem 1.2rem;align-items:start;}
+.wt{display:flex;flex-direction:column;gap:.9rem;min-width:0;}
+.wt[data-reveal]{filter:none;transform:translateY(14px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease);}
+.wt[data-reveal].in{transform:none;}
+.wt-xl{grid-column:1 / -1;}
+.wt-img{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--ink-2);border:1px solid var(--line);border-radius:2px;}
+.wt-img img{display:block;width:100%;height:100%;object-fit:cover;opacity:.9;transform:scale(1.001);transition:transform 2.4s var(--ease),opacity 1.6s var(--ease);}
+.wt:hover .wt-img img,.wt:focus-within .wt-img img{opacity:1;transform:scale(1.035);}
+.wt-img.stack{overflow:visible;border:0;background:none;}
+.wt-img.stack img{position:absolute;width:76%;height:76%;border:1px solid var(--line-2);}
+.wt-img.stack img:first-child{right:0;bottom:0;z-index:2;box-shadow:-8px -8px 22px rgba(9,11,20,.6);}
+.wt-img.stack img:last-child{left:0;top:0;opacity:.72;}
+.wt-album:hover .wt-img.stack img:first-child{transform:translate(3px,3px);}
+.wt-album:hover .wt-img.stack img:last-child{transform:translate(-3px,-3px);opacity:.85;}
+.wt-cap{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;min-width:0;}
+.wt-t{margin:0;font-family:var(--serif);font-weight:300;font-size:1.06rem;line-height:1.25;letter-spacing:-.005em;color:#E6E2E8;text-wrap:balance;}
+.wt-t a{color:inherit;text-decoration:none;}
+.wt-xl .wt-t{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem);line-height:1.15;}
+.wt-m .wt-t{font-size:1.2rem;}
+.wt-r{margin:0;font-size:.84rem;line-height:1.5;color:var(--haze);max-width:34ch;text-wrap:pretty;}
+.wt-y{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--faint);margin-top:.15rem;}
+.wt .track-toggle{margin:.5rem 0 0;font-size:.62rem;}
+.wt-tracks{grid-column:1 / -1;margin-top:-1.2rem;}
+.wt-tracks .tracklist{padding:.2rem 0 0;}
+.wt-tracks-h{margin:1rem 0 .2rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lumen);}
+body.lang-zh .wt-t{letter-spacing:.03em;}
+@media(min-width:760px){
+  .wgrid{grid-template-columns:repeat(12,minmax(0,1fr));gap:2.6rem 1.5rem;}
+  .wt-xl{grid-column:span 8;grid-row:span 2;}
+  .wt-m{grid-column:span 4;}
+  .wt-s{grid-column:span 4;}
+}
+@media(min-width:980px){.wgrid{grid-column:2;grid-row:1 / span 2;}}
+@media(prefers-reduced-motion:reduce){.wt-img img{transition:none;}.wt:hover .wt-img img{transform:none;}}
+/* 3 · line breaks set by hand, and a measure for reading */
+.seg{display:inline-block;}
+.contact-head .ln{display:block;}
+.wt-t .work-link{display:inline;}.wt-t .work-link .arr{margin-left:.3em;}
+.wt-m .wt-t{font-size:1.1rem;}
+.row .title .role,.perf .p .v small,.up-v,.up-cta,.aside-note{max-width:60ch;}
+body.lang-zh .row .title .role,body.lang-zh .perf .p .v small,body.lang-zh .wt-r{max-width:28em;}
+.omt-item .r{text-wrap:balance;}
+@media(max-width:760px){body.lang-zh .press-t>span{letter-spacing:.02em;}}
+@media(min-width:980px){section.block#stage .upcoming{grid-column:2 / span 2;}}
+/* 5 · OMT as four rooms: one window each, drawn not photographed */
+.orooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 1.2rem;align-items:start;}
+.orm:nth-child(even){margin-top:2.2rem;}
+@media(min-width:760px){.orooms{gap:3rem clamp(1.6rem,3vw,3rem);max-width:760px;}.orm:nth-child(even){margin-top:5.5rem;}.orm:nth-child(n+3){margin-top:-2.5rem;}.orm:nth-child(4){margin-top:3rem;}.orm-win svg{stroke-width:.8;}}
+@media(min-width:980px){.orooms{grid-column:2;}}
+.orm{display:block;text-decoration:none;color:inherit;}
+.orm-win{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(143,227,210,.16);background:radial-gradient(120% 90% at 50% 40%,rgba(143,227,210,.06),rgba(8,10,18,0) 70%);transition:border-color .6s var(--ease);}
+.orm-k{position:absolute;right:-.06em;bottom:-.22em;font-family:"Noto Serif TC",serif;font-weight:500;font-size:clamp(6rem,4rem + 6vw,9.5rem);line-height:1;color:var(--mist);opacity:.05;transition:opacity .8s var(--ease);pointer-events:none;}
+.orm-win svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgb(143,227,210);stroke-width:1;stroke-linecap:round;opacity:.82;transition:transform .9s var(--ease),opacity .6s;}
+.orm-win svg .faint{opacity:.4;}
+.orm-win svg .core{fill:rgb(143,227,210);stroke:none;}
+.orm-win svg .tk{opacity:.45;}
+.orm-win svg .tk.now{stroke:var(--sun,#E8D47A);stroke-width:2.2;opacity:1;}
+.orm-t{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.4em;margin-top:1rem;font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,1.1rem + .6vw,1.7rem);line-height:1.1;color:var(--mist);}
+.orm-t i{font-style:normal;font-family:"Noto Serif TC",serif;font-weight:500;font-size:.62em;letter-spacing:.2em;color:rgb(143,227,210);}
+.orm-t sup{font-family:var(--mono);font-size:.62rem;color:var(--faint);align-self:flex-start;}
+.orm-r{display:block;margin-top:.45rem;font-family:var(--serif);font-style:italic;font-size:.98rem;line-height:1.4;color:var(--haze);max-width:22ch;}
+body.lang-zh .orm-r{font-family:"Noto Serif TC",serif;font-style:normal;font-size:.92rem;letter-spacing:.08em;max-width:none;}
+.orm-s{display:block;margin-top:.6rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);}
+.orm:hover .orm-win,.orm:focus-visible .orm-win{border-color:rgba(143,227,210,.45);}
+.orm:hover .orm-win svg,.orm:focus-visible .orm-win svg{transform:scale(1.04);opacity:1;}
+.orm:hover .orm-k{opacity:.1;}
+.orooms:has(.orm:hover) .orm:not(:hover){opacity:.5;}
+.orm{transition:opacity .6s var(--ease);}
+/* slow life inside each window: transform only, paused off-screen */
+.orm-win svg .spin,.orm-win svg .orbit{transform-box:view-box;transform-origin:60px 72px;}
+.orm-win svg .breathe,.orm-win svg .breathe2{transform-box:fill-box;transform-origin:center;}
+.orm-win svg .spin{animation:ormSpin 120s linear infinite;}
+.orm-win svg .orbit{animation:ormSpin 24s linear infinite;}
+.orm-win svg .breathe{animation:ormBreath 6s ease-in-out infinite;}
+.orm-win svg .breathe2{animation:ormBreath 8s ease-in-out infinite;}
+.orm-win svg .travel{animation:ormTravel 24s ease-in-out infinite alternate;}
+.orm-win svg .rain{animation:ormRain 3.2s linear infinite;}
+.orm-win svg *{animation-play-state:paused;}
+#omt.live .orm-win svg *{animation-play-state:running;}
+@keyframes ormSpin{to{transform:rotate(360deg)}}
+@keyframes ormBreath{0%,100%{transform:scale(.72)}45%{transform:scale(1.08)}}
+@keyframes ormTravel{to{transform:translateX(92px)}}
+@keyframes ormRain{from{transform:translate(0,0)}to{transform:translate(-6px,40px)}}
+@media(prefers-reduced-motion:reduce){.orm-win svg *{animation:none!important;}}
+</style>
 </head>
 <body>
 <a class="skip" href="#work" data-i18n="skip">Skip to content</a>
@@ -948,6 +1071,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
     <div class="hero-portrait" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <p class="w tempo" data-i18n="hero_meta2">Sound · Mind · Flow</p>
+      <a class="skyline" id="skyline" href="/circadian/" hidden><i class="sun" aria-hidden="true"></i><span class="sk-zh"></span><span class="sk-en"></span><span class="sk-go" aria-hidden="true">↗</span></a>
       <p class="w l1" data-i18n="hero_l1">Impressionism in expression,</p>
       <p class="w l2" data-i18n="hero_l2">progressive in form&nbsp;—</p>
       <p class="w l3" data-i18n="hero_l3">music that</p>
@@ -964,71 +1088,64 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
   <section class="block" id="work">
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_work">Selected Work</span><span class="tx" aria-hidden="true">作品</span><span class="rule"></span><span class="idx" data-i18n="idx_work"></span></div>
-      <div class="rows">
-        <div class="row" data-reveal>
-          <div class="title has-cover">
-            <a class="cover" href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/room-live-bella.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></a>
-            <span class="work-link-group"><a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener" class="work-link">Room Live · i <span class="arr">↗</span></a>&nbsp;&nbsp;<a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener" class="work-link">ii <span class="arr">↗</span></a>&nbsp;&nbsp;<a href="https://soundcloud.com/tobyhysan/room-live-12112026-iii" target="_blank" rel="noopener" class="work-link">iii <span class="arr">↗</span></a></span>
-            <span class="role" data-i18n="mw3_role">Live room · with Bella</span>
+      <div class="wgrid">
+        <article class="wt wt-xl" data-reveal>
+          <a class="wt-img" href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/room-live-bella-l.webp" alt="" width="920" height="920" loading="lazy" decoding="async"></a>
+          <div class="wt-cap">
+            <h3 class="wt-t"><span class="work-link-group"><a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener" class="work-link">Room Live · i <span class="arr">↗</span></a>&nbsp;&nbsp;<a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener" class="work-link">ii <span class="arr">↗</span></a>&nbsp;&nbsp;<a href="https://soundcloud.com/tobyhysan/room-live-12112026-iii" target="_blank" rel="noopener" class="work-link">iii <span class="arr">↗</span></a></span></h3>
+            <p class="wt-r" data-i18n="mw3_role">Live room · with Bella</p>
+            <span class="wt-y">12.2026</span>
           </div>
-          <div class="meta"><span class="yr">12.2026</span></div>
-        </div>
-        <div class="row" data-reveal>
-          <div class="title has-cover">
-            <a class="cover" href="/breath/" tabindex="-1" aria-hidden="true"><img src="covers/breath.svg" alt="Cover for Breath" width="96" height="96" loading="lazy" decoding="async"></a>
-            <a href="/breath/" class="work-link">Breath <span class="arr">↗</span></a>
-            <span class="role" data-i18n="workB_role">Still Air · four movements for any instrument and breath</span>
+        </article>
+        <article class="wt wt-m" data-reveal>
+          <a class="wt-img" href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/flow-l.webp" alt="Cover for FLOW / 04032026" width="560" height="560" loading="lazy" decoding="async"></a>
+          <div class="wt-cap">
+            <h3 class="wt-t"><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener" class="work-link">FLOW / 04032026 <span class="arr">↗</span></a></h3>
+            <p class="wt-r" data-i18n="work7_role">Fusion / free jazz · contemporary trio</p>
+            <span class="wt-y">04.2026</span>
           </div>
-          <div class="meta"><span class="yr">11.2026</span></div>
-        </div>
-        <div class="row" data-reveal>
-          <div class="title has-cover">
-            <a class="cover" href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/flow.webp" alt="Cover for FLOW / 04032026" width="96" height="96" loading="lazy" decoding="async"></a>
-            <a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener" class="work-link">FLOW / 04032026 <span class="arr">↗</span></a>
-            <span class="role" data-i18n="work7_role">Fusion / free jazz · contemporary trio</span>
+        </article>
+        <article class="wt wt-m" data-reveal>
+          <a class="wt-img" href="https://on.soundcloud.com/Z05smzTGNYO48vq8fA" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/waves-l.webp" alt="Cover for Waves" width="560" height="560" loading="lazy" decoding="async"></a>
+          <div class="wt-cap">
+            <h3 class="wt-t"><a href="https://on.soundcloud.com/Z05smzTGNYO48vq8fA" target="_blank" rel="noopener" class="work-link">Waves <span class="arr">↗</span></a></h3>
+            <p class="wt-r" data-i18n="work8_role">OceanMountain</p>
+            
           </div>
-          <div class="meta"><span class="yr">04.2026</span></div>
-        </div>
-        <div class="row" data-reveal>
-          <div class="title has-cover">
-            <a class="cover" href="https://on.soundcloud.com/Z05smzTGNYO48vq8fA" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/waves.webp" alt="Cover for Waves" width="96" height="96" loading="lazy" decoding="async"></a>
-            <a href="https://on.soundcloud.com/Z05smzTGNYO48vq8fA" target="_blank" rel="noopener" class="work-link">Waves <span class="arr">↗</span></a>
-            <span class="role" data-i18n="work8_role">OceanMountain</span>
+        </article>
+        <article class="wt wt-s wt-album" data-reveal>
+          <a class="wt-img stack" href="https://untitled.stream/library/project/TtiwQt6XfxwYOlZkdQvB2" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/rain-l.webp" alt="" width="420" height="420" loading="lazy" decoding="async"><img src="covers/angel-dust.webp" alt="" width="192" height="192" loading="lazy" decoding="async"></a>
+          <div class="wt-cap">
+            <h3 class="wt-t"><a href="https://untitled.stream/library/project/TtiwQt6XfxwYOlZkdQvB2" target="_blank" rel="noopener" class="work-link">Hoboken 07030 <span class="arr">↗</span></a></h3>
+            <p class="wt-r" data-i18n="album1_role">Contemporary R&amp;B · with Eric Leo</p>
+            <span class="wt-y">2022 — 23 · <span data-i18n="album1_state">Unreleased album</span></span>
+            <button class="track-toggle" id="trackToggle1" type="button" aria-expanded="false" aria-controls="tracks1"><span data-i18n="track_more">Tracklist · 3</span></button>
           </div>
-        </div>
-        <div class="row album" data-reveal>
-          <div class="title has-cover">
-            <span class="cover stack" aria-hidden="true"><img src="covers/rain.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><img src="covers/angel-dust.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
-            <span class="album-name">Hoboken 07030</span>
-            <span class="role" data-i18n="album1_role">Contemporary R&amp;B · with Eric Leo</span>
-            <a class="work-link album-demo" href="https://untitled.stream/library/project/TtiwQt6XfxwYOlZkdQvB2" target="_blank" rel="noopener"><span data-i18n="album1_demo">Listen to the demo collection</span> <span class="arr">↗</span></a>
+        </article>
+        <article class="wt wt-s" data-reveal>
+          <a class="wt-img" href="https://untitled.stream/library/project/uAwz0DsY9GpeebN4rsgYS" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/echoes.webp" alt="Cover of Echoes of Ash Valley" width="192" height="192" loading="lazy" decoding="async"></a>
+          <div class="wt-cap">
+            <h3 class="wt-t"><a href="https://untitled.stream/library/project/uAwz0DsY9GpeebN4rsgYS" target="_blank" rel="noopener" class="work-link">Echoes of Ash Valley <span class="arr">↗</span></a></h3>
+            <p class="wt-r" data-i18n="work1_role">Film score · composer &amp; producer</p>
+            <span class="wt-y">09.2024</span>
           </div>
-          <div class="meta"><span class="yr">2022 — 23</span><span class="yr yr-state" data-i18n="album1_state">Unreleased album</span></div>
-          <div class="tracks" id="tracks1"><div class="tracks-inner">
+        </article>
+        <article class="wt wt-s" data-reveal>
+          <a class="wt-img" href="https://youtube.com/playlist?list=PLFmiDbU5b0L8OmX_6ke0Z8dZPgiact3n3" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/zekiizo.webp" alt="Cover for Zekiizo — Final Fantasy" width="192" height="192" loading="lazy" decoding="async"></a>
+          <div class="wt-cap">
+            <h3 class="wt-t"><a href="https://youtube.com/playlist?list=PLFmiDbU5b0L8OmX_6ke0Z8dZPgiact3n3" target="_blank" rel="noopener" class="work-link">Zekiizo — Final Fantasy <span class="arr">↗</span></a></h3>
+            <p class="wt-r" data-i18n="work6_role">Indie rock quintet · feature composition</p>
+            <span class="wt-y">04.2024</span>
+          </div>
+        </article>
+        <div class="tracks wt-tracks" id="tracks1"><div class="tracks-inner">
+            <p class="wt-tracks-h">Hoboken 07030 · <a class="work-link" href="https://untitled.stream/library/project/TtiwQt6XfxwYOlZkdQvB2" target="_blank" rel="noopener"><span data-i18n="album1_demo">Listen to the demo collection</span> <span class="arr">↗</span></a></p>
             <ol class="tracklist">
               <li><span class="n">01</span><a href="https://youtu.be/Nkgu44pjRZI?si=FvQlKZkSDzCceeXP" target="_blank" rel="noopener" class="work-link">Angel Dust <span class="arr">↗</span></a><span class="ty">10.2022</span></li>
               <li><span class="n">02</span><a href="https://untitled.stream/library/track/X1j9gSyvFvgaNFcsLyDgC" target="_blank" rel="noopener" class="work-link">Gone Missing <span class="arr">↗</span></a><span class="ty">12.2022</span></li>
               <li><span class="n">03</span><a href="https://www.youtube.com/watch?v=DWR2JrDC5kE" target="_blank" rel="noopener" class="work-link">Rain <span style="font-style:italic">(Mood for Love)</span> <span class="arr">↗</span></a><span class="ty">08.2023</span></li>
             </ol>
-          </div></div>
-          <button class="track-toggle" id="trackToggle1" type="button" aria-expanded="false" aria-controls="tracks1"><span data-i18n="track_more">Tracklist · 3</span></button>
-        </div>
-        <div class="row" data-reveal>
-          <div class="title has-cover">
-            <a class="cover" href="https://untitled.stream/library/project/uAwz0DsY9GpeebN4rsgYS" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/echoes.webp" alt="Cover of Echoes of Ash Valley" width="96" height="96" loading="lazy" decoding="async"></a>
-            <a href="https://untitled.stream/library/project/uAwz0DsY9GpeebN4rsgYS" target="_blank" rel="noopener" class="work-link">Echoes of Ash Valley <span class="arr">↗</span></a>
-            <span class="role" data-i18n="work1_role">Film score · composer &amp; producer</span>
-          </div>
-          <div class="meta"><span class="yr">09.2024</span></div>
-        </div>
-        <div class="row" data-reveal>
-          <div class="title has-cover">
-            <a class="cover" href="https://youtube.com/playlist?list=PLFmiDbU5b0L8OmX_6ke0Z8dZPgiact3n3" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/zekiizo.webp" alt="Cover for Zekiizo — Final Fantasy" width="96" height="96" loading="lazy" decoding="async"></a>
-            <a href="https://youtube.com/playlist?list=PLFmiDbU5b0L8OmX_6ke0Z8dZPgiact3n3" target="_blank" rel="noopener" class="work-link">Zekiizo — Final Fantasy <span class="arr">↗</span></a>
-            <span class="role" data-i18n="work6_role">Indie rock quintet · feature composition</span>
-          </div>
-          <div class="meta"><span class="yr">04.2024</span></div>
-        </div>
+        </div></div>
       </div>
       <details class="more-work" data-reveal>
         <summary class="perf-toggle"><span data-i18n="more_work">More work</span> · <span data-i18n="expand">Expand</span></summary>
@@ -1081,26 +1198,42 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
   <section class="block" id="omt">
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag">OMT&nbsp;β</span><span class="tx" aria-hidden="true">山海</span><span class="rule"></span><span class="idx" data-i18n="idx_omt">In progress</span></div>
-      <div class="omt-pair">
-        <a class="omt-item eng" href="/circadian/" data-reveal>
-          <span class="k" aria-hidden="true">聲</span>
-          <span class="t">Engine<i>聲境</i></span>
-          <span class="r" data-i18n="omtE_role">The hour, as sound.</span>
-          <span class="go" aria-hidden="true">↗</span>
+      <div class="orooms">
+        <a class="orm" href="/circadian/" data-reveal>
+          <span class="orm-win">
+            <span class="orm-k" aria-hidden="true">聲</span>
+            <svg viewBox="0 0 120 150" aria-hidden="true"><g class="dial"><line class="tk" data-i="0" x1="60" y1="34" x2="60" y2="42" transform="rotate(0 60 72)"/><line class="tk" data-i="1" x1="60" y1="34" x2="60" y2="42" transform="rotate(30 60 72)"/><line class="tk" data-i="2" x1="60" y1="34" x2="60" y2="42" transform="rotate(60 60 72)"/><line class="tk" data-i="3" x1="60" y1="34" x2="60" y2="42" transform="rotate(90 60 72)"/><line class="tk" data-i="4" x1="60" y1="34" x2="60" y2="42" transform="rotate(120 60 72)"/><line class="tk" data-i="5" x1="60" y1="34" x2="60" y2="42" transform="rotate(150 60 72)"/><line class="tk" data-i="6" x1="60" y1="34" x2="60" y2="42" transform="rotate(180 60 72)"/><line class="tk" data-i="7" x1="60" y1="34" x2="60" y2="42" transform="rotate(210 60 72)"/><line class="tk" data-i="8" x1="60" y1="34" x2="60" y2="42" transform="rotate(240 60 72)"/><line class="tk" data-i="9" x1="60" y1="34" x2="60" y2="42" transform="rotate(270 60 72)"/><line class="tk" data-i="10" x1="60" y1="34" x2="60" y2="42" transform="rotate(300 60 72)"/><line class="tk" data-i="11" x1="60" y1="34" x2="60" y2="42" transform="rotate(330 60 72)"/></g><circle class="ring spin" cx="60" cy="72" r="46" stroke-dasharray="1 6"/><circle cx="60" cy="72" r="3" class="core"/></svg>
+          </span>
+          <span class="orm-t">Engine<i>聲境</i></span>
+          <span class="orm-r" data-i18n="omtE_role"><span class="nw">The hour,</span> <span class="nw">as sound.</span></span>
+          <span class="orm-s" data-i18n="orm_live">Live</span>
         </a>
-        <span class="omt-seam" aria-hidden="true"></span>
-        <a class="omt-item site" href="/omt/ultra/" data-reveal>
-          <span class="k" aria-hidden="true">殿</span>
-          <span class="t">Site<i>殿境</i><sup>β</sup></span>
-          <span class="r" data-i18n="omtS_role">風雨殿 — the weather, as architecture.</span>
-          <span class="go" aria-hidden="true">↗</span>
+        <a class="orm" href="/breath/" data-reveal>
+          <span class="orm-win">
+            <span class="orm-k" aria-hidden="true">息</span>
+            <svg viewBox="0 0 120 150" aria-hidden="true"><line x1="14" y1="72" x2="106" y2="72" class="faint"/><g class="faint"><line x1="37" y1="68" x2="37" y2="76"/><line x1="60" y1="68" x2="60" y2="76"/><line x1="83" y1="68" x2="83" y2="76"/></g><g class="travel"><circle cx="14" cy="72" r="2.6" class="core"/><circle cx="14" cy="72" r="9" class="breathe"/></g></svg>
+          </span>
+          <span class="orm-t">Breath<i>息境</i></span>
+          <span class="orm-r" data-i18n="omtB_role"><span class="nw">The breath,</span> <span class="nw">as a clock.</span></span>
+          <span class="orm-s" data-i18n="orm_breath">Still Air · 11.2026</span>
         </a>
-        <span class="omt-seam s2" aria-hidden="true"></span>
-        <a class="omt-item body" href="/omt/motion/" data-reveal>
-          <span class="k" aria-hidden="true">身</span>
-          <span class="t">Motion<i>身境</i><sup>β</sup></span>
-          <span class="r" data-i18n="omtM_role">The body, as a room.</span>
-          <span class="go" aria-hidden="true">↗</span>
+        <a class="orm" href="/omt/ultra/" data-reveal>
+          <span class="orm-win">
+            <span class="orm-k" aria-hidden="true">殿</span>
+            <svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="ormClip"><rect x="8" y="14" width="104" height="44"/></clipPath></defs><g clip-path="url(#ormClip)"><g class="rain faint"><line x1="14" y1="-40" x2="14" y2="-31"/><line x1="14" y1="0" x2="14" y2="9"/><line x1="14" y1="40" x2="14" y2="49"/><line x1="14" y1="80" x2="14" y2="89"/><line x1="14" y1="120" x2="14" y2="129"/><line x1="22" y1="-27" x2="22" y2="-18"/><line x1="22" y1="13" x2="22" y2="22"/><line x1="22" y1="53" x2="22" y2="62"/><line x1="22" y1="93" x2="22" y2="102"/><line x1="22" y1="133" x2="22" y2="142"/><line x1="30" y1="-14" x2="30" y2="-5"/><line x1="30" y1="26" x2="30" y2="35"/><line x1="30" y1="66" x2="30" y2="75"/><line x1="30" y1="106" x2="30" y2="115"/><line x1="30" y1="146" x2="30" y2="155"/><line x1="38" y1="-1" x2="38" y2="8"/><line x1="38" y1="39" x2="38" y2="48"/><line x1="38" y1="79" x2="38" y2="88"/><line x1="38" y1="119" x2="38" y2="128"/><line x1="38" y1="159" x2="38" y2="168"/><line x1="46" y1="-28" x2="46" y2="-19"/><line x1="46" y1="12" x2="46" y2="21"/><line x1="46" y1="52" x2="46" y2="61"/><line x1="46" y1="92" x2="46" y2="101"/><line x1="46" y1="132" x2="46" y2="141"/><line x1="54" y1="-15" x2="54" y2="-6"/><line x1="54" y1="25" x2="54" y2="34"/><line x1="54" y1="65" x2="54" y2="74"/><line x1="54" y1="105" x2="54" y2="114"/><line x1="54" y1="145" x2="54" y2="154"/><line x1="62" y1="-2" x2="62" y2="7"/><line x1="62" y1="38" x2="62" y2="47"/><line x1="62" y1="78" x2="62" y2="87"/><line x1="62" y1="118" x2="62" y2="127"/><line x1="62" y1="158" x2="62" y2="167"/><line x1="70" y1="-29" x2="70" y2="-20"/><line x1="70" y1="11" x2="70" y2="20"/><line x1="70" y1="51" x2="70" y2="60"/><line x1="70" y1="91" x2="70" y2="100"/><line x1="70" y1="131" x2="70" y2="140"/><line x1="78" y1="-16" x2="78" y2="-7"/><line x1="78" y1="24" x2="78" y2="33"/><line x1="78" y1="64" x2="78" y2="73"/><line x1="78" y1="104" x2="78" y2="113"/><line x1="78" y1="144" x2="78" y2="153"/><line x1="86" y1="-3" x2="86" y2="6"/><line x1="86" y1="37" x2="86" y2="46"/><line x1="86" y1="77" x2="86" y2="86"/><line x1="86" y1="117" x2="86" y2="126"/><line x1="86" y1="157" x2="86" y2="166"/><line x1="94" y1="-30" x2="94" y2="-21"/><line x1="94" y1="10" x2="94" y2="19"/><line x1="94" y1="50" x2="94" y2="59"/><line x1="94" y1="90" x2="94" y2="99"/><line x1="94" y1="130" x2="94" y2="139"/><line x1="102" y1="-17" x2="102" y2="-8"/><line x1="102" y1="23" x2="102" y2="32"/><line x1="102" y1="63" x2="102" y2="72"/><line x1="102" y1="103" x2="102" y2="112"/><line x1="102" y1="143" x2="102" y2="152"/></g></g><path d="M12 64 Q60 48 108 64"/><path d="M24 74 Q60 62 96 74" class="faint"/><line x1="36" y1="72" x2="36" y2="118"/><line x1="84" y1="72" x2="84" y2="118"/><line x1="22" y1="118" x2="98" y2="118"/></svg>
+          </span>
+          <span class="orm-t">Site<i>殿境</i><sup>β</sup></span>
+          <span class="orm-r" data-i18n="omtS_role">風雨殿 — <span class="nw">the weather,</span> <span class="nw">as architecture.</span></span>
+          <span class="orm-s" data-i18n="orm_beta">In progress</span>
+        </a>
+        <a class="orm" href="/omt/motion/" data-reveal>
+          <span class="orm-win">
+            <span class="orm-k" aria-hidden="true">身</span>
+            <svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="72" r="30" class="breathe2"/><circle cx="60" cy="72" r="18" class="faint"/><g class="orbit"><circle cx="60" cy="42" r="2.6" class="core"/></g><line x1="14" y1="118" x2="106" y2="118" class="faint"/></svg>
+          </span>
+          <span class="orm-t">Motion<i>身境</i><sup>β</sup></span>
+          <span class="orm-r" data-i18n="omtM_role"><span class="nw">The body,</span> <span class="nw">as a room.</span></span>
+          <span class="orm-s" data-i18n="orm_beta">In progress</span>
         </a>
       </div>
       <div class="rows" hidden>
@@ -1241,14 +1374,14 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
         <p class="mentor"><span class="lbl" data-i18n="lbl_mentor">Mentorship</span><b><span class="nw">Yuri Kim</span> · <span class="nw">Brian Marsella</span> · <span class="nw">Elsa Nilsson</span></b></p>
       </div>
       </div></div>
-      <button class="perf-toggle" id="perfToggle" type="button" aria-expanded="false" aria-controls="perfMore"><span data-i18n="perf_more">Expand</span></button>
+      <button class="perf-toggle" id="perfToggle" type="button" aria-expanded="false" aria-controls="perfMore"><span data-i18n="perf_more">Earlier</span></button>
     </div>
   </section>
 
   <section class="block" id="contact">
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_contact">Contact</span><span class="tx" aria-hidden="true">聯絡</span><span class="rule"></span><span class="idx" data-i18n="idx_contact"></span></div>
-      <h2 class="contact-head" data-reveal data-i18n="contact_head">Open to <em>scoring</em> and <em>collaboration.</em></h2>
+      <h2 class="contact-head" data-reveal data-i18n="contact_head"><span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span></h2>
       <p class="mentor" data-reveal><span class="lbl" data-i18n="lbl_based">Based</span><b data-i18n="based_cities">Mexico City · New York</b></p>
       <div class="links" data-reveal>
         <a href="mailto:Tobycantonese@gmail.com"><span><span class="k" data-i18n="link_email_k">Email</span><br>Tobycantonese@gmail.com</span><span class="arr">→</span></a>
@@ -1304,7 +1437,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
       hero_eyebrow:{en:"Musician · Sound Artist",zh:"音樂人 · 聲音藝術家"},
       hero_thesis:{en:'<span class="ln l1">Impressionism in expression,</span><span class="ln l2">progressive in form&nbsp;—</span><span class="ln l3">music that</span><span class="ln l4"><span class="hl">dissolves edges.</span></span><span class="ln gap sub">From screen to stage, and the space between.</span>',zh:'<span class="ln l1">於印象派的表達，</span><span class="ln l2">形式上的前衛主義——</span><span class="ln l3">從自身</span><span class="ln l4"><span class="hl">邊界融入</span>在音樂，</span><span class="ln gap sub">從銀幕到舞台，以及兩者之間。</span>'},
       hero_l1:{en:"Impressionism in expression,",zh:"表達近於印象，"},
-      hero_l2:{en:"progressive in form&nbsp;—",zh:"形式向前——"},
+      hero_l2:{en:"progressive in form&nbsp;—",zh:"形式前衛<span class=\"dash\">——</span>"},
       hero_l3:{en:"music that",zh:"讓音樂"},
       hero_pp:{en:"dissolves",zh:"消融"},
       hero_ff:{en:"edges.",zh:"邊界。"},
@@ -1336,7 +1469,11 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
       art1_role:{en:"Free improvisation with a contemporary dancer — prepared piano, live sampling of room and body sounds, and movement that shapes the sound in a closed loop. Mexico City.",zh:"與當代舞者的自由即興——預置鋼琴、即時取樣空間與身體的聲響，讓動作在閉環中塑造聲音。墨西哥城。"},
       art2_title:{en:"山海 OceanMountain",zh:"山海 OceanMountain"},
       art2_role:{en:'Sound shaped by the hour.',zh:'隨時辰而變的聲音。'},
-      omtE_role:{en:'The hour, as sound.',zh:'時辰，化為聲音。'},omtS_role:{en:'風雨殿 — the weather, as architecture.',zh:'風雨殿——天氣，化為建築。'},omtM_role:{en:'The body, as a room.',zh:'以身為境。'},
+      omtE_role:{en:'<span class="nw">The hour,</span> <span class="nw">as sound.</span>',zh:'<span class="nw">時辰，</span><span class="nw">化為聲音。</span>'},omtS_role:{en:'風雨殿 — <span class="nw">the weather,</span> <span class="nw">as architecture.</span>',zh:'<span class="nw">風雨殿<span class="dash">——</span></span><span class="nw">天氣，</span><span class="nw">化為建築。</span>'},omtB_role:{en:'<span class="nw">The breath,</span> <span class="nw">as a clock.</span>',zh:'<span class="nw">呼吸，</span><span class="nw">化為時鐘。</span>'},
+      orm_live:{en:'Live',zh:'已開放'},
+      orm_breath:{en:'Still Air · 11.2026',zh:'Still Air · 11.2026'},
+      orm_beta:{en:'In progress',zh:'建造中'},
+      omtM_role:{en:'<span class="nw">The body,</span> <span class="nw">as a room.</span>',zh:'以身為境。'},
       idx_work:{en:'',zh:''},
       work1_role:{en:"Film score · composer & producer",zh:"電影配樂 · 作曲、製作"},
       work2_role:{en:"Feature composition with Eric Leo",zh:"與 Eric Leo 合作創作"},
@@ -1359,7 +1496,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
       lbl_stage:{en:"On Stage",zh:"現場演出"},
       up_k:{en:'Upcoming',zh:'近期演出'},up_none:{en:'Next dates to be announced.',zh:'日期即將公布。'},up_cta:{en:'For a show or a collaboration, write →',zh:'演出或合作邀約，歡迎來信 →'},
       idx_stage:{en:'',zh:''},
-      perf_more:{en:"Earlier · Education",zh:"往昔 · 學歷"},
+      perf_more:{en:"Earlier",zh:"往昔"},
       perf_less:{en:"Close",zh:"收起"},
       perf1:{en:"Carnegie Hall<small>Elite International Competition</small>",zh:"Carnegie Hall<small>Elite International Competition</small>"},
       perf2:{en:"Merkin Hall<small>Elite International Competition</small>",zh:"Merkin Hall<small>Elite International Competition</small>"},
@@ -1386,7 +1523,7 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
       lbl_mentor:{en:"Mentorship",zh:"師承"},
       lbl_contact:{en:"Contact",zh:"聯絡"},
       idx_contact:{en:'',zh:''},
-      contact_head:{en:'Open to <em>scoring</em> and <em>collaboration.</em>',zh:'開放<em>配樂</em>與<em>合作</em>。'},
+      contact_head:{en:'<span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span>',zh:'<span class="ln">開放<em>配樂</em></span><span class="ln">與<em>合作</em>。</span>'},
       link_email_k:{en:"Email",zh:"電子郵件"},
       link_sc_k:{en:"SoundCloud",zh:"SoundCloud"},
       link_bc_k:{en:"Bandcamp",zh:"Bandcamp"},
@@ -1410,14 +1547,23 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
         var k = el.getAttribute('data-i18n');
         if(I18N[k] && I18N[k][lang] !== undefined){ el.innerHTML = I18N[k][lang]; }
       });
-      setYear();
+      setYear(); segDots();
       var btn = document.getElementById('langToggle');
       btn.textContent = lang==='en' ? '繁' : 'EN';
       btn.setAttribute('aria-label', lang==='en' ? 'Switch to Traditional Chinese' : 'Switch to English');
     }
     
+    // Lines made of "A · B · C" break between the parts, never inside a short one.
+    function segDots(){
+      document.querySelectorAll('.wt-r,.row .title .role,.press-t>span,.perf .p .v small,.up-cta').forEach(function(el){
+        if(el.children.length) return; var t=el.textContent; if(t.indexOf(' · ')<0) return;
+        el.innerHTML=''; var parts=t.split(' · '); parts.forEach(function(part,i){ var sp=document.createElement('span'); sp.className='seg'; sp.textContent=part+(i<parts.length-1?' ·':''); el.appendChild(sp); if(i<parts.length-1) el.appendChild(document.createTextNode(' ')); });
+      });
+    }
+    // OMT windows only move while the section is on screen
+    (function(){var o=document.getElementById('omt');if(!o||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){o.classList.toggle('live',e[0].isIntersecting)},{rootMargin:'80px'}).observe(o);})();
     // Initial State: English
-    setYear();
+    setYear(); segDots();
     document.getElementById('langToggle').addEventListener('click', function(){ applyLang(lang==='en'?'zh':'en'); });
     // Album tracklist — expand / collapse
     (function(){
@@ -1587,5 +1733,6 @@ a.brand{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-
   els.forEach(function(e){ io.observe(e); });
 })();
 </script>
+<script type="module" src="home-sky.js?v=2"></script>
 </body>
 </html>
