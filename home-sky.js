@@ -82,7 +82,8 @@ function paint() {
   const omt = document.getElementById("omt");
   if (omt) {
     const ti = jieqiIndexOf(m.lambda), w = WET[ti], snow = ti >= 19 && ti <= 23;
-    omt.style.setProperty("--hour-a", (m.h * 15).toFixed(1) + "deg");
+    const sh = omt.querySelector(".orm-eng .shadow");        // the gnomon's shadow on the dial: noon toward you
+    if (sh) { const r = (m.h - 12) * Math.PI / 12; sh.setAttribute("x2", (60 + 33 * Math.sin(r)).toFixed(1)); sh.setAttribute("y2", (94 + 12.5 * Math.cos(r)).toFixed(1)); }
     omt.style.setProperty("--rain-o", (0.22 + 0.6 * w).toFixed(2));
     omt.style.setProperty("--rain-t", (snow ? 9 : 4.4 - 2.6 * w).toFixed(1) + "s");
     omt.style.setProperty("--rain-dx", (snow ? 10 : -4 - 14 * w).toFixed(0) + "px");
