@@ -1151,6 +1151,24 @@ section.block.other .row:hover .title>span:first-child{color:var(--dc);}
 #contact .links a .k{color:color-mix(in srgb,var(--rc) 70%,var(--haze));}
 #contact .links a .arr{color:var(--rc2);}
 #contact .links a{border-top-color:color-mix(in srgb,var(--rc) 18%,var(--line));}
+/* 13 · lift the ground: a lighter night, brighter quiet text, the rooms' light wider and stronger */
+:root{--ink:#121628;--ink-2:#161B30;--line:#2A2F4A;--line-2:#363B58;--haze:#B4B1CC;--faint:#8A87A6;}
+html{background:var(--ink);}
+body{background:radial-gradient(120% 50% at 50% 0%,rgba(124,107,179,.10),transparent 60%),radial-gradient(90% 40% at 50% 100%,rgba(63,168,156,.08),transparent 65%),var(--ink);background-attachment:scroll;}
+section.block#work{--light:rgba(124,107,179,.52);--light2:rgba(226,172,110,.26);}
+section.block#omt{--light:rgba(63,168,156,.50);--light2:rgba(110,124,232,.32);}
+section.block#stage{--light:rgba(226,172,110,.44);--light2:rgba(206,126,142,.30);}
+section.block.other{--light:rgba(206,126,142,.44);--light2:rgba(124,107,179,.30);}
+section.block#contact{--light:rgba(143,227,210,.34);--light2:rgba(232,212,122,.20);}
+section.block::before{opacity:.55;background:
+  radial-gradient(ellipse 75% 65% at var(--lx,30%) var(--ly,40%),var(--light) 0%,transparent 72%),
+  radial-gradient(ellipse 60% 52% at var(--lx2,80%) var(--ly2,80%),var(--light2,transparent) 0%,transparent 74%),
+  linear-gradient(180deg,color-mix(in srgb,var(--rc,#8FE3D2) 12%,transparent) 0%,transparent 45%);}
+section.block.lit::before{opacity:1;}
+section.block .seclabel .tx{opacity:.3;}
+section.block.lit .seclabel .tx{opacity:.58;}
+.row .title .role,.wt-r,.perf .v,.orm-r,.links a{color:var(--haze);}
+.perf .v,.wt-t,.orm-t{color:var(--mist);}
 </style>
 </head>
 <body>
