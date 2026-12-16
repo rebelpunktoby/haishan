@@ -1,0 +1,826 @@
+{
+ "pedal": {
+  "ins": [],
+  "outs": [
+   "pedalL",
+   "pedalR",
+   "pedalMono"
+  ],
+  "params": {
+   "p0_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p0_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p0_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p0_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p1_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p1_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p1_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p1_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p2_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p2_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p2_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "p2_d": {
+    "kind": "slew",
+    "init": 0.0
+   }
+  },
+  "voices": [
+   {
+    "id": "p0",
+    "level": 0.3,
+    "br": 8.5,
+    "src": "ped0"
+   },
+   {
+    "id": "p1",
+    "level": 0.18,
+    "br": 5.5,
+    "src": "ped1"
+   },
+   {
+    "id": "p2",
+    "level": 0.15,
+    "br": 3,
+    "src": "sun"
+   }
+  ]
+ },
+ "faces": {
+  "ins": [],
+  "outs": [
+   "facesL",
+   "facesR",
+   "facesMono"
+  ],
+  "params": {
+   "c00_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c00_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c00_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c00_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c01_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c01_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c01_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c01_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c02_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c02_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c02_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c02_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c10_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c10_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c10_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c10_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c11_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c11_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c11_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c11_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c12_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c12_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c12_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c12_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c20_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c20_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c20_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c20_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c21_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c21_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c21_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c21_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c22_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c22_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c22_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c22_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c30_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c30_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c30_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c30_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c31_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c31_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c31_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c31_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c32_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c32_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c32_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c32_d": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c33_L": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c33_B": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c33_E": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "c33_d": {
+    "kind": "slew",
+    "init": 0.0
+   }
+  },
+  "voices": [
+   {
+    "id": "c00",
+    "level": 0.054,
+    "br": 3.6,
+    "src": "col0_0"
+   },
+   {
+    "id": "c01",
+    "level": 0.045,
+    "br": 3.6,
+    "src": "col0_1"
+   },
+   {
+    "id": "c02",
+    "level": 0.036,
+    "br": 3.6,
+    "src": "col0_2"
+   },
+   {
+    "id": "c10",
+    "level": 0.054,
+    "br": 3.6,
+    "src": "col1_0"
+   },
+   {
+    "id": "c11",
+    "level": 0.045,
+    "br": 3.6,
+    "src": "col1_1"
+   },
+   {
+    "id": "c12",
+    "level": 0.036,
+    "br": 3.6,
+    "src": "col1_2"
+   },
+   {
+    "id": "c20",
+    "level": 0.054,
+    "br": 3.6,
+    "src": "col2_0"
+   },
+   {
+    "id": "c21",
+    "level": 0.045,
+    "br": 3.6,
+    "src": "col2_1"
+   },
+   {
+    "id": "c22",
+    "level": 0.036,
+    "br": 3.6,
+    "src": "col2_2"
+   },
+   {
+    "id": "c30",
+    "level": 0.054,
+    "br": 3.6,
+    "src": "col3_0"
+   },
+   {
+    "id": "c31",
+    "level": 0.045,
+    "br": 3.6,
+    "src": "col3_1"
+   },
+   {
+    "id": "c32",
+    "level": 0.036,
+    "br": 3.6,
+    "src": "col3_2"
+   },
+   {
+    "id": "c33",
+    "level": 0.05,
+    "br": 3.6,
+    "src": "col3_3"
+   }
+  ],
+  "seasons": [
+   {
+    "tri": "震",
+    "face": "E",
+    "bearing": 90,
+    "pan": -0.7,
+    "notes": [
+     329.63,
+     440,
+     587.33
+    ],
+    "name": "spring"
+   },
+   {
+    "tri": "巽",
+    "face": "SE",
+    "bearing": 135,
+    "pan": -0.35,
+    "notes": [
+     330,
+     495,
+     660
+    ],
+    "name": "summer"
+   },
+   {
+    "tri": "兌",
+    "face": "W",
+    "bearing": 270,
+    "pan": 0.7,
+    "notes": [
+     349.23,
+     440,
+     523.25
+    ],
+    "name": "autumn"
+   },
+   {
+    "tri": "乾",
+    "face": "NW",
+    "bearing": 315,
+    "pan": 0.5,
+    "notes": [
+     440,
+     550,
+     770
+    ],
+    "shimmer": 771,
+    "name": "winter"
+   }
+  ],
+  "quiet": [
+   {
+    "tri": "離",
+    "face": "S",
+    "role": "light: the sun warms one pedal chamber (the slow beat)"
+   },
+   {
+    "tri": "坤",
+    "face": "SW",
+    "role": "entrance: no voice"
+   },
+   {
+    "tri": "坎",
+    "face": "N",
+    "role": "water out; the sympathetic strings (in temple.room)"
+   },
+   {
+    "tri": "艮",
+    "face": "NE",
+    "role": "silence: no voice"
+   }
+  ]
+ },
+ "glass": {
+  "ins": [],
+  "outs": [
+   "glassL",
+   "glassR",
+   "bed"
+  ],
+  "params": {
+   "bed": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "g0_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g0_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g0_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g0_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g1_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g1_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g1_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g1_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g2_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g2_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g2_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g2_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g3_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g3_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g3_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g3_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g4_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g4_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g4_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g4_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g5_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g5_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g5_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g5_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g6_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g6_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g6_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g6_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g7_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g7_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g7_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g7_l": {
+    "kind": "set",
+    "init": 0
+   },
+   "g8_n": {
+    "kind": "set",
+    "init": 0
+   },
+   "g8_a": {
+    "kind": "set",
+    "init": 0
+   },
+   "g8_p": {
+    "kind": "set",
+    "init": 0
+   },
+   "g8_l": {
+    "kind": "set",
+    "init": 0
+   }
+  },
+  "bars": [
+   {
+    "partial": 6,
+    "f": 330
+   },
+   {
+    "partial": 8,
+    "f": 440
+   },
+   {
+    "partial": 9,
+    "f": 495
+   },
+   {
+    "partial": 10,
+    "f": 550
+   },
+   {
+    "partial": 11,
+    "f": 605
+   },
+   {
+    "partial": 12,
+    "f": 660
+   },
+   {
+    "partial": 13,
+    "f": 715
+   },
+   {
+    "partial": 14,
+    "f": 770
+   },
+   {
+    "partial": 16,
+    "f": 880
+   }
+  ]
+ },
+ "air": {
+  "ins": [],
+  "outs": [
+   "airL",
+   "airR"
+  ],
+  "params": {
+   "air": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "airf": {
+    "kind": "slew",
+    "init": 380.0
+   },
+   "airpan": {
+    "kind": "slew",
+    "init": 0.0
+   }
+  }
+ },
+ "room": {
+  "ins": [
+   "pedalL",
+   "pedalR",
+   "pedalMono",
+   "facesL",
+   "facesR",
+   "facesMono",
+   "glassL",
+   "glassR",
+   "bed",
+   "airL",
+   "airR"
+  ],
+  "outs": [
+   "roomL",
+   "roomR"
+  ],
+  "params": {
+   "seal": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "roomlp": {
+    "kind": "slew",
+    "init": 5200.0
+   },
+   "roomsh": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "verbg": {
+    "kind": "slew",
+    "init": 0.32
+   },
+   "shaftlp": {
+    "kind": "slew",
+    "init": 1100.0
+   },
+   "face0": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "face1": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "face2": {
+    "kind": "slew",
+    "init": 0.0
+   },
+   "face3": {
+    "kind": "slew",
+    "init": 0.0
+   }
+  },
+  "faceDist": [
+   5.1,
+   5.9849,
+   3.9,
+   3.0151
+  ],
+  "strings": [
+   [
+    110,
+    6
+   ],
+   [
+    165,
+    5.2
+   ],
+   [
+    220,
+    4.8
+   ],
+   [
+    275,
+    4.4
+   ],
+   [
+    330,
+    5.4
+   ],
+   [
+    440,
+    5
+   ],
+   [
+    495,
+    4.6
+   ],
+   [
+    550,
+    4.6
+   ],
+   [
+    660,
+    4.2
+   ],
+   [
+    770,
+    3.9
+   ],
+   [
+    880,
+    3.6
+   ],
+   [
+    587.33,
+    4.4,
+    0.6
+   ],
+   [
+    349.23,
+    5,
+    0.6
+   ],
+   [
+    523.25,
+    4.6,
+    0.6
+   ]
+  ]
+ },
+ "master": {
+  "ins": [
+   "roomL",
+   "roomR"
+  ],
+  "outs": [
+   "outL",
+   "outR"
+  ],
+  "params": {
+   "gain": {
+    "kind": "slew",
+    "init": 0.0
+   }
+  },
+  "makeup": 1.1164
+ },
+ "meter": {
+  "ins": [
+   "outL",
+   "outR"
+  ],
+  "outs": [
+   "lufsMomentary",
+   "lufsSinceStart",
+   "peakDb"
+  ],
+  "params": {
+   "reset": {
+    "kind": "set",
+    "init": 0
+   }
+  }
+ }
+}
