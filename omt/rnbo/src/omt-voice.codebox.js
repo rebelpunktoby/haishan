@@ -1,6 +1,7 @@
-// OMT instrument · starter voice v0.1 (RNBO codebox~)
+// OMT instrument · voice v0.2 (RNBO codebox~)
 // One instrument, two drivers: parameters follow omt/rnbo/CONTRACT.md.
-// Layers: bed (four world ladders) · line · strike (bell) · storm (Euclidean 16ths) · edge. Space comes after (site hall / your Max space).
+// Layers: bed (four world ladders, drifting and beating) · line (a contour on the pulse) · strike (a bell per world)
+// · storm (pitched grains on Euclidean 16ths) · edge (fold). `room` sets stereo width; the hall comes after the patch.
 
 @param({min: 0, max: 1}) energy = 0;
 @param({min: 0, max: 1}) follow = 0;
@@ -30,6 +31,7 @@
 @state sPan = 0;
 @state sStorm = 0;
 @state sEdge = 0.4;
+@state sRoom = 0.7;
 @state sPulse = 80;
 @state sRoot = 55;
 @state sW0 = 1;
@@ -38,59 +40,147 @@
 @state sW3 = 0;
 @state sLvl = 0;
 @state breathPh = 0;
-@state bph = 0;
+@state lf0 = 0;
+@state lf1 = 0.25;
+@state lf2 = 0.5;
+@state lf3 = 0.75;
+@state pumpS = 1;
+@state e8 = 0;
+@state eStep = 0;
+@state lpos = 5;
+@state mi = 0;
+@state m0 = 1;
+@state m1 = 1;
+@state m2 = -1;
+@state m3 = -2;
+@state lineHold = 0;
 @state lineF = 220;
 @state lineT = 220;
 @state lineEnv = 0;
 @state lineAmp = 0;
 @state lineDec = 0.9999;
+@state lineVel = 0.7;
 @state linePh = 0;
+@state linePan = 0;
 @state sixPh = 0;
 @state sixStep = 0;
-@state gateS = 1;
+@state gEnv = 0;
+@state gDec = 0.999;
+@state gS = 0;
+@state shPh = 0;
+@state nzH = 0;
+@state fcA = 800;
+@state fcB = 1200;
+@state sfA = 800;
+@state sfB = 1200;
 @state lowA = 0;
 @state bandA = 0;
 @state lowB = 0;
 @state bandB = 0;
 @state lastHit = 0;
+@state bv = 0;
+@state tE = 0;
+@state tD = 0.99;
+@state tLP = 0;
+@state tPan = 0;
+@state dcxL = 0;
+@state dcyL = 0;
+@state dcxR = 0;
+@state dcyR = 0;
+@state aF = 440;
+@state aK = 0.1;
+@state aPan = 0;
+@state aR1 = 1;
+@state aE1 = 0;
+@state aS1 = 0;
+@state aD1 = 0.999;
+@state aP1 = 0;
+@state aR2 = 2;
+@state aE2 = 0;
+@state aS2 = 0;
+@state aD2 = 0.999;
+@state aP2 = 0;
+@state aR3 = 3;
+@state aE3 = 0;
+@state aS3 = 0;
+@state aD3 = 0.999;
+@state aP3 = 0;
+@state aR4 = 4;
+@state aE4 = 0;
+@state aS4 = 0;
+@state aD4 = 0.999;
+@state aP4 = 0;
 @state bF = 440;
-@state bE1 = 0;
-@state bE2 = 0;
-@state bE3 = 0;
-@state bS1 = 0;
-@state bS2 = 0;
-@state bS3 = 0;
-@state bD1 = 0.999;
-@state bD2 = 0.999;
-@state bD3 = 0.999;
-@state bP1 = 0;
-@state bP2 = 0;
-@state bP3 = 0;
+@state bK = 0.1;
 @state bPan = 0;
-@state ph0_0 = 0.0;
-@state ph0_1 = 0.3;
-@state ph0_2 = 0.6;
-@state ph0_3 = 0.9;
-@state ph0_4 = 0.2;
-@state ph0_5 = 0.5;
-@state ph1_0 = 0.7;
-@state ph1_1 = 0.0;
-@state ph1_2 = 0.3;
-@state ph1_3 = 0.6;
-@state ph1_4 = 0.9;
-@state ph1_5 = 0.2;
-@state ph2_0 = 0.4;
-@state ph2_1 = 0.7;
-@state ph2_2 = 0.0;
-@state ph2_3 = 0.3;
-@state ph2_4 = 0.6;
-@state ph2_5 = 0.9;
-@state ph3_0 = 0.1;
-@state ph3_1 = 0.4;
-@state ph3_2 = 0.7;
-@state ph3_3 = 0.0;
-@state ph3_4 = 0.3;
-@state ph3_5 = 0.6;
+@state bR1 = 1;
+@state bE1 = 0;
+@state bS1 = 0;
+@state bD1 = 0.999;
+@state bP1 = 0;
+@state bR2 = 2;
+@state bE2 = 0;
+@state bS2 = 0;
+@state bD2 = 0.999;
+@state bP2 = 0;
+@state bR3 = 3;
+@state bE3 = 0;
+@state bS3 = 0;
+@state bD3 = 0.999;
+@state bP3 = 0;
+@state bR4 = 4;
+@state bE4 = 0;
+@state bS4 = 0;
+@state bD4 = 0.999;
+@state bP4 = 0;
+@state pl0_0 = 0.0;
+@state pl0_1 = 0.3;
+@state pl0_2 = 0.6;
+@state pl0_3 = 0.9;
+@state pl0_4 = 0.2;
+@state pl0_5 = 0.5;
+@state pl1_0 = 0.7;
+@state pl1_1 = 0.0;
+@state pl1_2 = 0.3;
+@state pl1_3 = 0.6;
+@state pl1_4 = 0.9;
+@state pl1_5 = 0.2;
+@state pl2_0 = 0.4;
+@state pl2_1 = 0.7;
+@state pl2_2 = 0.0;
+@state pl2_3 = 0.3;
+@state pl2_4 = 0.6;
+@state pl2_5 = 0.9;
+@state pl3_0 = 0.1;
+@state pl3_1 = 0.4;
+@state pl3_2 = 0.7;
+@state pl3_3 = 0.0;
+@state pl3_4 = 0.3;
+@state pl3_5 = 0.6;
+@state pr0_0 = 0.4;
+@state pr0_1 = 0.1;
+@state pr0_2 = 0.8;
+@state pr0_3 = 0.5;
+@state pr0_4 = 0.2;
+@state pr0_5 = 0.9;
+@state pr1_0 = 0.7;
+@state pr1_1 = 0.4;
+@state pr1_2 = 0.1;
+@state pr1_3 = 0.8;
+@state pr1_4 = 0.5;
+@state pr1_5 = 0.2;
+@state pr2_0 = 0.0;
+@state pr2_1 = 0.7;
+@state pr2_2 = 0.4;
+@state pr2_3 = 0.1;
+@state pr2_4 = 0.8;
+@state pr2_5 = 0.5;
+@state pr3_0 = 0.3;
+@state pr3_1 = 0.0;
+@state pr3_2 = 0.7;
+@state pr3_3 = 0.4;
+@state pr3_4 = 0.1;
+@state pr3_5 = 0.8;
 
 let sr = samplerate();
 let TAU = 6.283185307179586;
@@ -115,7 +205,7 @@ let pHit = hit;
 let pHitAmt = hitamt;
 let kF = 1 - exp(-1 / (0.03 * sr));   // 30 ms: follows the body
 let kS = 1 - exp(-1 / (0.4 * sr));    // 400 ms: slow things (worlds, root, level)
-let kA = 1 - exp(-1 / (0.003 * sr));  // 3 ms: attacks without clicks
+let kG = 1 - exp(-1 / (0.006 * sr));  // 6 ms: gates and attacks without clicks
 sEn = sEn + (pEnergy - sEn) * kF;
 sFol = sFol + (pFollow - sFol) * kF;
 sForm = sForm + (pForm - sForm) * kS;
@@ -124,6 +214,7 @@ sH = sH + (pHeight - sH) * kS;
 sPan = sPan + (pPan - sPan) * kS;
 sStorm = sStorm + (pStorm - sStorm) * kF;
 sEdge = sEdge + (pEdge - sEdge) * kS;
+sRoom = sRoom + (pRoom - sRoom) * kS;
 sPulse = sPulse + (pPulse - sPulse) * kS;
 sRoot = sRoot + (pRoot - sRoot) * kS;
 sW0 = sW0 + (pW0 - sW0) * kS;
@@ -132,222 +223,412 @@ sW2 = sW2 + (pW2 - sW2) * kS;
 sW3 = sW3 + (pW3 - sW3) * kS;
 sLvl = sLvl + (pLevel - sLvl) * kS;
 
-// the strongest world leads the line, the strikes and the storm gate
+// the strongest world leads the line, the strikes and the storm
 let dw = 0; let dv = sW0;
 if (sW1 > dv) { dw = 1; dv = sW1; }
 if (sW2 > dv) { dw = 2; dv = sW2; }
 if (sW3 > dv) { dw = 3; dv = sW3; }
-
-// ---- 1 · bed: each world is a ladder of partials over the root; form and energy open the ladder, height tilts it bright ----
-let bedOpen = clamp(sForm * 1.2 + sEn * 0.5 + sStill * 0.25, 0, 1) * 6;   // stillness lets a few partials ring
-let bedLv = 0.2 + (0.75 * sFol + 0.25 * sForm) * 0.8;
-breathPh = breathPh + 0.1 / sr; if (breathPh >= 1) breathPh = breathPh - 1;
-let swell = 1 + sStill * 0.3 * sin(TAU * breathPh);   // stillness breathes
-let pe = clamp(sPan * 0.5 - 0.3, -1, 1); let po = clamp(sPan * 0.5 + 0.3, -1, 1); let pc = sPan * 0.3;
-let geL = sqrt(0.5 * (1 - pe)); let geR = sqrt(0.5 * (1 + pe));
-let goL = sqrt(0.5 * (1 - po)); let goR = sqrt(0.5 * (1 + po));
-let gcL = sqrt(0.5 * (1 - pc)); let gcR = sqrt(0.5 * (1 + pc));
-let bedL = 0; let bedR = 0; let ny = sr * 0.45;
-// world 土
-ph0_0 = ph0_0 + sRoot * 1 / sr; if (ph0_0 >= 1) ph0_0 = ph0_0 - 1;
-if (sRoot * 1 < ny) { let x = sin(TAU * ph0_0) * sW0 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.0);
-  bedL = bedL + x * gcL; bedR = bedR + x * gcR; }
-ph0_1 = ph0_1 + sRoot * 2 / sr; if (ph0_1 >= 1) ph0_1 = ph0_1 - 1;
-if (sRoot * 2 < ny) { let x = sin(TAU * ph0_1) * sW0 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.28);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph0_2 = ph0_2 + sRoot * 3 / sr; if (ph0_2 >= 1) ph0_2 = ph0_2 - 1;
-if (sRoot * 3 < ny) { let x = sin(TAU * ph0_2) * sW0 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.56);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph0_3 = ph0_3 + sRoot * 4 / sr; if (ph0_3 >= 1) ph0_3 = ph0_3 - 1;
-if (sRoot * 4 < ny) { let x = sin(TAU * ph0_3) * sW0 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.84);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph0_4 = ph0_4 + sRoot * 6 / sr; if (ph0_4 >= 1) ph0_4 = ph0_4 - 1;
-if (sRoot * 6 < ny) { let x = sin(TAU * ph0_4) * sW0 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.12);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph0_5 = ph0_5 + sRoot * 5 / sr; if (ph0_5 >= 1) ph0_5 = ph0_5 - 1;
-if (sRoot * 5 < ny) { let x = sin(TAU * ph0_5) * sW0 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.4);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-// world 水
-ph1_0 = ph1_0 + sRoot * 2 / sr; if (ph1_0 >= 1) ph1_0 = ph1_0 - 1;
-if (sRoot * 2 < ny) { let x = sin(TAU * ph1_0) * sW1 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.0);
-  bedL = bedL + x * gcL; bedR = bedR + x * gcR; }
-ph1_1 = ph1_1 + sRoot * 3 / sr; if (ph1_1 >= 1) ph1_1 = ph1_1 - 1;
-if (sRoot * 3 < ny) { let x = sin(TAU * ph1_1) * sW1 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.28);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph1_2 = ph1_2 + sRoot * 4 / sr; if (ph1_2 >= 1) ph1_2 = ph1_2 - 1;
-if (sRoot * 4 < ny) { let x = sin(TAU * ph1_2) * sW1 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.56);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph1_3 = ph1_3 + sRoot * 6 / sr; if (ph1_3 >= 1) ph1_3 = ph1_3 - 1;
-if (sRoot * 6 < ny) { let x = sin(TAU * ph1_3) * sW1 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.84);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph1_4 = ph1_4 + sRoot * 5 / sr; if (ph1_4 >= 1) ph1_4 = ph1_4 - 1;
-if (sRoot * 5 < ny) { let x = sin(TAU * ph1_4) * sW1 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.12);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph1_5 = ph1_5 + sRoot * 10 / sr; if (ph1_5 >= 1) ph1_5 = ph1_5 - 1;
-if (sRoot * 10 < ny) { let x = sin(TAU * ph1_5) * sW1 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.4);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-// world 火
-ph2_0 = ph2_0 + sRoot * 4 / sr; if (ph2_0 >= 1) ph2_0 = ph2_0 - 1;
-if (sRoot * 4 < ny) { let x = sin(TAU * ph2_0) * sW2 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.0);
-  bedL = bedL + x * gcL; bedR = bedR + x * gcR; }
-ph2_1 = ph2_1 + sRoot * 6 / sr; if (ph2_1 >= 1) ph2_1 = ph2_1 - 1;
-if (sRoot * 6 < ny) { let x = sin(TAU * ph2_1) * sW2 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.28);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph2_2 = ph2_2 + sRoot * 7 / sr; if (ph2_2 >= 1) ph2_2 = ph2_2 - 1;
-if (sRoot * 7 < ny) { let x = sin(TAU * ph2_2) * sW2 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.56);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph2_3 = ph2_3 + sRoot * 9 / sr; if (ph2_3 >= 1) ph2_3 = ph2_3 - 1;
-if (sRoot * 9 < ny) { let x = sin(TAU * ph2_3) * sW2 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.84);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph2_4 = ph2_4 + sRoot * 11 / sr; if (ph2_4 >= 1) ph2_4 = ph2_4 - 1;
-if (sRoot * 11 < ny) { let x = sin(TAU * ph2_4) * sW2 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.12);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph2_5 = ph2_5 + sRoot * 13 / sr; if (ph2_5 >= 1) ph2_5 = ph2_5 - 1;
-if (sRoot * 13 < ny) { let x = sin(TAU * ph2_5) * sW2 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.4);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-// world 風
-ph3_0 = ph3_0 + sRoot * 16 / sr; if (ph3_0 >= 1) ph3_0 = ph3_0 - 1;
-if (sRoot * 16 < ny) { let x = sin(TAU * ph3_0) * sW3 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.0);
-  bedL = bedL + x * gcL; bedR = bedR + x * gcR; }
-ph3_1 = ph3_1 + sRoot * 24 / sr; if (ph3_1 >= 1) ph3_1 = ph3_1 - 1;
-if (sRoot * 24 < ny) { let x = sin(TAU * ph3_1) * sW3 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.28);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph3_2 = ph3_2 + sRoot * 32 / sr; if (ph3_2 >= 1) ph3_2 = ph3_2 - 1;
-if (sRoot * 32 < ny) { let x = sin(TAU * ph3_2) * sW3 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.56);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph3_3 = ph3_3 + sRoot * 40 / sr; if (ph3_3 >= 1) ph3_3 = ph3_3 - 1;
-if (sRoot * 40 < ny) { let x = sin(TAU * ph3_3) * sW3 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 0.84);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-ph3_4 = ph3_4 + sRoot * 28 / sr; if (ph3_4 >= 1) ph3_4 = ph3_4 - 1;
-if (sRoot * 28 < ny) { let x = sin(TAU * ph3_4) * sW3 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.12);
-  bedL = bedL + x * geL; bedR = bedR + x * geR; }
-ph3_5 = ph3_5 + sRoot * 36 / sr; if (ph3_5 >= 1) ph3_5 = ph3_5 - 1;
-if (sRoot * 36 < ny) { let x = sin(TAU * ph3_5) * sW3 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * max(0, 1 + (sH - 0.5) * 1.4);
-  bedL = bedL + x * goL; bedR = bedR + x * goR; }
-let bedG = bedLv * swell * 0.075;
-bedL = bedL * bedG; bedR = bedR * bedG;
-
-// ---- 2 · line: one voice stepping on the pulse; how often depends on follow, which note on height ----
 let beatSec = 60 / max(4, sPulse);
-bph = bph + 1 / (beatSec * sr);
-if (bph >= 1) {
-  bph = bph - 1;
+let ny = sr * 0.45;
+
+// ---- 1 · bed: each world is a ladder of partials over the root. Every partial drifts a few cents on its own slow wave,
+//      and beats against its twin in the other ear (wider with `room`). Form and energy open the ladder, height moves the
+//      brightness, stillness lets the partials breathe in turn. At high energy the bed leans on the eighth notes. ----
+lf0 = lf0 + 0.071 / sr; if (lf0 >= 1) lf0 = lf0 - 1; let lv0 = sin(TAU * lf0);
+lf1 = lf1 + 0.113 / sr; if (lf1 >= 1) lf1 = lf1 - 1; let lv1 = sin(TAU * lf1);
+lf2 = lf2 + 0.167 / sr; if (lf2 >= 1) lf2 = lf2 - 1; let lv2 = sin(TAU * lf2);
+lf3 = lf3 + 0.229 / sr; if (lf3 >= 1) lf3 = lf3 - 1; let lv3 = sin(TAU * lf3);
+breathPh = breathPh + 0.1 / sr; if (breathPh >= 1) breathPh = breathPh - 1;
+let br0 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.0));
+let br1 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.11));
+let br2 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.22));
+let br3 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.33));
+let br4 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.44));
+let br5 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.55));
+let bedOpen = clamp(sForm * 1.2 + sEn * 0.5 + sStill * 0.4, 0, 1) * 6;
+let bedLv = 0.14 + (0.75 * sFol + 0.25 * sForm) * 0.86;
+let wide = 0.25 + sRoom;
+let bpL = sqrt(1 - sPan * 0.45); let bpR = sqrt(1 + sPan * 0.45);
+let bedL = 0; let bedR = 0;
+// world 土
+if (sW0 > 0.0005) {
+  let f0_0 = sRoot * 1 * (1 + -0.0014 * lv0);
+  pl0_0 = pl0_0 + (f0_0 - 0.0125 * wide) / sr; if (pl0_0 >= 1) pl0_0 = pl0_0 - 1;
+  pr0_0 = pr0_0 + (f0_0 + 0.0125 * wide) / sr; if (pr0_0 >= 1) pr0_0 = pr0_0 - 1;
+  if (f0_0 < ny) {
+    let g0_0 = sW0 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv1);
+    bedL = bedL + sin(TAU * pl0_0) * g0_0; bedR = bedR + sin(TAU * pr0_0) * g0_0;
+  }
+  let f0_1 = sRoot * 2 * (1 + 0.0014 * lv1);
+  pl0_1 = pl0_1 + (f0_1 - 0.26 * wide) / sr; if (pl0_1 >= 1) pl0_1 = pl0_1 - 1;
+  pr0_1 = pr0_1 + (f0_1 + 0.26 * wide) / sr; if (pr0_1 >= 1) pr0_1 = pr0_1 - 1;
+  if (f0_1 < ny) {
+    let g0_1 = sW0 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv2);
+    bedL = bedL + sin(TAU * pl0_1) * g0_1; bedR = bedR + sin(TAU * pr0_1) * g0_1;
+  }
+  let f0_2 = sRoot * 3 * (1 + -0.0014 * lv2);
+  pl0_2 = pl0_2 + (f0_2 - 0.17 * wide) / sr; if (pl0_2 >= 1) pl0_2 = pl0_2 - 1;
+  pr0_2 = pr0_2 + (f0_2 + 0.17 * wide) / sr; if (pr0_2 >= 1) pr0_2 = pr0_2 - 1;
+  if (f0_2 < ny) {
+    let g0_2 = sW0 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv3);
+    bedL = bedL + sin(TAU * pl0_2) * g0_2; bedR = bedR + sin(TAU * pr0_2) * g0_2;
+  }
+  let f0_3 = sRoot * 4 * (1 + 0.0014 * lv3);
+  pl0_3 = pl0_3 + (f0_3 - 0.08 * wide) / sr; if (pl0_3 >= 1) pl0_3 = pl0_3 - 1;
+  pr0_3 = pr0_3 + (f0_3 + 0.08 * wide) / sr; if (pr0_3 >= 1) pr0_3 = pr0_3 - 1;
+  if (f0_3 < ny) {
+    let g0_3 = sW0 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv0);
+    bedL = bedL + sin(TAU * pl0_3) * g0_3; bedR = bedR + sin(TAU * pr0_3) * g0_3;
+  }
+  let f0_4 = sRoot * 6 * (1 + -0.0014 * lv0);
+  pl0_4 = pl0_4 + (f0_4 - 0.305 * wide) / sr; if (pl0_4 >= 1) pl0_4 = pl0_4 - 1;
+  pr0_4 = pr0_4 + (f0_4 + 0.305 * wide) / sr; if (pr0_4 >= 1) pr0_4 = pr0_4 - 1;
+  if (f0_4 < ny) {
+    let g0_4 = sW0 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv1);
+    bedL = bedL + sin(TAU * pl0_4) * g0_4; bedR = bedR + sin(TAU * pr0_4) * g0_4;
+  }
+  let f0_5 = sRoot * 5 * (1 + 0.0014 * lv1);
+  pl0_5 = pl0_5 + (f0_5 - 0.215 * wide) / sr; if (pl0_5 >= 1) pl0_5 = pl0_5 - 1;
+  pr0_5 = pr0_5 + (f0_5 + 0.215 * wide) / sr; if (pr0_5 >= 1) pr0_5 = pr0_5 - 1;
+  if (f0_5 < ny) {
+    let g0_5 = sW0 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv2);
+    bedL = bedL + sin(TAU * pl0_5) * g0_5; bedR = bedR + sin(TAU * pr0_5) * g0_5;
+  }
+}
+// world 水
+if (sW1 > 0.0005) {
+  let f1_0 = sRoot * 2 * (1 + 0.0014 * lv1);
+  pl1_0 = pl1_0 + (f1_0 - 0.17 * wide) / sr; if (pl1_0 >= 1) pl1_0 = pl1_0 - 1;
+  pr1_0 = pr1_0 + (f1_0 + 0.17 * wide) / sr; if (pr1_0 >= 1) pr1_0 = pr1_0 - 1;
+  if (f1_0 < ny) {
+    let g1_0 = sW1 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv3);
+    bedL = bedL + sin(TAU * pl1_0) * g1_0; bedR = bedR + sin(TAU * pr1_0) * g1_0;
+  }
+  let f1_1 = sRoot * 3 * (1 + -0.0014 * lv2);
+  pl1_1 = pl1_1 + (f1_1 - 0.08 * wide) / sr; if (pl1_1 >= 1) pl1_1 = pl1_1 - 1;
+  pr1_1 = pr1_1 + (f1_1 + 0.08 * wide) / sr; if (pr1_1 >= 1) pr1_1 = pr1_1 - 1;
+  if (f1_1 < ny) {
+    let g1_1 = sW1 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv0);
+    bedL = bedL + sin(TAU * pl1_1) * g1_1; bedR = bedR + sin(TAU * pr1_1) * g1_1;
+  }
+  let f1_2 = sRoot * 4 * (1 + 0.0014 * lv3);
+  pl1_2 = pl1_2 + (f1_2 - 0.305 * wide) / sr; if (pl1_2 >= 1) pl1_2 = pl1_2 - 1;
+  pr1_2 = pr1_2 + (f1_2 + 0.305 * wide) / sr; if (pr1_2 >= 1) pr1_2 = pr1_2 - 1;
+  if (f1_2 < ny) {
+    let g1_2 = sW1 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv1);
+    bedL = bedL + sin(TAU * pl1_2) * g1_2; bedR = bedR + sin(TAU * pr1_2) * g1_2;
+  }
+  let f1_3 = sRoot * 6 * (1 + -0.0014 * lv0);
+  pl1_3 = pl1_3 + (f1_3 - 0.215 * wide) / sr; if (pl1_3 >= 1) pl1_3 = pl1_3 - 1;
+  pr1_3 = pr1_3 + (f1_3 + 0.215 * wide) / sr; if (pr1_3 >= 1) pr1_3 = pr1_3 - 1;
+  if (f1_3 < ny) {
+    let g1_3 = sW1 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv2);
+    bedL = bedL + sin(TAU * pl1_3) * g1_3; bedR = bedR + sin(TAU * pr1_3) * g1_3;
+  }
+  let f1_4 = sRoot * 5 * (1 + 0.0014 * lv1);
+  pl1_4 = pl1_4 + (f1_4 - 0.125 * wide) / sr; if (pl1_4 >= 1) pl1_4 = pl1_4 - 1;
+  pr1_4 = pr1_4 + (f1_4 + 0.125 * wide) / sr; if (pr1_4 >= 1) pr1_4 = pr1_4 - 1;
+  if (f1_4 < ny) {
+    let g1_4 = sW1 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv3);
+    bedL = bedL + sin(TAU * pl1_4) * g1_4; bedR = bedR + sin(TAU * pr1_4) * g1_4;
+  }
+  let f1_5 = sRoot * 10 * (1 + -0.0014 * lv2);
+  pl1_5 = pl1_5 + (f1_5 - 0.035 * wide) / sr; if (pl1_5 >= 1) pl1_5 = pl1_5 - 1;
+  pr1_5 = pr1_5 + (f1_5 + 0.035 * wide) / sr; if (pr1_5 >= 1) pr1_5 = pr1_5 - 1;
+  if (f1_5 < ny) {
+    let g1_5 = sW1 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv0);
+    bedL = bedL + sin(TAU * pl1_5) * g1_5; bedR = bedR + sin(TAU * pr1_5) * g1_5;
+  }
+}
+// world 火
+if (sW2 > 0.0005) {
+  let f2_0 = sRoot * 4.0072 * (1 + -0.0014 * lv2);
+  pl2_0 = pl2_0 + (f2_0 - 0.61 * wide) / sr; if (pl2_0 >= 1) pl2_0 = pl2_0 - 1;
+  pr2_0 = pr2_0 + (f2_0 + 0.61 * wide) / sr; if (pr2_0 >= 1) pr2_0 = pr2_0 - 1;
+  if (f2_0 < ny) {
+    let g2_0 = sW2 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv1);
+    bedL = bedL + sin(TAU * pl2_0) * g2_0; bedR = bedR + sin(TAU * pr2_0) * g2_0;
+  }
+  let f2_1 = sRoot * 6.0161999999999995 * (1 + 0.0014 * lv3);
+  pl2_1 = pl2_1 + (f2_1 - 0.43 * wide) / sr; if (pl2_1 >= 1) pl2_1 = pl2_1 - 1;
+  pr2_1 = pr2_1 + (f2_1 + 0.43 * wide) / sr; if (pr2_1 >= 1) pr2_1 = pr2_1 - 1;
+  if (f2_1 < ny) {
+    let g2_1 = sW2 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv2);
+    bedL = bedL + sin(TAU * pl2_1) * g2_1; bedR = bedR + sin(TAU * pr2_1) * g2_1;
+  }
+  let f2_2 = sRoot * 7.02205 * (1 + -0.0014 * lv0);
+  pl2_2 = pl2_2 + (f2_2 - 0.25 * wide) / sr; if (pl2_2 >= 1) pl2_2 = pl2_2 - 1;
+  pr2_2 = pr2_2 + (f2_2 + 0.25 * wide) / sr; if (pr2_2 >= 1) pr2_2 = pr2_2 - 1;
+  if (f2_2 < ny) {
+    let g2_2 = sW2 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv3);
+    bedL = bedL + sin(TAU * pl2_2) * g2_2; bedR = bedR + sin(TAU * pr2_2) * g2_2;
+  }
+  let f2_3 = sRoot * 9.03645 * (1 + 0.0014 * lv1);
+  pl2_3 = pl2_3 + (f2_3 - 0.07 * wide) / sr; if (pl2_3 >= 1) pl2_3 = pl2_3 - 1;
+  pr2_3 = pr2_3 + (f2_3 + 0.07 * wide) / sr; if (pr2_3 >= 1) pr2_3 = pr2_3 - 1;
+  if (f2_3 < ny) {
+    let g2_3 = sW2 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv0);
+    bedL = bedL + sin(TAU * pl2_3) * g2_3; bedR = bedR + sin(TAU * pr2_3) * g2_3;
+  }
+  let f2_4 = sRoot * 11.05445 * (1 + -0.0014 * lv2);
+  pl2_4 = pl2_4 + (f2_4 - 0.52 * wide) / sr; if (pl2_4 >= 1) pl2_4 = pl2_4 - 1;
+  pr2_4 = pr2_4 + (f2_4 + 0.52 * wide) / sr; if (pr2_4 >= 1) pr2_4 = pr2_4 - 1;
+  if (f2_4 < ny) {
+    let g2_4 = sW2 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv1);
+    bedL = bedL + sin(TAU * pl2_4) * g2_4; bedR = bedR + sin(TAU * pr2_4) * g2_4;
+  }
+  let f2_5 = sRoot * 13.076049999999999 * (1 + 0.0014 * lv3);
+  pl2_5 = pl2_5 + (f2_5 - 0.34 * wide) / sr; if (pl2_5 >= 1) pl2_5 = pl2_5 - 1;
+  pr2_5 = pr2_5 + (f2_5 + 0.34 * wide) / sr; if (pr2_5 >= 1) pr2_5 = pr2_5 - 1;
+  if (f2_5 < ny) {
+    let g2_5 = sW2 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv2);
+    bedL = bedL + sin(TAU * pl2_5) * g2_5; bedR = bedR + sin(TAU * pr2_5) * g2_5;
+  }
+}
+// world 風
+if (sW3 > 0.0005) {
+  let f3_0 = sRoot * 16 * (1 + 0.0014 * lv3);
+  pl3_0 = pl3_0 + (f3_0 - 0.125 * wide) / sr; if (pl3_0 >= 1) pl3_0 = pl3_0 - 1;
+  pr3_0 = pr3_0 + (f3_0 + 0.125 * wide) / sr; if (pr3_0 >= 1) pr3_0 = pr3_0 - 1;
+  if (f3_0 < ny) {
+    let g3_0 = sW3 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv3);
+    bedL = bedL + sin(TAU * pl3_0) * g3_0; bedR = bedR + sin(TAU * pr3_0) * g3_0;
+  }
+  let f3_1 = sRoot * 24 * (1 + -0.0014 * lv0);
+  pl3_1 = pl3_1 + (f3_1 - 0.035 * wide) / sr; if (pl3_1 >= 1) pl3_1 = pl3_1 - 1;
+  pr3_1 = pr3_1 + (f3_1 + 0.035 * wide) / sr; if (pr3_1 >= 1) pr3_1 = pr3_1 - 1;
+  if (f3_1 < ny) {
+    let g3_1 = sW3 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv0);
+    bedL = bedL + sin(TAU * pl3_1) * g3_1; bedR = bedR + sin(TAU * pr3_1) * g3_1;
+  }
+  let f3_2 = sRoot * 32 * (1 + 0.0014 * lv1);
+  pl3_2 = pl3_2 + (f3_2 - 0.26 * wide) / sr; if (pl3_2 >= 1) pl3_2 = pl3_2 - 1;
+  pr3_2 = pr3_2 + (f3_2 + 0.26 * wide) / sr; if (pr3_2 >= 1) pr3_2 = pr3_2 - 1;
+  if (f3_2 < ny) {
+    let g3_2 = sW3 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv1);
+    bedL = bedL + sin(TAU * pl3_2) * g3_2; bedR = bedR + sin(TAU * pr3_2) * g3_2;
+  }
+  let f3_3 = sRoot * 40 * (1 + -0.0014 * lv2);
+  pl3_3 = pl3_3 + (f3_3 - 0.17 * wide) / sr; if (pl3_3 >= 1) pl3_3 = pl3_3 - 1;
+  pr3_3 = pr3_3 + (f3_3 + 0.17 * wide) / sr; if (pr3_3 >= 1) pr3_3 = pr3_3 - 1;
+  if (f3_3 < ny) {
+    let g3_3 = sW3 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv2);
+    bedL = bedL + sin(TAU * pl3_3) * g3_3; bedR = bedR + sin(TAU * pr3_3) * g3_3;
+  }
+  let f3_4 = sRoot * 28 * (1 + 0.0014 * lv3);
+  pl3_4 = pl3_4 + (f3_4 - 0.08 * wide) / sr; if (pl3_4 >= 1) pl3_4 = pl3_4 - 1;
+  pr3_4 = pr3_4 + (f3_4 + 0.08 * wide) / sr; if (pr3_4 >= 1) pr3_4 = pr3_4 - 1;
+  if (f3_4 < ny) {
+    let g3_4 = sW3 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv3);
+    bedL = bedL + sin(TAU * pl3_4) * g3_4; bedR = bedR + sin(TAU * pr3_4) * g3_4;
+  }
+  let f3_5 = sRoot * 36 * (1 + -0.0014 * lv0);
+  pl3_5 = pl3_5 + (f3_5 - 0.305 * wide) / sr; if (pl3_5 >= 1) pl3_5 = pl3_5 - 1;
+  pr3_5 = pr3_5 + (f3_5 + 0.305 * wide) / sr; if (pr3_5 >= 1) pr3_5 = pr3_5 - 1;
+  if (f3_5 < ny) {
+    let g3_5 = sW3 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv0);
+    bedL = bedL + sin(TAU * pl3_5) * g3_5; bedR = bedR + sin(TAU * pr3_5) * g3_5;
+  }
+}
+let ph8 = e8;   // eighth-note phase (advanced in the line section, one sample behind: inaudible)
+let pumpD = clamp((sEn - 0.45) * 1.1, 0, 0.5);
+pumpS = pumpS + ((1 - pumpD * ph8) - pumpS) * kG;
+let bedG = bedLv * pumpS * 0.07;
+bedL = bedL * bedG * bpL; bedR = bedR * bedG * bpR;
+
+// ---- 2 · line: one voice on the eighth-note grid. It moves by steps more than leaps, repeats its own four-step shape,
+//      leans toward the register that height points at, and sometimes holds a note. Follow sets how often it speaks. ----
+e8 = e8 + 2 / (beatSec * sr);
+if (e8 >= 1) {
+  e8 = e8 - 1; eStep = (eStep + 1) % 8;
+  if (lineHold > 0) lineHold = lineHold - 1;
   seed = (seed * 16807) % 2147483647; let r1 = seed / 2147483647;
   seed = (seed * 16807) % 2147483647; let r2 = seed / 2147483647;
-  if (sEn > 0.03 && r1 < 0.15 + sFol * 0.8) {
-    let li = floor(clamp(sH * 4 + r2 * 2, 0, 5));
-    let lh = 1;
-    if (dw == 0) {
-      if (li == 0) lh = 1;
-      if (li == 1) lh = 2;
-      if (li == 2) lh = 3;
-      if (li == 3) lh = 4;
-      if (li == 4) lh = 6;
-      if (li == 5) lh = 5;
-    } else if (dw == 1) {
-      if (li == 0) lh = 2;
-      if (li == 1) lh = 3;
-      if (li == 2) lh = 4;
-      if (li == 3) lh = 6;
-      if (li == 4) lh = 5;
-      if (li == 5) lh = 10;
-    } else if (dw == 2) {
-      if (li == 0) lh = 4;
-      if (li == 1) lh = 6;
-      if (li == 2) lh = 7;
-      if (li == 3) lh = 9;
-      if (li == 4) lh = 11;
-      if (li == 5) lh = 13;
-    } else if (dw == 3) {
-      if (li == 0) lh = 16;
-      if (li == 1) lh = 24;
-      if (li == 2) lh = 32;
-      if (li == 3) lh = 40;
-      if (li == 4) lh = 28;
-      if (li == 5) lh = 36;
-    }
-    let f = sRoot * lh * 2;
-    if (f < 180) f = f * 2; if (f < 180) f = f * 2; if (f < 180) f = f * 2;
-    if (f > 1400) f = f * 0.5; if (f > 1400) f = f * 0.5; if (f > 1400) f = f * 0.5;
-    lineT = f; lineEnv = 1; lineDec = exp(-1 / (beatSec * 1.5 * sr));
-  }
-}
-lineF = lineF + (lineT - lineF) * kF;   // glide
-lineEnv = lineEnv * lineDec;
-lineAmp = lineAmp + (lineEnv - lineAmp) * kF;
-linePh = linePh + lineF / sr; if (linePh >= 1) linePh = linePh - 1;
-let lx = (sin(TAU * linePh) + 0.15 * sin(2 * TAU * linePh)) * lineAmp * 0.09 * (0.35 + 0.65 * clamp(sFol * 2.5, 0, 1)) * (1 - 0.4 * sStill);
-let lp = clamp(sPan * 0.6, -1, 1);
-let lineL = lx * sqrt(0.5 * (1 - lp)); let lineR = lx * sqrt(0.5 * (1 + lp));
-
-// ---- 3 · strike: every change of `hit` rings one bell, pitched from the leading world ----
-if (pHit != lastHit) {
-  lastHit = pHit;
   seed = (seed * 16807) % 2147483647; let r3 = seed / 2147483647;
   seed = (seed * 16807) % 2147483647; let r4 = seed / 2147483647;
-  let sh = 4; let dec = 5;
-  if (dw == 0) {
-    let si = floor(r3 * 3); dec = 5;
-    if (si == 0) sh = 4;
-    if (si == 1) sh = 6;
-    if (si == 2) sh = 8;
-  } else if (dw == 1) {
-    let si = floor(r3 * 4); dec = 5;
-    if (si == 0) sh = 10;
-    if (si == 1) sh = 12;
-    if (si == 2) sh = 15;
-    if (si == 3) sh = 18;
-  } else if (dw == 2) {
-    let si = floor(r3 * 4); dec = 3;
-    if (si == 0) sh = 14;
-    if (si == 1) sh = 18;
-    if (si == 2) sh = 22;
-    if (si == 3) sh = 26;
-  } else if (dw == 3) {
-    let si = floor(r3 * 2); dec = 7;
-    if (si == 0) sh = 32;
-    if (si == 1) sh = 48;
+  let onb = 1 - (eStep % 2);
+  let prob = onb * (0.18 + 0.7 * sFol) + (1 - onb) * clamp(sFol * 1.5 - 0.45, 0, 0.8);
+  if (sEn > 0.03 && lineHold < 1 && r1 < prob) {
+    let nd = 7;
+    if (dw == 1) nd = 6;
+    if (dw == 2) nd = 9;
+    if (dw == 3) nd = 7;
+    let top = nd * 2 - 1;
+    let dl = 0;
+    if (r2 < 0.55) {
+      if (mi == 0) dl = m0; if (mi == 1) dl = m1; if (mi == 2) dl = m2; if (mi == 3) dl = m3;
+    } else {
+      dl = 1; if (r3 > 0.42) dl = -1; if (r3 > 0.84) dl = 2; if (r3 > 0.92) dl = -2;
+      if (mi == 0) m0 = dl; if (mi == 1) m1 = dl; if (mi == 2) m2 = dl; if (mi == 3) m3 = dl;
+    }
+    mi = (mi + 1) % 4;
+    let tgt = sH * top;
+    if (lpos + dl > tgt + 4) dl = -abs(dl);
+    if (lpos + dl < tgt - 4) dl = abs(dl);
+    lpos = clamp(lpos + dl, 0, top);
+    let deg = lpos % nd; let oc = floor(lpos / nd);
+    let lr = 1;
+    if (dw == 0) {
+      if (deg == 1) lr = 1.125; if (deg == 2) lr = 1.25; if (deg == 3) lr = 1.375; if (deg == 4) lr = 1.5; if (deg == 5) lr = 1.625; if (deg == 6) lr = 1.75;
+    } else if (dw == 1) {
+      if (deg == 1) lr = 1.125; if (deg == 2) lr = 1.25; if (deg == 3) lr = 1.375; if (deg == 4) lr = 1.5; if (deg == 5) lr = 1.75;
+    } else if (dw == 2) {
+      if (deg == 1) lr = 1.0625; if (deg == 2) lr = 1.125; if (deg == 3) lr = 1.1875; if (deg == 4) lr = 1.375; if (deg == 5) lr = 1.5; if (deg == 6) lr = 1.625; if (deg == 7) lr = 1.75; if (deg == 8) lr = 1.875;
+    } else if (dw == 3) {
+      if (deg == 1) lr = 1.125; if (deg == 2) lr = 1.25; if (deg == 3) lr = 1.375; if (deg == 4) lr = 1.5; if (deg == 5) lr = 1.625; if (deg == 6) lr = 1.75;
+    }
+    let lb = sRoot * 4;
+    if (lb < 196) lb = lb * 2; if (lb < 196) lb = lb * 2; if (lb < 196) lb = lb * 2; if (lb < 196) lb = lb * 2;
+    if (lb > 392) lb = lb * 0.5; if (lb > 392) lb = lb * 0.5; if (lb > 392) lb = lb * 0.5; if (lb > 392) lb = lb * 0.5;
+    if (dw == 3) lb = lb * 2;
+    lineT = lb * lr * (1 + oc);
+    lineVel = 0.45 + 0.55 * sFol;
+    lineEnv = 1; lineDec = exp(-1 / (beatSec * 1.1 * sr));
+    if (r4 < 0.16 + 0.3 * (1 - sFol)) { lineDec = exp(-1 / (beatSec * 4 * sr)); lineHold = 3; }   // a held note: the line waits
+    linePan = clamp(sPan * 0.6 + (r3 - 0.5) * 0.3, -1, 1);
   }
-  let f = sRoot * sh;
-  if (f < 400) f = f * 2; if (f < 400) f = f * 2; if (f < 400) f = f * 2; if (f > 4000) f = f * 0.5;
-  bF = f;
-  let amp = 0.16 * clamp(pHitAmt, 0.25, 1);
-  bE1 = amp; bE2 = amp * 0.18; bE3 = amp * 0.06;
-  bD1 = exp(-1 / (dec * sr)); bD2 = exp(-1 / (dec / 2.003 * sr)); bD3 = exp(-1 / (dec / 3.01 * sr));
-  bPan = clamp(sPan * 0.7 + (r4 - 0.5) * 0.4, -1, 1);
 }
-bE1 = bE1 * bD1; bE2 = bE2 * bD2; bE3 = bE3 * bD3;
-bS1 = bS1 + (bE1 - bS1) * kA; bS2 = bS2 + (bE2 - bS2) * kA; bS3 = bS3 + (bE3 - bS3) * kA;
-bP1 = bP1 + bF / sr; if (bP1 >= 1) bP1 = bP1 - 1;
-bP2 = bP2 + bF * 2.003 / sr; if (bP2 >= 1) bP2 = bP2 - 1;
-bP3 = bP3 + bF * 3.01 / sr; if (bP3 >= 1) bP3 = bP3 - 1;
-let bx = sin(TAU * bP1) * bS1 + sin(TAU * bP2) * bS2 + sin(TAU * bP3) * bS3;
-let bellL = bx * sqrt(0.5 * (1 - bPan)); let bellR = bx * sqrt(0.5 * (1 + bPan));
+lineF = lineF + (lineT - lineF) * (1 - exp(-1 / (0.035 * sr)));   // glide
+lineEnv = lineEnv * lineDec;
+lineAmp = lineAmp + (lineEnv * lineVel - lineAmp) * kG;
+linePh = linePh + lineF / sr; if (linePh >= 1) linePh = linePh - 1;
+let lfm = (0.25 + 1.3 * sEn) * lineAmp;   // brighter when the body pushes
+let lx = sin(TAU * linePh + lfm * sin(2 * TAU * linePh)) * lineAmp * 0.1 * (0.35 + 0.65 * clamp(sFol * 2.5, 0, 1)) * (1 - 0.4 * sStill);
+let lineL = lx * sqrt(0.5 * (1 - linePan)); let lineR = lx * sqrt(0.5 * (1 + linePan));
 
-// ---- 4 · storm: resonant noise, chopped by an even (Euclidean) rhythm on sixteenths that thins as the storm grows ----
+// ---- 3 · strike: every change of `hit` rings one bell (two voices, so tails overlap). Each world has its own body:
+//      土 low and woody · 水 soft and round · 火 short and hard · 風 long and glassy. `hitamt` sets level and brightness. ----
+if (pHit != lastHit) {
+  lastHit = pHit;
+  seed = (seed * 16807) % 2147483647; let r5 = seed / 2147483647;
+  seed = (seed * 16807) % 2147483647; let r6 = seed / 2147483647;
+  let ha = clamp(pHitAmt, 0.2, 1); let hb = ha * ha;
+  let sh = 4; let fl = 110; let fh = 330; let att = 0.002; let thA = 0; let thL = 0.01;
+  let q1 = 1; let q2 = 2; let q3 = 3; let q4 = 4; let a2 = 0; let a3 = 0; let a4 = 0; let t1 = 1; let t2 = 1; let t3 = 1; let t4 = 1;
+  if (dw == 0) {
+    let si0 = floor(r5 * 3); if (si0 == 0) sh = 4; if (si0 == 1) sh = 6; if (si0 == 2) sh = 8;
+    fl = 110; fh = 330; att = 0.002; thA = 0.5; thL = 0.03;
+    q2 = 2.76; q3 = 5.4; q4 = 8.93; a2 = 0.45; a3 = 0.22; a4 = 0.1;
+    t1 = 1.1; t2 = 0.32; t3 = 0.14; t4 = 0.07;
+  } else if (dw == 1) {
+    let si1 = floor(r5 * 4); if (si1 == 0) sh = 10; if (si1 == 1) sh = 12; if (si1 == 2) sh = 15; if (si1 == 3) sh = 18;
+    fl = 300; fh = 900; att = 0.014; thA = 0; thL = 0.01;
+    q2 = 2.0; q3 = 3.01; q4 = 4.2; a2 = 0.22; a3 = 0.08; a4 = 0.03;
+    t1 = 3.6; t2 = 1.9; t3 = 1.0; t4 = 0.5;
+  } else if (dw == 2) {
+    let si2 = floor(r5 * 4); if (si2 == 0) sh = 14; if (si2 == 1) sh = 18; if (si2 == 2) sh = 22; if (si2 == 3) sh = 26;
+    fl = 500; fh = 1500; att = 0.001; thA = 0.35; thL = 0.008;
+    q2 = 2.41; q3 = 3.89; q4 = 5.63; a2 = 0.6; a3 = 0.42; a4 = 0.26;
+    t1 = 0.75; t2 = 0.45; t3 = 0.3; t4 = 0.2;
+  } else if (dw == 3) {
+    let si3 = floor(r5 * 2); if (si3 == 0) sh = 32; if (si3 == 1) sh = 48;
+    fl = 1000; fh = 3000; att = 0.004; thA = 0; thL = 0.01;
+    q2 = 2.32; q3 = 4.25; q4 = 6.63; a2 = 0.34; a3 = 0.2; a4 = 0.1;
+    t1 = 8.0; t2 = 5.0; t3 = 3.0; t4 = 1.8;
+  }
+  let bf = sRoot * sh;
+  if (bf < fl) bf = bf * 2; if (bf < fl) bf = bf * 2; if (bf < fl) bf = bf * 2; if (bf < fl) bf = bf * 2; if (bf < fl) bf = bf * 2; if (bf < fl) bf = bf * 2;
+  if (bf > fh) bf = bf * 0.5; if (bf > fh) bf = bf * 0.5; if (bf > fh) bf = bf * 0.5; if (bf > fh) bf = bf * 0.5; if (bf > fh) bf = bf * 0.5; if (bf > fh) bf = bf * 0.5;
+  let amp = 0.2 * ha;
+  let pn = clamp(sPan * 0.7 + (r6 - 0.5) * 0.5, -1, 1);
+  if (bv == 0) {
+    aF = bf; aK = 1 - exp(-1 / (att * sr)); aPan = pn;
+    aR1 = q1; aR2 = q2; aR3 = q3; aR4 = q4;
+    aE1 = amp; aE2 = amp * a2 * (0.4 + 0.6 * hb); aE3 = amp * a3 * hb; aE4 = amp * a4 * hb;
+    aD1 = exp(-1 / (t1 * sr)); aD2 = exp(-1 / (t2 * sr)); aD3 = exp(-1 / (t3 * sr)); aD4 = exp(-1 / (t4 * sr));
+  } else {
+    bF = bf; bK = 1 - exp(-1 / (att * sr)); bPan = pn;
+    bR1 = q1; bR2 = q2; bR3 = q3; bR4 = q4;
+    bE1 = amp; bE2 = amp * a2 * (0.4 + 0.6 * hb); bE3 = amp * a3 * hb; bE4 = amp * a4 * hb;
+    bD1 = exp(-1 / (t1 * sr)); bD2 = exp(-1 / (t2 * sr)); bD3 = exp(-1 / (t3 * sr)); bD4 = exp(-1 / (t4 * sr));
+  }
+  bv = 1 - bv;
+  tE = thA * amp * 2; tD = exp(-1 / (thL * sr)); tPan = pn;
+}
+let bellL = 0; let bellR = 0;
+let ax = 0;
+aE1 = aE1 * aD1; aS1 = aS1 + (aE1 - aS1) * aK; aP1 = aP1 + aF * aR1 / sr; if (aP1 >= 1) aP1 = aP1 - 1;
+if (aF * aR1 < ny) ax = ax + sin(TAU * aP1) * aS1;
+aE2 = aE2 * aD2; aS2 = aS2 + (aE2 - aS2) * aK; aP2 = aP2 + aF * aR2 / sr; if (aP2 >= 1) aP2 = aP2 - 1;
+if (aF * aR2 < ny) ax = ax + sin(TAU * aP2) * aS2;
+aE3 = aE3 * aD3; aS3 = aS3 + (aE3 - aS3) * aK; aP3 = aP3 + aF * aR3 / sr; if (aP3 >= 1) aP3 = aP3 - 1;
+if (aF * aR3 < ny) ax = ax + sin(TAU * aP3) * aS3;
+aE4 = aE4 * aD4; aS4 = aS4 + (aE4 - aS4) * aK; aP4 = aP4 + aF * aR4 / sr; if (aP4 >= 1) aP4 = aP4 - 1;
+if (aF * aR4 < ny) ax = ax + sin(TAU * aP4) * aS4;
+bellL = bellL + ax * sqrt(0.5 * (1 - aPan)); bellR = bellR + ax * sqrt(0.5 * (1 + aPan));
+let bx = 0;
+bE1 = bE1 * bD1; bS1 = bS1 + (bE1 - bS1) * bK; bP1 = bP1 + bF * bR1 / sr; if (bP1 >= 1) bP1 = bP1 - 1;
+if (bF * bR1 < ny) bx = bx + sin(TAU * bP1) * bS1;
+bE2 = bE2 * bD2; bS2 = bS2 + (bE2 - bS2) * bK; bP2 = bP2 + bF * bR2 / sr; if (bP2 >= 1) bP2 = bP2 - 1;
+if (bF * bR2 < ny) bx = bx + sin(TAU * bP2) * bS2;
+bE3 = bE3 * bD3; bS3 = bS3 + (bE3 - bS3) * bK; bP3 = bP3 + bF * bR3 / sr; if (bP3 >= 1) bP3 = bP3 - 1;
+if (bF * bR3 < ny) bx = bx + sin(TAU * bP3) * bS3;
+bE4 = bE4 * bD4; bS4 = bS4 + (bE4 - bS4) * bK; bP4 = bP4 + bF * bR4 / sr; if (bP4 >= 1) bP4 = bP4 - 1;
+if (bF * bR4 < ny) bx = bx + sin(TAU * bP4) * bS4;
+bellL = bellL + bx * sqrt(0.5 * (1 - bPan)); bellR = bellR + bx * sqrt(0.5 * (1 + bPan));
+seed = (seed * 16807) % 2147483647; let rt = seed / 2147483647;
+tE = tE * tD; tLP = tLP + ((rt * 2 - 1) * tE - tLP) * 0.25;   // the mallet: a short soft thump (土, 火)
+bellL = bellL + tLP * sqrt(0.5 * (1 - tPan)); bellR = bellR + tLP * sqrt(0.5 * (1 + tPan));
+
+// ---- 4 · storm: grains of pitched noise. Each sixteenth that the even (Euclidean) pattern allows fires one grain,
+//      tuned to a partial of the leading world; the pattern thins as the storm grows, so energy reads as rhythm.
+//      The noise is sampled-and-held (coarser with storm and edge), then rung through two narrow filters, left and right. ----
 sixPh = sixPh + 4 / (beatSec * sr);
 let sg = 0.12;
 if (dw == 1) sg = 0.2;
 if (dw == 2) sg = 0.45;
 if (dw == 3) sg = 0.15;
-if (sixPh >= 1) { sixPh = sixPh - 1; sixStep = (sixStep + 1) % 16; }
-let ek = clamp(floor(16 - (sg * 2.2 + 0.2) * sStorm * 14 + 0.5), 3, 13);
-let gOn = 1;
-if (sStorm > 0.35) { gOn = 0.1; if (floor((sixStep + 1) * ek / 16) != floor(sixStep * ek / 16)) gOn = 1; }
-gateS = gateS + (gOn - gateS) * (1 - exp(-1 / (0.004 * sr)));
-seed = (seed * 16807) % 2147483647; let nz = seed / 1073741823.5 - 1;
-let fcA = clamp(sRoot * 16 * (1 + sH), 200, 5000); let fcB = clamp(fcA * 1.5, 200, 7000);
-let fa = 2 * sin(3.141592653589793 * fcA / sr); let fb = 2 * sin(3.141592653589793 * fcB / sr);
-lowA = lowA + fa * bandA; let hiA = nz - lowA - 0.15 * bandA; bandA = bandA + fa * hiA;
-lowB = lowB + fb * bandB; let hiB = nz - lowB - 0.15 * bandB; bandB = bandB + fb * hiB;
-let stG = sStorm * sStorm * 0.06 * gateS;
-let stormL = bandA * stG; let stormR = bandB * stG;
+if (sixPh >= 1) {
+  sixPh = sixPh - 1; sixStep = (sixStep + 1) % 16;
+  let ek = clamp(floor(16 - (sg * 2.2 + 0.2) * sStorm * 14 + 0.5), 3, 13);
+  if (floor((sixStep + 1) * ek / 16) != floor(sixStep * ek / 16)) {
+    seed = (seed * 16807) % 2147483647; let r7 = seed / 2147483647;
+    seed = (seed * 16807) % 2147483647; let r8 = seed / 2147483647;
+    gEnv = 0.7; if (sixStep % 4 == 0) gEnv = 1;
+    gDec = exp(-1 / (beatSec * 0.2 * sr));
+    let ja = floor(r7 * 6); let jb = floor(r8 * 6); let ha2 = 4; let hb2 = 6;
+    if (dw == 0) {
+      if (ja == 0) ha2 = 1; if (ja == 1) ha2 = 2; if (ja == 2) ha2 = 3; if (ja == 3) ha2 = 4; if (ja == 4) ha2 = 6; if (ja == 5) ha2 = 5;
+      if (jb == 0) hb2 = 1; if (jb == 1) hb2 = 2; if (jb == 2) hb2 = 3; if (jb == 3) hb2 = 4; if (jb == 4) hb2 = 6; if (jb == 5) hb2 = 5;
+    } else if (dw == 1) {
+      if (ja == 0) ha2 = 2; if (ja == 1) ha2 = 3; if (ja == 2) ha2 = 4; if (ja == 3) ha2 = 6; if (ja == 4) ha2 = 5; if (ja == 5) ha2 = 10;
+      if (jb == 0) hb2 = 2; if (jb == 1) hb2 = 3; if (jb == 2) hb2 = 4; if (jb == 3) hb2 = 6; if (jb == 4) hb2 = 5; if (jb == 5) hb2 = 10;
+    } else if (dw == 2) {
+      if (ja == 0) ha2 = 4; if (ja == 1) ha2 = 6; if (ja == 2) ha2 = 7; if (ja == 3) ha2 = 9; if (ja == 4) ha2 = 11; if (ja == 5) ha2 = 13;
+      if (jb == 0) hb2 = 4; if (jb == 1) hb2 = 6; if (jb == 2) hb2 = 7; if (jb == 3) hb2 = 9; if (jb == 4) hb2 = 11; if (jb == 5) hb2 = 13;
+    } else if (dw == 3) {
+      if (ja == 0) ha2 = 16; if (ja == 1) ha2 = 24; if (ja == 2) ha2 = 32; if (ja == 3) ha2 = 40; if (ja == 4) ha2 = 28; if (ja == 5) ha2 = 36;
+      if (jb == 0) hb2 = 16; if (jb == 1) hb2 = 24; if (jb == 2) hb2 = 32; if (jb == 3) hb2 = 40; if (jb == 4) hb2 = 28; if (jb == 5) hb2 = 36;
+    }
+    let ga = sRoot * ha2; let gb = sRoot * hb2 * 1.5;
+    if (ga < 420) ga = ga * 2; if (ga < 420) ga = ga * 2; if (ga < 420) ga = ga * 2; if (ga < 420) ga = ga * 2; if (ga < 420) ga = ga * 2; if (ga > 1700) ga = ga * 0.5; if (ga > 1700) ga = ga * 0.5; if (ga > 1700) ga = ga * 0.5; if (ga > 1700) ga = ga * 0.5; if (ga > 1700) ga = ga * 0.5;
+    if (gb < 630) gb = gb * 2; if (gb < 630) gb = gb * 2; if (gb < 630) gb = gb * 2; if (gb < 630) gb = gb * 2; if (gb < 630) gb = gb * 2; if (gb > 2550) gb = gb * 0.5; if (gb > 2550) gb = gb * 0.5; if (gb > 2550) gb = gb * 0.5; if (gb > 2550) gb = gb * 0.5; if (gb > 2550) gb = gb * 0.5;
+    fcA = ga * (0.7 + 0.8 * sH); fcB = gb * (0.7 + 0.8 * sH);
+  }
+}
+gEnv = gEnv * gDec;
+let gFloor = 1 - clamp((sStorm - 0.25) * 5, 0, 1) * 0.9;   // a low storm is a steady murmur; above 0.35 it is all rhythm
+gS = gS + (max(gEnv, gFloor) - gS) * kG;
+shPh = shPh + (11000 - 9000 * clamp(sStorm * 0.7 + sEdge * 0.4, 0, 1)) / sr;
+if (shPh >= 1) { shPh = shPh - 1; seed = (seed * 16807) % 2147483647; nzH = seed / 1073741823.5 - 1; }
+sfA = sfA + (fcA - sfA) * kG; sfB = sfB + (fcB - sfB) * kG;
+let fa = 2 * sin(3.141592653589793 * min(sfA, 5500) / sr); let fb = 2 * sin(3.141592653589793 * min(sfB, 5500) / sr);
+lowA = lowA + fa * bandA; bandA = bandA + fa * (nzH - lowA - 0.07 * bandA);
+lowB = lowB + fb * bandB; bandB = bandB + fb * (nzH - lowB - 0.07 * bandB);
+let stG = sStorm * sqrt(sStorm) * 0.085 * gS;
+let stormL = (bandA * 0.85 + bandB * 0.15) * stG; let stormR = (bandB * 0.85 + bandA * 0.15) * stG;
 
-// ---- 5 · edge and out: drive rises with edge × energy; soft ceiling at about −3 dBFS ----
-let mixL = bedL + lineL + bellL + stormL; let mixR = bedR + lineR + bellR + stormR;
+// ---- 5 · edge: bed, line and storm fold over themselves as edge × energy rises (the bell stays clean).
+//      Then `room` sets the stereo width, a 20 Hz filter removes any offset, and a soft ceiling holds peaks under −3 dBFS. ----
+let bodyL = bedL + lineL + stormL; let bodyR = bedR + lineR + stormR;
 let drv = sEdge * sEn;
-let dk = 1 + drv * 4;
-mixL = mixL + (tanh(mixL * dk) / dk * 1.5 - mixL) * drv;
-mixR = mixR + (tanh(mixR * dk) / dk * 1.5 - mixR) * drv;
-out1 = 0.7 * tanh(mixL * sLvl * 1.4);
-out2 = 0.7 * tanh(mixR * sLvl * 1.4);
+let fk = 1 + drv * 9;
+bodyL = bodyL + (sin(bodyL * fk) / fk * (1 + drv * 0.8) - bodyL) * clamp(drv * 2, 0, 1);
+bodyR = bodyR + (sin(bodyR * fk) / fk * (1 + drv * 0.8) - bodyR) * clamp(drv * 2, 0, 1);
+let mixL = bodyL + bellL; let mixR = bodyR + bellR;
+let mid = (mixL + mixR) * 0.5; let side = (mixL - mixR) * 0.5 * (0.45 + 0.8 * sRoom);
+mixL = mid + side; mixR = mid - side;
+let dcR = 1 - 125.66 / sr;
+dcyL = mixL - dcxL + dcR * dcyL; dcxL = mixL; dcyR = mixR - dcxR + dcR * dcyR; dcxR = mixR;
+out1 = 0.7 * tanh(dcyL * sLvl * 1.4);
+out2 = 0.7 * tanh(dcyR * sLvl * 1.4);

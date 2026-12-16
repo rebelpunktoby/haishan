@@ -45,7 +45,7 @@ Ladders (partials over `root`) are the same as the site's worlds:
 
 1. Output is **stereo**, `out~ 1` and `out~ 2`. Keep peaks under −3 dBFS; the site adds a hall, the pulse-locked glitch and a safety limiter after it.
 2. Silent at `level 0`. Nothing should click when any parameter jumps.
-3. **Space:** on the site, `room` already drives the hall, so a reverb inside the patch is optional there. For the Mac live set, build the space in the patch or in Max after `rnbo~`.
+3. **Space:** on the site, `room` already drives the hall, so a reverb inside the patch is optional there. In voice v0.2, `room` sets the stereo width (how far the bed's twin partials drift apart). For the Mac live set, build the space in the patch or in Max after `rnbo~`.
 4. Add new parameters freely; the drivers ignore names they don't know, and the patch should give unknown inputs a sensible default.
 
 ## Export to the site
@@ -63,3 +63,13 @@ Ladders (partials over `root`) are the same as the site's worlds:
 If the patch file won't open in your Max version: make a new patcher, add `rnbo~`, and inside it add one `codebox~`. Paste in `src/omt-voice.codebox.js`, which declares all the parameters itself with `@param`. Then connect its two outlets to `out~ 1` and `out~ 2`. The harness patch is only plumbing, so you can rebuild it from the table above.
 
 7-bit CC is coarse (128 steps). Fine for designing; the web export gets full-resolution values.
+
+## The voice (v0.2)
+
+`tools/voice.py` is the sound; `tools/gen.py` writes it into `src/`. Never loaded in Max yet, only checked by simulation (`tools/sim.py`, `tools/demo.js`).
+
+- **Bed:** every partial drifts a few cents and beats against its twin in the other ear. 火 is slightly stretched. Stillness lets the partials breathe in turn. Above about half energy the bed leans on the eighth notes.
+- **Line:** on the eighth-note grid, steps more than leaps, repeats its own four-step shape, leans toward the register `height` points at, sometimes holds a note.
+- **Strike:** two voices so tails overlap. 土 low and woody · 水 soft and round · 火 short and hard · 風 long and glassy. `hitamt` sets level and brightness.
+- **Storm:** grains of pitched noise on the Euclidean sixteenths, tuned to the leading world's partials.
+- **Edge:** bed, line and storm fold as edge × energy rises; the bell stays clean.
