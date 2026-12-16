@@ -298,3 +298,24 @@ Hard rules:
 5. T3 (session and trace) not started.
 
 **New questions for the author:** Is 8 breaths (about 100 s) the right length before arriving, and should a shared link skip the journey? Button words 回來 / "Return", and the passage lines 往彼時 / 歸此刻: keep or rewrite? After Return, keep sounding now, or fade to silence?
+
+---
+
+## Status — run 3 (15 Dec): T3 built on branch `travel-t3`, **not merged, not live**
+
+Defaults were used for the three questions left open after run 2; all are easy to change.
+
+| Item | Built | Check |
+|---|---|---|
+| Stay | Picker gains "Stay · 停留": 10 min, 20 min (default) or Open. When There has lasted that long, the return begins by itself. Counted on the audio clock, so a pause does not eat it. [D] | Compressed session (25 s stay): Going → There → Return → Trace ran end to end, no errors. |
+| Return now | "Return · 回來" stays on screen. Pressed on the way out, the journey arrives first and then turns home; the sound is never cut. [D] | Pressed at 20 s: arrived, then returned by itself. |
+| Passage length | The passage is still written in breaths, but held near the same span: 8 out / 5 back by day, down to 5–6 out / 3 back at night, when a breath is long. (Run 2 at night took 155 s out and 100 s back; now about 115 s out.) [D] | Night test: arrival at about 115 s. |
+| A word for it | Optional one-word field in the picker, saved only with the trace. | — |
+| Trace 痕 | After the return: the present plays very quiet (40%), and five optional questions appear (what came to mind · how clear 1–7 · how it felt −3…+3 · that moment / somewhere else / not sure · what the sound meant). "Keep the trace" or "Let it go"; either one fades the sound out and brings the picker back on the visited moment. Nothing is interpreted. | Kept trace survives a reload; listed under About; "Clear all" removes it. |
+| Storage | `localStorage` key `omt.travel.traces`, on the device only, try/catch, last 200 kept. Nothing is sent anywhere. | — |
+| Care line | In About: "Moments can carry weight. You can return at any time." / 時光有重量。隨時可歸。 | — |
+| Main page | No engine file changed in this run (only `travel/index.html` and `travel/travel.js`). | — |
+
+**Not done:** Movement I as a 2–3 minute "here" before travelling (it is still one breath); voice-note trace; real weather (T3b); pilot switch (T4). The full 20-minute session was tested compressed, not at full length. On small phones the Travel button now sits just below the first screen.
+
+**For the author:** all new 繁中 lines are first drafts in need of your voice: 停留 · 不設限 · 給那一刻一個字 · 痕 · 想起了什麼？ · 有多清楚？ · 感覺如何？ · 來自那一刻，還是別處？ · 那聲音，對你是什麼？ · 留下 / 不留 · 說不清 · 痕跡.

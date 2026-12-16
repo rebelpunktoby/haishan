@@ -1,4 +1,4 @@
-// travel.js — OceanMountain · the travel entry (T1 the moment · T2 the passage there and back)
+// travel.js — OceanMountain · the travel entry (T1 the moment · T2 the passage there and back · T3 the session and its trace)
 // A listener chooses a moment: a date, an hour, a place. The sky of that moment is computed again
 // (sky.js) and the engine rings it, then flows forward from there in real time.
 // The engine does not remember; nothing of its past is recalled or replayed (om.memory stays empty).
@@ -84,6 +84,7 @@ let lang = "en", place = null, T0 = null, atStr = "", playing = false;
 let audioCtx = null, engine = null, master = null, audioT0 = null, uiTimer = null, speakers = true;
 
 let journey = null, passageUI = null, voice = null, hereOverride = null;
+let stayOverride = null, returnQueued = false, pick = null, tracing = false;   // T3: the session
 const presentDate = () => (hereOverride != null ? new Date(hereOverride) : new Date());
 const thereNow = () => (engine && audioCtx && audioT0 != null ? new Date(T0.getTime() + Math.max(0, audioCtx.currentTime - audioT0) * 1000) : T0);
 
@@ -121,6 +122,15 @@ const I18N = {
   begin: { en: "Travel", zh: "回去" }, hint: { en: "Headphones recommended · Starts softly", zh: "建議使用耳機 · 聲音輕輕淡入" },
   pause: { en: "Pause", zh: "暫停" }, resume: { en: "Resume", zh: "繼續" }, again: { en: "Another moment", zh: "換一刻" },
   phones: { en: "Headphones", zh: "耳機" }, spk: { en: "Speakers", zh: "外放" },
+  l_stay: { en: "Stay", zh: "停留" }, s10: { en: "10 min", zh: "十分鐘" }, s20: { en: "20 min", zh: "二十分鐘" }, s0: { en: "Open", zh: "不設限" },
+  l_word: { en: "A word for it", zh: "給那一刻一個字" }, w_note: { en: "optional", zh: "可不寫" },
+  tr_kick: { en: "Trace", zh: "痕" }, q1: { en: "What came to mind?", zh: "想起了什麼？" }, q2: { en: "How clear was it?", zh: "有多清楚？" },
+  q3: { en: "How did it feel?", zh: "感覺如何？" }, q4: { en: "From that moment, or somewhere else?", zh: "來自那一刻，還是別處？" },
+  q5: { en: "What did the sound mean to you?", zh: "那聲音，對你是什麼？" },
+  o_that: { en: "That moment", zh: "那一刻" }, o_else: { en: "Somewhere else", zh: "別處" }, o_unsure: { en: "Not sure", zh: "說不清" },
+  keep: { en: "Keep the trace", zh: "留下" }, letgo: { en: "Let it go", zh: "不留" }, tr_note: { en: "Kept on this device only. Nothing is sent.", zh: "只留在這台裝置，不外傳。" },
+  kept: { en: "Kept.", zh: "留下了。" }, tr_sum: { en: "Traces", zh: "痕跡" }, tr_clear: { en: "Clear all", zh: "全部清除" },
+  a6: { en: "Moments can carry weight. You can return at any time.", zh: "時光有重量。隨時可歸。" },
   ret: { en: "Return", zh: "回來" }, going: { en: "Going there", zh: "往彼時" }, coming: { en: "Coming back", zh: "歸此刻" },
   share: { en: "Copy this moment", zh: "把那一刻寄出去" }, copied: { en: "Copied. The moment is in the link.", zh: "已複製。那一刻在連結裡。" },
   now: { en: "now", zh: "此刻" }, sun: { en: "Sun", zh: "日" }, there: { en: "there", zh: "彼時" },
@@ -243,6 +253,11 @@ function render() {
   $("rSky").textContent = `${dayTxt} · ${altTxt} · ${moonTxt}`;
   const snd = engine ? engine.env.sounding : null;
   $("rSound").textContent = snd ? `${t("sounding")} · ${snd.length ? snd.map(d => (lang === "zh" ? d.zh : d.en)).join(" · ") : t("voices")}` : "";
+  // T3: the stay. When There has lasted its length, the return begins by itself (0 = open)
+  if (playing && !passageUI && !journey && !tracing && audioT0 != null && audioCtx && !document.body.classList.contains("here")) {
+    const stay = stayOverride ?? (+$("fStay").value || 0) * 60;
+    if (stay && audioCtx.currentTime - audioT0 >= stay) comeBack();
+  }
 }
 
 // ---------- the picker ----------
@@ -312,10 +327,12 @@ function between(J, x) {                                 // the sky part-way: ho
     times: late ? g.times : f.times, sc: shichenIdx(Math.floor(hourF)) };
 }
 function startJourney(dir, from, to) {
-  const mf = momentFor(from, place), mt = momentFor(to, place), K = dir === "going" ? GOING : RETURN;
+  const mf = momentFor(from, place), mt = momentFor(to, place), per = leanOf(forEngine(mf)).breathPeriod;
+  // written in breaths, held near the same span of time: at night the breath is long, so the passage takes fewer of them
+  const K = dir === "going" ? Math.max(5, Math.min(GOING, Math.round(105 / (per * 1.15)))) : Math.max(3, Math.min(RETURN, Math.round(55 / (per * 1.1))));
   journey = { dir, K, k: dir === "going" ? -1 : 0, mf, mt, to, years: Math.abs(to - from) / 31556952000, carry: 0, r: rng(seedFor(atStr, place.lat, place.lon) + 4041) };
   passageUI = { dir, J: journey, marks: [], end: null };
-  document.body.classList.add("passage"); document.body.classList.remove("here"); say(t(dir === "going" ? "going" : "coming"));
+  document.body.classList.add("passage"); document.body.classList.remove("here"); document.body.classList.toggle("coming", dir === "return"); say(t(dir === "going" ? "going" : "coming"));
   clearInterval(uiTimer); uiTimer = setInterval(render, 400);
 }
 function passageMoment() {                               // what the wheel shows while the passage sounds
@@ -323,7 +340,9 @@ function passageMoment() {                               // what the wheel shows
   const now = audioCtx.currentTime, M = U.marks;
   if (U.end != null && now >= U.end) {                   // arrived (the engine plans a breath ahead; the page follows the sound)
     passageUI = null; document.body.classList.remove("passage"); document.body.classList.toggle("here", U.dir === "return");
-    say(""); clearInterval(uiTimer); uiTimer = setInterval(render, 30000); if (U.dir === "return") syncPicker(); return null;
+    say(""); clearInterval(uiTimer); uiTimer = setInterval(render, 30000); document.body.classList.remove("coming");
+    if (U.dir === "return") { syncPicker(); openTrace(); } else if (returnQueued) { returnQueued = false; setTimeout(comeBack, 0); }
+    return null;
   }
   if (!M.length || now < M[0].t) return U.J.mf;
   let i = M.length - 1; while (i > 0 && M[i].t > now) i--;
@@ -382,8 +401,38 @@ function askMoment(at) {                                 // the engine asks, onc
   return m;
 }
 function comeBack() {                                    // Return: about five breaths home to now
-  if (!playing || journey || passageUI || !audioCtx || audioCtx.state !== "running") return;
+  if (passageUI && passageUI.dir === "going") { returnQueued = true; say(t("coming")); return; }   // asked on the way out: arrive first, then turn home; the sound is never cut
+  if (!playing || journey || passageUI || tracing || !audioCtx || audioCtx.state !== "running") return;
   startJourney("return", thereNow(), presentDate());
+}
+
+// ---------- T3 · the trace: optional, written by the listener, kept on this device only, never read back or interpreted ----------
+const KEY = "omt.travel.traces";
+const loadTraces = () => { try { const L = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(L) ? L : []; } catch (_) { return []; } };
+function listTraces() {
+  const L = loadTraces(), ul = $("traceList"); $("traces").hidden = !L.length; ul.replaceChildren();
+  L.slice(-12).reverse().forEach(x => { const li = document.createElement("li"); li.textContent = [String(x.at || "").replace("T", " "), x.word, x.q1].filter(Boolean).join(" · ").slice(0, 120); ul.append(li); });
+}
+function fillScale(id, lo, hi) {
+  const el = $(id); el.replaceChildren();
+  for (let v = lo; v <= hi; v++) { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", "false"); b.textContent = v < 0 ? "−" + -v : lo < 0 && v > 0 ? "+" + v : String(v); el.append(b); }
+}
+const chosen = id => $(id).dataset.v || null;
+function clearTraceForm() { ["tQ1", "tQ5"].forEach(i => { $(i).value = ""; }); ["tQ2", "tQ3", "tQ4"].forEach(i => { $(i).dataset.v = ""; [...$(i).children].forEach(c => c.setAttribute("aria-pressed", "false")); }); }
+function openTrace() {
+  tracing = true; document.body.classList.add("tracing"); $("trace").hidden = false;
+  try { master.gain.setTargetAtTime(0.4, audioCtx.currentTime, 4); } catch (_) {}            // now, very quiet
+  try { $("trace").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); } catch (_) {}
+}
+function closeTrace(save) {
+  if (save && pick) {
+    const e = { v: 1, saved: new Date().toISOString(), at: pick.atStr, lat: pick.place.lat, lon: pick.place.lon, word: $("fWord").value.trim() || null,
+      q1: $("tQ1").value.trim() || null, clarity: chosen("tQ2") && +chosen("tQ2"), feeling: chosen("tQ3") && +chosen("tQ3"), source: chosen("tQ4"), q5: $("tQ5").value.trim() || null };
+    try { const L = loadTraces(); L.push(e); localStorage.setItem(KEY, JSON.stringify(L.slice(-200))); } catch (_) {}
+  }
+  const p = pick; again();                                                                   // the sound leaves softly
+  if (p) { place = p.place; T0 = p.T0; atStr = p.atStr; syncPicker(); render(); }             // the picker shows the moment that was visited
+  clearTraceForm(); listTraces(); say(save ? t("kept") : ""); if (save) setTimeout(() => { if ($("msg").textContent === t("kept")) say(""); }, 5000);
 }
 
 // ---------- sound ----------
@@ -399,7 +448,7 @@ async function begin() {
     engine = new OceanMountainV3(audioCtx, { seed: seedFor(atStr, place.lat, place.lon) });
     master = audioCtx.createGain(); master.gain.value = 0; engine.output.connect(master); master.connect(audioCtx.destination);
     applyMode();
-    audioT0 = null; journey = null; passageUI = null; voice = null;
+    audioT0 = null; journey = null; passageUI = null; voice = null; returnQueued = false; tracing = false; pick = { T0, atStr, place };
     const present = presentDate(), far = Math.abs(T0 - present) > 3600000;   // within the hour, here is already there
     if (far) startJourney("going", present, T0);
     engine.setMoment(forEngine(far ? journey.mf : momentFor(T0, place)), true);
@@ -416,14 +465,14 @@ async function again() {                                // leave softly, then ch
   if (!audioCtx) return;
   clearInterval(uiTimer); const ctx = audioCtx, eng = engine, here = thereNow();
   try { master.gain.setTargetAtTime(0, ctx.currentTime, 0.35); } catch (_) {}
-  playing = false; engine = null; audioCtx = null; journey = null; passageUI = null; voice = null; document.body.classList.remove("on", "paused", "passage", "here");
+  playing = false; engine = null; audioCtx = null; journey = null; passageUI = null; voice = null; returnQueued = false; tracing = false; $("trace").hidden = true; document.body.classList.remove("on", "paused", "passage", "here", "coming", "tracing");
   setTimeout(() => { try { eng.stop(); ctx.close(); } catch (_) {} }, 1600);
   setInstant(here); syncPicker(); render(); $("pauseBtn").textContent = t("pause");
 }
 async function togglePause() {
   if (!audioCtx) return;
   if (audioCtx.state === "running") { master.gain.setTargetAtTime(0, audioCtx.currentTime, 0.25); setTimeout(() => audioCtx && audioCtx.suspend(), 900); document.body.classList.add("paused"); $("pauseBtn").textContent = t("resume"); }
-  else { await audioCtx.resume(); master.gain.setTargetAtTime(1, audioCtx.currentTime, 0.6); document.body.classList.remove("paused"); $("pauseBtn").textContent = t("pause"); }
+  else { await audioCtx.resume(); master.gain.setTargetAtTime(tracing ? 0.4 : 1, audioCtx.currentTime, 0.6); document.body.classList.remove("paused"); $("pauseBtn").textContent = t("pause"); }
 }
 function applyMode() {
   $("modeBtn").setAttribute("aria-pressed", String(speakers));
@@ -432,6 +481,11 @@ function applyMode() {
 $("beginBtn").addEventListener("click", begin);
 $("againBtn").addEventListener("click", again);
 $("returnBtn").addEventListener("click", comeBack);
+$("trace").addEventListener("click", e => { const b = e.target.closest(".choice button"); if (!b) return; const el = b.parentElement;
+  el.dataset.v = el.dataset.v === b.dataset.v ? "" : b.dataset.v; [...el.children].forEach(c => c.setAttribute("aria-pressed", String(c.dataset.v === el.dataset.v))); });
+$("keepBtn").addEventListener("click", () => closeTrace(true));
+$("letgoBtn").addEventListener("click", () => closeTrace(false));
+$("clearBtn").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch (_) {} listTraces(); });
 $("pauseBtn").addEventListener("click", togglePause);
 $("modeBtn").addEventListener("click", () => { speakers = !speakers; applyMode(); });
 $("shareBtn").addEventListener("click", async () => {
@@ -449,6 +503,7 @@ function applyLang() {
   $("langToggle").textContent = lang === "zh" ? "EN" : "中";
   $("langToggle").setAttribute("aria-label", lang === "zh" ? "Switch to English" : "Switch to Traditional Chinese");
   $("pauseBtn").textContent = document.body.classList.contains("paused") ? t("resume") : t("pause");
+  $("fWord").placeholder = t("w_note");
   fillPlaces(); if (T0) { syncPicker(); render(); }
   if (passageUI) say(t(passageUI.dir === "going" ? "going" : "coming"));
 }
@@ -457,5 +512,6 @@ $("langToggle").addEventListener("click", () => { lang = lang === "zh" ? "en" : 
 // ---------- start: a moment from the link, or now, where the device's clock says ----------
 fDate.min = `${MIN_Y}-01-01`; fDate.max = `${MAX_Y}-12-31`;
 if (!parseUrl()) { place = CITIES.find(c => c.tz === deviceTz()) || CITIES[0]; setInstant(new Date()); }
+fillScale("tQ2", 1, 7); fillScale("tQ3", -3, 3); listTraces();
 applyLang();
-window.__travel = { setHere: ms => { hereOverride = ms; }, passage: () => (passageUI ? { dir: passageUI.dir, marks: passageUI.marks, end: passageUI.end } : null), comeBack, momentFor, seedFor, leanOf, forEngine, plan: () => engine ? engine.planned.map(b => [+(b.t0 - audioT0).toFixed(3), +b.period.toFixed(3), b.rest ? 1 : 0, b.answer ? +b.answer.f.toFixed(1) : 0, b.room?.move ?? "", b.room?.glint?.n ?? 0]) : null, state: () => ({ at: atStr, place, T0: T0 && T0.toISOString(), link: linkFor() }) };   // for tests
+window.__travel = { setStay: sec => { stayOverride = sec; }, setHere: ms => { hereOverride = ms; }, passage: () => (passageUI ? { dir: passageUI.dir, marks: passageUI.marks, end: passageUI.end } : null), comeBack, momentFor, seedFor, leanOf, forEngine, plan: () => engine ? engine.planned.map(b => [+(b.t0 - audioT0).toFixed(3), +b.period.toFixed(3), b.rest ? 1 : 0, b.answer ? +b.answer.f.toFixed(1) : 0, b.room?.move ?? "", b.room?.glint?.n ?? 0]) : null, state: () => ({ at: atStr, place, T0: T0 && T0.toISOString(), link: linkFor() }) };   // for tests
