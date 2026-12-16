@@ -1,6 +1,6 @@
-// OMT instrument · voice v0.2 (RNBO codebox~)
+// OMT instrument · voice v0.3 (RNBO codebox~)
 // One instrument, two drivers: parameters follow omt/rnbo/CONTRACT.md.
-// Layers: bed (four world ladders, drifting and beating) · line (a contour on the pulse) · strike (a bell per world)
+// Layers: bed (four world ladders, drifting and beating) · line (phrases with gestures and rests) · strike (a bell per world)
 // · storm (pitched grains on Euclidean 16ths) · edge (fold). `room` sets stereo width; the hall comes after the patch.
 
 @param({min: 0, max: 1}) energy = 0;
@@ -47,13 +47,32 @@
 @state pumpS = 1;
 @state e8 = 0;
 @state eStep = 0;
-@state lpos = 5;
-@state mi = 0;
-@state m0 = 1;
-@state m1 = 1;
-@state m2 = -1;
-@state m3 = -2;
-@state lineHold = 0;
+@state barLeft = 0;
+@state durLeft = 0;
+@state phLeft = 0;
+@state restLeft = 0;
+@state gest = 0;
+@state nIdx = 0;
+@state lpi = 2;
+@state loc = 0;
+@state cd1 = 2;
+@state cd2 = -1;
+@state mFirst = 2;
+@state mD1 = 0;
+@state mD2 = 0;
+@state lnPend = 0;
+@state lnJit = 0;
+@state vT1 = 1;
+@state vT2 = 0;
+@state vT3 = 0;
+@state vT4 = 0;
+@state vT5 = 0;
+@state vS0 = 1;
+@state vS1 = 0;
+@state vS2 = 0;
+@state vS3 = 0;
+@state vS4 = 0;
+@state vS5 = 0;
 @state lineF = 220;
 @state lineT = 220;
 @state lineEnv = 0;
@@ -232,7 +251,7 @@ let beatSec = 60 / max(4, sPulse);
 let ny = sr * 0.45;
 
 // ---- 1 · bed: each world is a ladder of partials over the root. Every partial drifts a few cents on its own slow wave,
-//      and beats against its twin in the other ear (wider with `room`). Form and energy open the ladder, height moves the
+//      and beats against its twin in the other ear (wider with `room`). Form and energy set how many partials sound (the voicing is redrawn every few beats, in no fixed order), height moves the
 //      brightness, stillness lets the partials breathe in turn. At high energy the bed leans on the eighth notes. ----
 lf0 = lf0 + 0.071 / sr; if (lf0 >= 1) lf0 = lf0 - 1; let lv0 = sin(TAU * lf0);
 lf1 = lf1 + 0.113 / sr; if (lf1 >= 1) lf1 = lf1 - 1; let lv1 = sin(TAU * lf1);
@@ -245,7 +264,12 @@ let br2 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.22));
 let br3 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.33));
 let br4 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.44));
 let br5 = 1 + sStill * 0.5 * sin(TAU * (breathPh - 0.55));
-let bedOpen = clamp(sForm * 1.2 + sEn * 0.5 + sStill * 0.4, 0, 1) * 6;
+let kV = 1 - exp(-1 / (1.6 * sr));   // voicing changes cross-fade over about two seconds
+vS1 = vS1 + (vT1 - vS1) * kV;
+vS2 = vS2 + (vT2 - vS2) * kV;
+vS3 = vS3 + (vT3 - vS3) * kV;
+vS4 = vS4 + (vT4 - vS4) * kV;
+vS5 = vS5 + (vT5 - vS5) * kV;
 let bedLv = 0.14 + (0.75 * sFol + 0.25 * sForm) * 0.86;
 let wide = 0.25 + sRoom;
 let bpL = sqrt(1 - sPan * 0.45); let bpR = sqrt(1 + sPan * 0.45);
@@ -256,42 +280,42 @@ if (sW0 > 0.0005) {
   pl0_0 = pl0_0 + (f0_0 - 0.0125 * wide) / sr; if (pl0_0 >= 1) pl0_0 = pl0_0 - 1;
   pr0_0 = pr0_0 + (f0_0 + 0.0125 * wide) / sr; if (pr0_0 >= 1) pr0_0 = pr0_0 - 1;
   if (f0_0 < ny) {
-    let g0_0 = sW0 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv1);
+    let g0_0 = sW0 * 1.0 * vS0 * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv1);
     bedL = bedL + sin(TAU * pl0_0) * g0_0; bedR = bedR + sin(TAU * pr0_0) * g0_0;
   }
   let f0_1 = sRoot * 2 * (1 + 0.0014 * lv1);
   pl0_1 = pl0_1 + (f0_1 - 0.26 * wide) / sr; if (pl0_1 >= 1) pl0_1 = pl0_1 - 1;
   pr0_1 = pr0_1 + (f0_1 + 0.26 * wide) / sr; if (pr0_1 >= 1) pr0_1 = pr0_1 - 1;
   if (f0_1 < ny) {
-    let g0_1 = sW0 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv2);
+    let g0_1 = sW0 * 0.8621 * vS1 * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv2);
     bedL = bedL + sin(TAU * pl0_1) * g0_1; bedR = bedR + sin(TAU * pr0_1) * g0_1;
   }
   let f0_2 = sRoot * 3 * (1 + -0.0014 * lv2);
   pl0_2 = pl0_2 + (f0_2 - 0.17 * wide) / sr; if (pl0_2 >= 1) pl0_2 = pl0_2 - 1;
   pr0_2 = pr0_2 + (f0_2 + 0.17 * wide) / sr; if (pr0_2 >= 1) pr0_2 = pr0_2 - 1;
   if (f0_2 < ny) {
-    let g0_2 = sW0 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv3);
+    let g0_2 = sW0 * 0.7576 * vS2 * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv3);
     bedL = bedL + sin(TAU * pl0_2) * g0_2; bedR = bedR + sin(TAU * pr0_2) * g0_2;
   }
   let f0_3 = sRoot * 4 * (1 + 0.0014 * lv3);
   pl0_3 = pl0_3 + (f0_3 - 0.08 * wide) / sr; if (pl0_3 >= 1) pl0_3 = pl0_3 - 1;
   pr0_3 = pr0_3 + (f0_3 + 0.08 * wide) / sr; if (pr0_3 >= 1) pr0_3 = pr0_3 - 1;
   if (f0_3 < ny) {
-    let g0_3 = sW0 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv0);
+    let g0_3 = sW0 * 0.6757 * vS3 * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv0);
     bedL = bedL + sin(TAU * pl0_3) * g0_3; bedR = bedR + sin(TAU * pr0_3) * g0_3;
   }
   let f0_4 = sRoot * 6 * (1 + -0.0014 * lv0);
   pl0_4 = pl0_4 + (f0_4 - 0.305 * wide) / sr; if (pl0_4 >= 1) pl0_4 = pl0_4 - 1;
   pr0_4 = pr0_4 + (f0_4 + 0.305 * wide) / sr; if (pr0_4 >= 1) pr0_4 = pr0_4 - 1;
   if (f0_4 < ny) {
-    let g0_4 = sW0 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv1);
+    let g0_4 = sW0 * 0.6098 * vS4 * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv1);
     bedL = bedL + sin(TAU * pl0_4) * g0_4; bedR = bedR + sin(TAU * pr0_4) * g0_4;
   }
   let f0_5 = sRoot * 5 * (1 + 0.0014 * lv1);
   pl0_5 = pl0_5 + (f0_5 - 0.215 * wide) / sr; if (pl0_5 >= 1) pl0_5 = pl0_5 - 1;
   pr0_5 = pr0_5 + (f0_5 + 0.215 * wide) / sr; if (pr0_5 >= 1) pr0_5 = pr0_5 - 1;
   if (f0_5 < ny) {
-    let g0_5 = sW0 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv2);
+    let g0_5 = sW0 * 0.5556 * vS5 * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv2);
     bedL = bedL + sin(TAU * pl0_5) * g0_5; bedR = bedR + sin(TAU * pr0_5) * g0_5;
   }
 }
@@ -301,42 +325,42 @@ if (sW1 > 0.0005) {
   pl1_0 = pl1_0 + (f1_0 - 0.17 * wide) / sr; if (pl1_0 >= 1) pl1_0 = pl1_0 - 1;
   pr1_0 = pr1_0 + (f1_0 + 0.17 * wide) / sr; if (pr1_0 >= 1) pr1_0 = pr1_0 - 1;
   if (f1_0 < ny) {
-    let g1_0 = sW1 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv3);
+    let g1_0 = sW1 * 1.0 * vS0 * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv3);
     bedL = bedL + sin(TAU * pl1_0) * g1_0; bedR = bedR + sin(TAU * pr1_0) * g1_0;
   }
   let f1_1 = sRoot * 3 * (1 + -0.0014 * lv2);
   pl1_1 = pl1_1 + (f1_1 - 0.08 * wide) / sr; if (pl1_1 >= 1) pl1_1 = pl1_1 - 1;
   pr1_1 = pr1_1 + (f1_1 + 0.08 * wide) / sr; if (pr1_1 >= 1) pr1_1 = pr1_1 - 1;
   if (f1_1 < ny) {
-    let g1_1 = sW1 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv0);
+    let g1_1 = sW1 * 0.8621 * vS1 * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv0);
     bedL = bedL + sin(TAU * pl1_1) * g1_1; bedR = bedR + sin(TAU * pr1_1) * g1_1;
   }
   let f1_2 = sRoot * 4 * (1 + 0.0014 * lv3);
   pl1_2 = pl1_2 + (f1_2 - 0.305 * wide) / sr; if (pl1_2 >= 1) pl1_2 = pl1_2 - 1;
   pr1_2 = pr1_2 + (f1_2 + 0.305 * wide) / sr; if (pr1_2 >= 1) pr1_2 = pr1_2 - 1;
   if (f1_2 < ny) {
-    let g1_2 = sW1 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv1);
+    let g1_2 = sW1 * 0.7576 * vS2 * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv1);
     bedL = bedL + sin(TAU * pl1_2) * g1_2; bedR = bedR + sin(TAU * pr1_2) * g1_2;
   }
   let f1_3 = sRoot * 6 * (1 + -0.0014 * lv0);
   pl1_3 = pl1_3 + (f1_3 - 0.215 * wide) / sr; if (pl1_3 >= 1) pl1_3 = pl1_3 - 1;
   pr1_3 = pr1_3 + (f1_3 + 0.215 * wide) / sr; if (pr1_3 >= 1) pr1_3 = pr1_3 - 1;
   if (f1_3 < ny) {
-    let g1_3 = sW1 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv2);
+    let g1_3 = sW1 * 0.6757 * vS3 * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv2);
     bedL = bedL + sin(TAU * pl1_3) * g1_3; bedR = bedR + sin(TAU * pr1_3) * g1_3;
   }
   let f1_4 = sRoot * 5 * (1 + 0.0014 * lv1);
   pl1_4 = pl1_4 + (f1_4 - 0.125 * wide) / sr; if (pl1_4 >= 1) pl1_4 = pl1_4 - 1;
   pr1_4 = pr1_4 + (f1_4 + 0.125 * wide) / sr; if (pr1_4 >= 1) pr1_4 = pr1_4 - 1;
   if (f1_4 < ny) {
-    let g1_4 = sW1 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv3);
+    let g1_4 = sW1 * 0.6098 * vS4 * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv3);
     bedL = bedL + sin(TAU * pl1_4) * g1_4; bedR = bedR + sin(TAU * pr1_4) * g1_4;
   }
   let f1_5 = sRoot * 10 * (1 + -0.0014 * lv2);
   pl1_5 = pl1_5 + (f1_5 - 0.035 * wide) / sr; if (pl1_5 >= 1) pl1_5 = pl1_5 - 1;
   pr1_5 = pr1_5 + (f1_5 + 0.035 * wide) / sr; if (pr1_5 >= 1) pr1_5 = pr1_5 - 1;
   if (f1_5 < ny) {
-    let g1_5 = sW1 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv0);
+    let g1_5 = sW1 * 0.5556 * vS5 * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv0);
     bedL = bedL + sin(TAU * pl1_5) * g1_5; bedR = bedR + sin(TAU * pr1_5) * g1_5;
   }
 }
@@ -346,42 +370,42 @@ if (sW2 > 0.0005) {
   pl2_0 = pl2_0 + (f2_0 - 0.61 * wide) / sr; if (pl2_0 >= 1) pl2_0 = pl2_0 - 1;
   pr2_0 = pr2_0 + (f2_0 + 0.61 * wide) / sr; if (pr2_0 >= 1) pr2_0 = pr2_0 - 1;
   if (f2_0 < ny) {
-    let g2_0 = sW2 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv1);
+    let g2_0 = sW2 * 1.0 * vS0 * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv1);
     bedL = bedL + sin(TAU * pl2_0) * g2_0; bedR = bedR + sin(TAU * pr2_0) * g2_0;
   }
   let f2_1 = sRoot * 6.0161999999999995 * (1 + 0.0014 * lv3);
   pl2_1 = pl2_1 + (f2_1 - 0.43 * wide) / sr; if (pl2_1 >= 1) pl2_1 = pl2_1 - 1;
   pr2_1 = pr2_1 + (f2_1 + 0.43 * wide) / sr; if (pr2_1 >= 1) pr2_1 = pr2_1 - 1;
   if (f2_1 < ny) {
-    let g2_1 = sW2 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv2);
+    let g2_1 = sW2 * 0.8621 * vS1 * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv2);
     bedL = bedL + sin(TAU * pl2_1) * g2_1; bedR = bedR + sin(TAU * pr2_1) * g2_1;
   }
   let f2_2 = sRoot * 7.02205 * (1 + -0.0014 * lv0);
   pl2_2 = pl2_2 + (f2_2 - 0.25 * wide) / sr; if (pl2_2 >= 1) pl2_2 = pl2_2 - 1;
   pr2_2 = pr2_2 + (f2_2 + 0.25 * wide) / sr; if (pr2_2 >= 1) pr2_2 = pr2_2 - 1;
   if (f2_2 < ny) {
-    let g2_2 = sW2 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv3);
+    let g2_2 = sW2 * 0.7576 * vS2 * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv3);
     bedL = bedL + sin(TAU * pl2_2) * g2_2; bedR = bedR + sin(TAU * pr2_2) * g2_2;
   }
   let f2_3 = sRoot * 9.03645 * (1 + 0.0014 * lv1);
   pl2_3 = pl2_3 + (f2_3 - 0.07 * wide) / sr; if (pl2_3 >= 1) pl2_3 = pl2_3 - 1;
   pr2_3 = pr2_3 + (f2_3 + 0.07 * wide) / sr; if (pr2_3 >= 1) pr2_3 = pr2_3 - 1;
   if (f2_3 < ny) {
-    let g2_3 = sW2 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv0);
+    let g2_3 = sW2 * 0.6757 * vS3 * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv0);
     bedL = bedL + sin(TAU * pl2_3) * g2_3; bedR = bedR + sin(TAU * pr2_3) * g2_3;
   }
   let f2_4 = sRoot * 11.05445 * (1 + -0.0014 * lv2);
   pl2_4 = pl2_4 + (f2_4 - 0.52 * wide) / sr; if (pl2_4 >= 1) pl2_4 = pl2_4 - 1;
   pr2_4 = pr2_4 + (f2_4 + 0.52 * wide) / sr; if (pr2_4 >= 1) pr2_4 = pr2_4 - 1;
   if (f2_4 < ny) {
-    let g2_4 = sW2 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv1);
+    let g2_4 = sW2 * 0.6098 * vS4 * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv1);
     bedL = bedL + sin(TAU * pl2_4) * g2_4; bedR = bedR + sin(TAU * pr2_4) * g2_4;
   }
   let f2_5 = sRoot * 13.076049999999999 * (1 + 0.0014 * lv3);
   pl2_5 = pl2_5 + (f2_5 - 0.34 * wide) / sr; if (pl2_5 >= 1) pl2_5 = pl2_5 - 1;
   pr2_5 = pr2_5 + (f2_5 + 0.34 * wide) / sr; if (pr2_5 >= 1) pr2_5 = pr2_5 - 1;
   if (f2_5 < ny) {
-    let g2_5 = sW2 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv2);
+    let g2_5 = sW2 * 0.5556 * vS5 * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv2);
     bedL = bedL + sin(TAU * pl2_5) * g2_5; bedR = bedR + sin(TAU * pr2_5) * g2_5;
   }
 }
@@ -391,42 +415,42 @@ if (sW3 > 0.0005) {
   pl3_0 = pl3_0 + (f3_0 - 0.125 * wide) / sr; if (pl3_0 >= 1) pl3_0 = pl3_0 - 1;
   pr3_0 = pr3_0 + (f3_0 + 0.125 * wide) / sr; if (pr3_0 >= 1) pr3_0 = pr3_0 - 1;
   if (f3_0 < ny) {
-    let g3_0 = sW3 * 1.0 * clamp(bedOpen - 0 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv3);
+    let g3_0 = sW3 * 1.0 * vS0 * clamp(1 + (sH - 0.5) * -0.6, 0, 2) * br0 * (1 + -0.22 * lv3);
     bedL = bedL + sin(TAU * pl3_0) * g3_0; bedR = bedR + sin(TAU * pr3_0) * g3_0;
   }
   let f3_1 = sRoot * 24 * (1 + -0.0014 * lv0);
   pl3_1 = pl3_1 + (f3_1 - 0.035 * wide) / sr; if (pl3_1 >= 1) pl3_1 = pl3_1 - 1;
   pr3_1 = pr3_1 + (f3_1 + 0.035 * wide) / sr; if (pr3_1 >= 1) pr3_1 = pr3_1 - 1;
   if (f3_1 < ny) {
-    let g3_1 = sW3 * 0.8621 * clamp(bedOpen - 1 + 1, 0, 1) * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv0);
+    let g3_1 = sW3 * 0.8621 * vS1 * clamp(1 + (sH - 0.5) * -0.16, 0, 2) * br1 * (1 + 0.22 * lv0);
     bedL = bedL + sin(TAU * pl3_1) * g3_1; bedR = bedR + sin(TAU * pr3_1) * g3_1;
   }
   let f3_2 = sRoot * 32 * (1 + 0.0014 * lv1);
   pl3_2 = pl3_2 + (f3_2 - 0.26 * wide) / sr; if (pl3_2 >= 1) pl3_2 = pl3_2 - 1;
   pr3_2 = pr3_2 + (f3_2 + 0.26 * wide) / sr; if (pr3_2 >= 1) pr3_2 = pr3_2 - 1;
   if (f3_2 < ny) {
-    let g3_2 = sW3 * 0.7576 * clamp(bedOpen - 2 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv1);
+    let g3_2 = sW3 * 0.7576 * vS2 * clamp(1 + (sH - 0.5) * 0.28, 0, 2) * br2 * (1 + -0.22 * lv1);
     bedL = bedL + sin(TAU * pl3_2) * g3_2; bedR = bedR + sin(TAU * pr3_2) * g3_2;
   }
   let f3_3 = sRoot * 40 * (1 + -0.0014 * lv2);
   pl3_3 = pl3_3 + (f3_3 - 0.17 * wide) / sr; if (pl3_3 >= 1) pl3_3 = pl3_3 - 1;
   pr3_3 = pr3_3 + (f3_3 + 0.17 * wide) / sr; if (pr3_3 >= 1) pr3_3 = pr3_3 - 1;
   if (f3_3 < ny) {
-    let g3_3 = sW3 * 0.6757 * clamp(bedOpen - 3 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv2);
+    let g3_3 = sW3 * 0.6757 * vS3 * clamp(1 + (sH - 0.5) * 0.72, 0, 2) * br3 * (1 + 0.22 * lv2);
     bedL = bedL + sin(TAU * pl3_3) * g3_3; bedR = bedR + sin(TAU * pr3_3) * g3_3;
   }
   let f3_4 = sRoot * 28 * (1 + 0.0014 * lv3);
   pl3_4 = pl3_4 + (f3_4 - 0.08 * wide) / sr; if (pl3_4 >= 1) pl3_4 = pl3_4 - 1;
   pr3_4 = pr3_4 + (f3_4 + 0.08 * wide) / sr; if (pr3_4 >= 1) pr3_4 = pr3_4 - 1;
   if (f3_4 < ny) {
-    let g3_4 = sW3 * 0.6098 * clamp(bedOpen - 4 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv3);
+    let g3_4 = sW3 * 0.6098 * vS4 * clamp(1 + (sH - 0.5) * 1.16, 0, 2) * br4 * (1 + -0.22 * lv3);
     bedL = bedL + sin(TAU * pl3_4) * g3_4; bedR = bedR + sin(TAU * pr3_4) * g3_4;
   }
   let f3_5 = sRoot * 36 * (1 + -0.0014 * lv0);
   pl3_5 = pl3_5 + (f3_5 - 0.305 * wide) / sr; if (pl3_5 >= 1) pl3_5 = pl3_5 - 1;
   pr3_5 = pr3_5 + (f3_5 + 0.305 * wide) / sr; if (pr3_5 >= 1) pr3_5 = pr3_5 - 1;
   if (f3_5 < ny) {
-    let g3_5 = sW3 * 0.5556 * clamp(bedOpen - 5 + 1, 0, 1) * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv0);
+    let g3_5 = sW3 * 0.5556 * vS5 * clamp(1 + (sH - 0.5) * 1.6, 0, 2) * br5 * (1 + 0.22 * lv0);
     bedL = bedL + sin(TAU * pl3_5) * g3_5; bedR = bedR + sin(TAU * pr3_5) * g3_5;
   }
 }
@@ -436,59 +460,102 @@ pumpS = pumpS + ((1 - pumpD * ph8) - pumpS) * kG;
 let bedG = bedLv * pumpS * 0.07;
 bedL = bedL * bedG * bpL; bedR = bedR * bedG * bpR;
 
-// ---- 2 · line: one voice on the eighth-note grid. It moves by steps more than leaps, repeats its own four-step shape,
-//      leans toward the register that height points at, and sometimes holds a note. Follow sets how often it speaks. ----
+// ---- 2 · line: phrases, not scales. A phrase has a gesture (an interval cell, a leap that falls back, a repeated note
+//      that breaks away, or an answer: the cell of the last phrase turned upside down), an uneven length and uneven note values,
+//      then a rest. Pitches are partials of the leading world, so a step is a jump through the harmonic series, not a scale step,
+//      folded into the register that height points at. Notes land a little behind the grid, more so when the body is slow. ----
 e8 = e8 + 2 / (beatSec * sr);
 if (e8 >= 1) {
   e8 = e8 - 1; eStep = (eStep + 1) % 8;
-  if (lineHold > 0) lineHold = lineHold - 1;
   seed = (seed * 16807) % 2147483647; let r1 = seed / 2147483647;
   seed = (seed * 16807) % 2147483647; let r2 = seed / 2147483647;
   seed = (seed * 16807) % 2147483647; let r3 = seed / 2147483647;
   seed = (seed * 16807) % 2147483647; let r4 = seed / 2147483647;
-  let onb = 1 - (eStep % 2);
-  let prob = onb * (0.18 + 0.7 * sFol) + (1 - onb) * clamp(sFol * 1.5 - 0.45, 0, 0.8);
-  if (sEn > 0.03 && lineHold < 1 && r1 < prob) {
-    let nd = 7;
-    if (dw == 1) nd = 6;
-    if (dw == 2) nd = 9;
-    if (dw == 3) nd = 7;
-    let top = nd * 2 - 1;
-    let dl = 0;
-    if (r2 < 0.55) {
-      if (mi == 0) dl = m0; if (mi == 1) dl = m1; if (mi == 2) dl = m2; if (mi == 3) dl = m3;
-    } else {
-      dl = 1; if (r3 > 0.42) dl = -1; if (r3 > 0.84) dl = 2; if (r3 > 0.92) dl = -2;
-      if (mi == 0) m0 = dl; if (mi == 1) m1 = dl; if (mi == 2) m2 = dl; if (mi == 3) m3 = dl;
-    }
-    mi = (mi + 1) % 4;
-    let tgt = sH * top;
-    if (lpos + dl > tgt + 4) dl = -abs(dl);
-    if (lpos + dl < tgt - 4) dl = abs(dl);
-    lpos = clamp(lpos + dl, 0, top);
-    let deg = lpos % nd; let oc = floor(lpos / nd);
-    let lr = 1;
-    if (dw == 0) {
-      if (deg == 1) lr = 1.125; if (deg == 2) lr = 1.25; if (deg == 3) lr = 1.375; if (deg == 4) lr = 1.5; if (deg == 5) lr = 1.625; if (deg == 6) lr = 1.75;
-    } else if (dw == 1) {
-      if (deg == 1) lr = 1.125; if (deg == 2) lr = 1.25; if (deg == 3) lr = 1.375; if (deg == 4) lr = 1.5; if (deg == 5) lr = 1.75;
-    } else if (dw == 2) {
-      if (deg == 1) lr = 1.0625; if (deg == 2) lr = 1.125; if (deg == 3) lr = 1.1875; if (deg == 4) lr = 1.375; if (deg == 5) lr = 1.5; if (deg == 6) lr = 1.625; if (deg == 7) lr = 1.75; if (deg == 8) lr = 1.875;
-    } else if (dw == 3) {
-      if (deg == 1) lr = 1.125; if (deg == 2) lr = 1.25; if (deg == 3) lr = 1.375; if (deg == 4) lr = 1.5; if (deg == 5) lr = 1.625; if (deg == 6) lr = 1.75;
-    }
-    let lb = sRoot * 4;
-    if (lb < 196) lb = lb * 2; if (lb < 196) lb = lb * 2; if (lb < 196) lb = lb * 2; if (lb < 196) lb = lb * 2;
-    if (lb > 392) lb = lb * 0.5; if (lb > 392) lb = lb * 0.5; if (lb > 392) lb = lb * 0.5; if (lb > 392) lb = lb * 0.5;
-    if (dw == 3) lb = lb * 2;
-    lineT = lb * lr * (1 + oc);
-    lineVel = 0.45 + 0.55 * sFol;
-    lineEnv = 1; lineDec = exp(-1 / (beatSec * 1.1 * sr));
-    if (r4 < 0.16 + 0.3 * (1 - sFol)) { lineDec = exp(-1 / (beatSec * 4 * sr)); lineHold = 3; }   // a held note: the line waits
-    linePan = clamp(sPan * 0.6 + (r3 - 0.5) * 0.3, -1, 1);
+  seed = (seed * 16807) % 2147483647; let r9 = seed / 2147483647;
+  // the voicing of the bed changes every few beats (longer in stillness), never in ladder order
+  if (eStep % 2 == 0) { barLeft = barLeft - 1; }
+  if (barLeft < 1) {
+    barLeft = (2 + floor(r9 * 4)) * (1 + floor(sStill * 2));
+    let dens = clamp(sForm * 1.2 + sEn * 0.5 + sStill * 0.4, 0, 1);
+    seed = (seed * 16807) % 2147483647; let rv1 = seed / 2147483647;
+    vT1 = 0; if (rv1 < (0.12 + 0.88 * dens) * 0.93) vT1 = 1;
+    seed = (seed * 16807) % 2147483647; let rv2 = seed / 2147483647;
+    vT2 = 0; if (rv2 < (0.12 + 0.88 * dens) * 0.86) vT2 = 1;
+    seed = (seed * 16807) % 2147483647; let rv3 = seed / 2147483647;
+    vT3 = 0; if (rv3 < (0.12 + 0.88 * dens) * 0.79) vT3 = 1;
+    seed = (seed * 16807) % 2147483647; let rv4 = seed / 2147483647;
+    vT4 = 0; if (rv4 < (0.12 + 0.88 * dens) * 0.72) vT4 = 1;
+    seed = (seed * 16807) % 2147483647; let rv5 = seed / 2147483647;
+    vT5 = 0; if (rv5 < (0.12 + 0.88 * dens) * 0.65) vT5 = 1;
   }
+  if (durLeft > 0) durLeft = durLeft - 1;
+  if (durLeft < 1) {
+    if (phLeft > 0) {
+      lnPend = 1;
+    } else if (restLeft > 0) {
+      restLeft = restLeft - 1;
+    } else if (sEn > 0.03 && r3 < 0.5 + 0.5 * sFol) {
+      gest = floor(r1 * 4); if (gest == 2 && r2 > 0.4) gest = 1; if (gest == 3 && mD1 == 0) gest = 0;
+      phLeft = 2 + floor(r2 * (2 + sFol * 5)); nIdx = 0;
+      if (gest == 3) { lpi = mFirst; cd1 = 0 - mD1; cd2 = 0 - mD2; }
+      else {
+        lpi = floor(r4 * 7);
+        cd1 = 2 + floor(r2 * 3); if (r3 < 0.5) cd1 = 0 - cd1;
+        cd2 = 1 + floor(r4 * 4); if (cd2 == abs(cd1)) cd2 = cd2 + 1; if (cd1 > 0) cd2 = 0 - cd2;
+      }
+      mFirst = lpi; mD1 = cd1; mD2 = cd2;
+      lnPend = 1;
+    }
+  }
+  if (lnPend > 0) lnJit = floor(r4 * (0.004 + 0.035 * (1 - sFol)) * sr) + 1;
 }
-lineF = lineF + (lineT - lineF) * (1 - exp(-1 / (0.035 * sr)));   // glide
+if (lnPend > 0) { lnJit = lnJit - 1; }
+if (lnPend > 0 && lnJit < 1) {
+  lnPend = 0;
+  seed = (seed * 16807) % 2147483647; let r10 = seed / 2147483647;
+  seed = (seed * 16807) % 2147483647; let r11 = seed / 2147483647;
+  seed = (seed * 16807) % 2147483647; let r12 = seed / 2147483647;
+  let st = 0;
+  if (nIdx > 0) {
+    if (gest == 0 || gest == 3) { st = cd2; if (nIdx % 2 == 1) st = cd1; }
+    if (gest == 1) { st = 0 - 1 - floor(r10 * 2); if (nIdx == 1) st = 3 + floor(r10 * 3); }
+    if (gest == 2) { st = 0; if (phLeft == 1) st = cd1 * 2; }
+    if (r11 < 0.1 + 0.25 * sEdge * sEn) { loc = loc + 1; if (r12 < 0.5) loc = loc - 2; }   // octave displacement
+    loc = clamp(loc, -1, 1); if (r12 > 0.8) loc = loc * 0.5;
+    loc = floor(loc + 0.5);
+  }
+  let np = 9;
+  if (dw == 1) np = 9;
+  if (dw == 2) np = 9;
+  if (dw == 3) np = 7;
+  lpi = lpi + st;
+  if (lpi > np) lpi = np + np - lpi; if (lpi < 0) lpi = 0 - lpi; lpi = clamp(lpi, 0, np);
+  let lh = 1;
+  if (dw == 0) {
+    if (lpi == 0) lh = 1; if (lpi == 1) lh = 2; if (lpi == 2) lh = 3; if (lpi == 3) lh = 4; if (lpi == 4) lh = 6; if (lpi == 5) lh = 5; if (lpi == 6) lh = 7; if (lpi == 7) lh = 9; if (lpi == 8) lh = 11; if (lpi == 9) lh = 13;
+  } else if (dw == 1) {
+    if (lpi == 0) lh = 2; if (lpi == 1) lh = 3; if (lpi == 2) lh = 4; if (lpi == 3) lh = 6; if (lpi == 4) lh = 5; if (lpi == 5) lh = 10; if (lpi == 6) lh = 9; if (lpi == 7) lh = 7; if (lpi == 8) lh = 14; if (lpi == 9) lh = 11;
+  } else if (dw == 2) {
+    if (lpi == 0) lh = 4; if (lpi == 1) lh = 6; if (lpi == 2) lh = 7; if (lpi == 3) lh = 9; if (lpi == 4) lh = 11; if (lpi == 5) lh = 13; if (lpi == 6) lh = 14; if (lpi == 7) lh = 15; if (lpi == 8) lh = 17; if (lpi == 9) lh = 19;
+  } else if (dw == 3) {
+    if (lpi == 0) lh = 16; if (lpi == 1) lh = 24; if (lpi == 2) lh = 32; if (lpi == 3) lh = 40; if (lpi == 4) lh = 28; if (lpi == 5) lh = 36; if (lpi == 6) lh = 44; if (lpi == 7) lh = 52;
+  }
+  let cR = 260 * exp(sH * 0.9); if (dw == 3) cR = cR * 1.6;   // register centre, about C4 to G4 (higher for 風); two octaves around it
+  let f = sRoot * lh; if (loc > 0) f = f * 2; if (loc < 0) f = f * 0.5;
+  if (f < cR * 0.5) f = f * 2; if (f < cR * 0.5) f = f * 2; if (f < cR * 0.5) f = f * 2; if (f < cR * 0.5) f = f * 2; if (f < cR * 0.5) f = f * 2; if (f < cR * 0.5) f = f * 2;
+  if (f > cR * 2.3) f = f * 0.5; if (f > cR * 2.3) f = f * 0.5; if (f > cR * 2.3) f = f * 0.5; if (f > cR * 2.3) f = f * 0.5; if (f > cR * 2.3) f = f * 0.5; if (f > cR * 2.3) f = f * 0.5;
+  lineT = f;
+  let rd = (r10 + r12) * 0.5; let d = 1; if (rd > 0.3 + 0.4 * sFol) d = 2; if (rd > 0.7 + 0.2 * sFol) d = 3; if (rd > 0.94) d = 5;
+  phLeft = phLeft - 1;
+  let vel = 0.62 + 0.25 * r11; if (nIdx == 0) vel = 1;
+  if (phLeft < 1) { d = d + 2; vel = 0.55; restLeft = floor(r12 * (6 - 5.5 * sFol)); }   // phrase end: longer, softer, then breathe
+  durLeft = d;
+  lineVel = vel * (0.45 + 0.55 * sFol);
+  lineEnv = 1; lineDec = exp(-1 / ((0.1 + d * beatSec * 0.45) * sr));
+  linePan = clamp(sPan * 0.6 + (r12 - 0.5) * 0.35, -1, 1);
+  nIdx = nIdx + 1;
+}
+lineF = lineF + (lineT - lineF) * (1 - exp(-1 / (0.022 * sr)));   // a short glide
 lineEnv = lineEnv * lineDec;
 lineAmp = lineAmp + (lineEnv * lineVel - lineAmp) * kG;
 linePh = linePh + lineF / sr; if (linePh >= 1) linePh = linePh - 1;

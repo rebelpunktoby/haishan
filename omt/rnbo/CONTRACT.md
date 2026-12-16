@@ -64,12 +64,13 @@ If the patch file won't open in your Max version: make a new patcher, add `rnbo~
 
 7-bit CC is coarse (128 steps). Fine for designing; the web export gets full-resolution values.
 
-## The voice (v0.2)
+## The voice (v0.3)
 
 `tools/voice.py` is the sound; `tools/gen.py` writes it into `src/`. Never loaded in Max yet, only checked by simulation (`tools/sim.py`, `tools/demo.js`).
 
 - **Bed:** every partial drifts a few cents and beats against its twin in the other ear. 火 is slightly stretched. Stillness lets the partials breathe in turn. Above about half energy the bed leans on the eighth notes.
-- **Line:** on the eighth-note grid, steps more than leaps, repeats its own four-step shape, leans toward the register `height` points at, sometimes holds a note.
+- **Line:** phrases, not scales. Each phrase has a gesture (an interval cell, a leap that falls back, a repeated note that breaks away, or an answer: the last cell upside down), an uneven length and uneven note values, then a rest. Pitches jump through the leading world's partials, folded into two octaves around where `height` points. Notes land a little behind the grid when the body is slow.
+- **Bed voicing:** which partials sound is redrawn every few beats (longer in stillness), in no fixed order; form and energy set how many.
 - **Strike:** two voices so tails overlap. 土 low and woody · 水 soft and round · 火 short and hard · 風 long and glassy. `hitamt` sets level and brightness.
 - **Storm:** grains of pitched noise on the Euclidean sixteenths, tuned to the leading world's partials.
 - **Edge:** bed, line and storm fold as edge × energy rises; the bell stays clean.
