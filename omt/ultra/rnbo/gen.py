@@ -60,6 +60,10 @@ for i in range(9):
     for q in range(3):
         w(f"@state g{i}{q}y1 = 0; @state g{i}{q}y2 = 0; @state g{i}{q}a1 = 0; @state g{i}{q}a2 = 0;")
     w(f"@state d{i} = -1; @state tk{i} = 0; @state xs{i} = 0;")
+w("@state rmr = 0; @state rka = 1; @state rkb = 1; @state rlL = 0; @state rlR = 0; @state dkL = 0; @state dkR = 0;")
+w("@state m0y1 = 0; @state m0y2 = 0; @state m0a = 0; @state m0b = 0; @state m1y1 = 0; @state m1y2 = 0; @state m1a = 0; @state m1b = 0;")
+for i in range(13):
+    w(f"@state s{i}r = 0; @state s{i}la = 0; @state s{i}ra = 0; @state s{i}b = 0; @state s{i}l1 = 0; @state s{i}l2 = 0; @state s{i}r1 = 0; @state s{i}r2 = 0;")
 w("")
 w("function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }")
 w("function bipolar() { return rnd() * 2 - 1; }")
@@ -157,6 +161,52 @@ for i, m in enumerate(GL):
     w(f"  let s = (y0 + y1 + y2) * 1.1;")
     w(f"  outL = outL + s * {gl:.4f}; outR = outR + s * {gr:.4f};")
     w("}")
+# ---------- the room (Acoustic System §6): modes and strings only, so it stays scalar and cannot ring by itself ----------
+CS = 343.0
+ROOM_D, ROOM_H = 9.0, 7.0                 # upper target case: octagon 9 m across flats, 7 m high, about 470 m3
+MODES = [3 * CS / (2 * ROOM_D), 6 * CS / (2 * ROOM_D)]   # 57.2 and 114.3 Hz: beside the pedals, never on them (decision J)
+STR = [110.0, 165.0, 220.0, 330.0, 440.0, 495.0, 550.0, 660.0, 770.0, 880.0,   # A1 / A2 / E3 strings and the partials they answer
+       587.33, 349.23, 523.25]                                                 # D2 and F2 strings: spring and autumn notes
+SPREAD = 1.2                              # cents either side of the unison; left and right strings beat slowly
+STR_G, MODE_G = 2.4, 1.5
+w("// ---- the room: an octagon 9 m across and 7 m high. No delay lines, only what the building has:")
+w("// two cross-room modes beside the pedals (57.2 and 114.3 Hz) and 24 sympathetic strings on the north side.")
+w("// The strings are fixed in pitch. Glass wakes them fully; wind only as its pitch sweeps past.")
+w("// Rain wets the surfaces (highs die sooner); shutters seal the ports (bass stays, the room darkens and comes closer);")
+w("// sun dries and lengthens the ring; the room answers from the wall opposite the season's face.")
+w("let wetS = ramp(rS, 0, 10);")
+w("let sunW = ramp(sundt, 0, 3);")
+w("let rin = (outL + outR) * 0.5;")
+w("let rmL = 0; let rmR = 0;")
+w("if (recompute == 1) {")
+w("  rmr = exp(-6.9078 / ((2.2 + 1.0 * shut) * sr));   // sealed ports keep the bass in")
+w("  let fd = 3200 - 1400 * wetS - 1500 * shut; rka = 1 - exp(-twopi * fd / sr);")
+w("  let fo = 9000 - 7200 * shut; rkb = 1 - exp(-twopi * fo / sr);")
+for i, f in enumerate(MODES):
+    w(f"  m{i}a = 2 * rmr * cos(twopi * {f:.3f} / sr); m{i}b = (1 - rmr) * 2 * sin(twopi * {f:.3f} / sr);")
+for i, f in enumerate(STR):
+    T0 = 8.0 * (110.0 / f) ** (1 / 3)
+    hw = min(1.0, f / 880.0)
+    fl, fr = f * 2 ** (-SPREAD / 1200), f * 2 ** (SPREAD / 1200)
+    w(f"  s{i}r = exp(-6.9078 / ({T0:.3f} * (1 + 0.15 * sunW) * (1 - {0.45 * hw:.3f} * wetS) * sr));   // {f:g} Hz, dry ring {T0:.1f} s")
+    w(f"  s{i}la = 2 * s{i}r * cos(twopi * {fl:.4f} / sr); s{i}ra = 2 * s{i}r * cos(twopi * {fr:.4f} / sr); s{i}b = (1 - s{i}r) * 2 * sin(twopi * {f:.3f} / sr);")
+w("}")
+for i, f in enumerate(MODES):
+    w(f"// room mode {f:.1f} Hz")
+    w(f"{{ let y = m{i}b * rin + m{i}a * m{i}y1 - rmr * rmr * m{i}y2; m{i}y2 = m{i}y1; m{i}y1 = y; let o = y * {MODE_G} * (0.6 + 0.4 * shut); rmL = rmL + o; rmR = rmR + o; }}")
+for i, f in enumerate(STR):
+    g = STR_G * (f / 440.0) ** 0.3 * (0.5 if f < 300 else 1.0)   # the glass partials speak most; the pedal octave is kept low so it cannot boom
+    w(f"// strings answering {f:g} Hz, {SPREAD} cents either side")
+    for side in ("l", "r"):
+        tgt = "rmL" if side == "l" else "rmR"
+        w(f"{{ let y = s{i}b * rin + s{i}{side}a * s{i}{side}1 - s{i}r * s{i}r * s{i}{side}2; s{i}{side}2 = s{i}{side}1; s{i}{side}1 = y; {tgt} = {tgt} + y * {g:.4f}; }}")
+w("// soffit and wet air take the top off the room's answer")
+w("rlL = rlL + (rmL - rlL) * rka; rlR = rlR + (rmR - rlR) * rka;")
+w(f"let fp = seasonI == 0 ? {FACE_PAN[0]} : (seasonI == 1 ? {FACE_PAN[1]} : (seasonI == 2 ? {FACE_PAN[2]} : {FACE_PAN[3]}));")
+w("let rg = 0.75 + 0.25 * (shut > wetS ? shut : wetS);   // open and dry, the skywell lets the room out")
+w("// behind closed shutters everything is nearer and darker")
+w("dkL = dkL + (outL - dkL) * rkb; dkR = dkR + (outR - dkR) * rkb;")
+w("outL = dkL + rlL * rg * (1 + 0.3 * fp); outR = dkR + rlR * rg * (1 - 0.3 * fp);")
 w("out1 = tanh(outL * gain * 1.2);")
 w("out2 = tanh(outR * gain * 1.2);")
 open('temple.codebox.txt', 'w').write('\n'.join(L) + '\n')
