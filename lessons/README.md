@@ -38,7 +38,7 @@ It is unlisted (`noindex`), English first, 中文 one tap away (`?zh` opens it i
 - the vertical 海山創意音樂工作室 title, with its three columns appearing only in 中文;
 - in English, the headline and the poem;
 - "HAISHAN" on the rock (English only);
-- a paper label where the poster's QR sat.
+- a soft frosted label where the poster's QR sat.
 
 **Spacing.** It uses the golden ratio. `--H` is the headline size:
 - the gap above the poem is `--H × 1.618`;
