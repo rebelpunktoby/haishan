@@ -270,3 +270,29 @@ Hard rules:
 ---
 
 *Sources: Janata 2009, Cerebral Cortex 19(11):2579–2594 (doi:10.1093/cercor/bhp008) · Jakubowski & Eerola 2022, JARMAC (doi:10.1016/j.jarmac.2021.09.002) · Smalley et al. 2023, J. Environmental Psychology 89:102060.*
+
+---
+
+## Status — run 2 (15 Dec): T2 built on branch `travel-t2`, **not merged, not live**
+
+| Item | Built | Check |
+|---|---|---|
+| Going | One breath of here, 8 breaths out (the last one still: no rest, no answer), then `setMoment(target, true)` once. Breath lengthens 10 → 13, the light closes through the middle, the answering line falls. [D] | Arrives about 100 s after Travel. No console errors. |
+| Return | "Return · 回來" button: 5 breaths back to now, the line rises, the breath returns. Lands on the present and keeps sounding. [D] | Lands on today's date, page state `here`, no errors. |
+| C1 room | `holdRoom` on for the whole passage; core changes hour/season once, at the midpoint | — |
+| C2 conductor | New unset engine field `passage`: conductor keeps its section, no rests; `{ still: true }` also quiets the answer. On arrival the section starts fresh (arrival = home). | Main page never sets it. |
+| C3 breaths | The glide is asked breath by breath through `momentAt` (`askMoment` in `travel.js`) | — |
+| C4 years | Passage voice in `travel.js`: soft sine glows (0.3 s rise) on the room's open partials, at most 3 a breath, dense in the middle; long gaps compress the years | No spike above 4 kHz (peak −28 dB or lower) |
+| C5 register | One sine slides between the two seasons' octaves, only when they differ | — |
+| Same link, same sound | On arrival the engine's and the room's generators restart from the link's seed | Two journeys from different "nows" (2022 and 2026) to the same link: identical breath plan after arrival |
+| Levels | Takes recorded live from the page: 1 yr −15.4 LUFS, 10 yr −16.6, 30 yr −18.3; peaks −3.5 to −3.9 dBFS | Inside the mix range. **Limiter action not measured directly.** |
+| Main page | `engine_core.js`, `room.js`, `index.html`, `app_v5.js` untouched; `engine_v3.js` gains 4 lines that do nothing unless `passage` is set | **Before/after render of `/circadian/` not run yet. Do this before merging.** |
+
+**Not done / next:**
+1. Before/after check of the main page (plan and levels), then the author listens, then merge on "push".
+2. The place layer (`env.js`) is not restarted on arrival, so wind/rain choices can differ slightly by journey; the breath plan does not.
+3. Brief's "last 20 s cover only the final 24 hours" pacing is not built; the glide is one ease-in-out curve.
+4. Within one hour of now there is no journey (here is already there).
+5. T3 (session and trace) not started.
+
+**New questions for the author:** Is 8 breaths (about 100 s) the right length before arriving, and should a shared link skip the journey? Button words 回來 / "Return", and the passage lines 往彼時 / 歸此刻: keep or rewrite? After Return, keep sounding now, or fade to silence?
