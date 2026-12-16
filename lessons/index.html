@@ -41,6 +41,11 @@ h1 .en .l:nth-child(2){font-style:italic;letter-spacing:0}
 h1 .en .l:nth-child(2){padding-left:.75em}h1 .en .l:nth-child(3){padding-left:1.5em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html[lang="zh-Hant"] .rock{display:none}
+/* the three columns only speak in 中文, arriving one by one */
+.cols span{opacity:0;visibility:hidden;transform:translateY(-.8rem);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+html[lang="zh-Hant"] .cols span{opacity:1;visibility:visible;transform:none;transition:opacity 1.6s ease var(--cd),transform 2.2s cubic-bezier(.2,.7,.2,1) var(--cd),visibility 0s var(--cd)}
+.cols span:nth-child(1){--cd:.2s}.cols span:nth-child(2){--cd:.75s}.cols span:nth-child(3){--cd:1.3s}
+@media(prefers-reduced-motion:reduce){.cols span,html[lang="zh-Hant"] .cols span{transition:none;transform:none}}
 html[lang="zh-Hant"] .verse{border-top:0;padding-top:0;margin-top:1rem}
 h1 .zh{font-family:"Noto Serif TC",serif;font-weight:300;font-size:min(calc(var(--w)*.074),2.3rem);line-height:1.62;letter-spacing:.16em}
 h1 .zh .pn{letter-spacing:0}h1 .zh .l:nth-child(2){padding-left:1em}h1 .zh .l:nth-child(3){margin-top:.55em}h1 .zh .l:nth-child(4){padding-left:1em}h1 .zh .l:nth-child(5){padding-left:2em}
