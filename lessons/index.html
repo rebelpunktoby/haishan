@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1E1D19;--soft:#45433A;--pine:#2A3824;--pad:1.4rem;--w:min(100vw,44rem)}
+:root{--H:min(calc(var(--w)*.092),3.1rem);--ink:#1E1D19;--soft:#45433A;--pine:#2A3824;--pad:1.4rem;--w:min(100vw,44rem)}
 *{box-sizing:border-box;margin:0}
 body{background:#D9D2C1;color:var(--ink);font-family:"EB Garamond","Noto Serif TC",Georgia,serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -36,9 +36,9 @@ nav button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-
 .top{padding:1.1rem 7.1rem 0 0;min-height:17.4rem}
 .l{display:block}
 h1{font-weight:400}
-h1 .en{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:300;font-size:min(calc(var(--w)*.092),3.1rem);line-height:1.16;letter-spacing:.035em}
+h1 .en{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:300;font-size:var(--H);line-height:1.236;letter-spacing:.035em}
 h1 .en .l:nth-child(2){font-style:italic;letter-spacing:0}
-h1 .en .l:nth-child(2){padding-left:.75em}h1 .en .l:nth-child(3){padding-left:1.5em}
+h1 .en .l:nth-child(2){padding-left:.618em}h1 .en .l:nth-child(3){padding-left:1.236em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html[lang="zh-Hant"] .rock{display:none}
 /* the three columns only speak in 中文, arriving one by one */
@@ -49,14 +49,15 @@ html[lang="zh-Hant"] .cols span{opacity:1;visibility:visible;transform:none;tran
 html[lang="zh-Hant"] .verse{border-top:0;padding-top:0;margin-top:1rem}
 h1 .zh{font-family:"Noto Serif TC",serif;font-weight:300;font-size:min(calc(var(--w)*.074),2.3rem);line-height:1.62;letter-spacing:.16em}
 h1 .zh .pn{letter-spacing:0}h1 .zh .l:nth-child(2){padding-left:1em}h1 .zh .l:nth-child(3){margin-top:.55em}h1 .zh .l:nth-child(4){padding-left:1em}h1 .zh .l:nth-child(5){padding-left:2em}
-.poem{margin-top:2.6rem;max-width:21rem;font-size:min(calc(var(--w)*.0445),1.28rem);line-height:1.42}
-.poem .l:nth-child(2),.poem .l:nth-child(4){padding-left:1.3em}.poem .l:nth-child(3){padding-left:2.6em}
+.poem{margin-top:calc(var(--H)*1.618);max-width:21rem;font-size:min(calc(var(--w)*.0445),1.28rem);line-height:1.618}
+.verse.full+.poem{margin-top:calc(var(--H)*.618)}
+.poem .l:nth-child(2),.poem .l:nth-child(4){padding-left:1em}.poem .l:nth-child(3){padding-left:1.618em}
 .verse .l:nth-child(2){padding-left:1.1em}.verse .l:nth-child(3){padding-left:2.2em}.verse .l:nth-child(4){margin-top:.7em}.verse.full .l{padding-left:0;margin-top:0}
 .verse{margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(42,56,36,.32);max-width:21rem;font-size:min(calc(var(--w)*.041),1.12rem);line-height:1.45;color:var(--soft)}
 html[lang="zh-Hant"] .verse{line-height:1.7}
 
 .nw{white-space:nowrap}
-.home{display:inline-block;margin-top:.9rem;padding:.6rem 0;font-size:1.05rem;text-underline-offset:.3em;text-decoration-thickness:1px}
+.home{display:inline-block;margin-top:1.618rem;padding:.6rem 0;font-size:1.05rem;text-underline-offset:.3em;text-decoration-thickness:1px}
 /* on the rock, as on the poster */
 .rock{position:absolute;left:var(--pad);bottom:1.4rem;color:#F3EEE2;line-height:1.25}
 .rock b{display:block;font-weight:400;font-size:.82rem;letter-spacing:.3em;text-transform:uppercase}
