@@ -273,7 +273,7 @@ Hard rules:
 
 ---
 
-## Status — run 2 (15 Dec): T2 built on branch `travel-t2`, **not merged, not live**
+## Status — run 2 (15 Dec): T2 built, checked against the main page, **merged and live on the author's "push"**
 
 | Item | Built | Check |
 |---|---|---|
@@ -286,10 +286,12 @@ Hard rules:
 | C5 register | One sine slides between the two seasons' octaves, only when they differ | — |
 | Same link, same sound | On arrival the engine's and the room's generators restart from the link's seed | Two journeys from different "nows" (2022 and 2026) to the same link: identical breath plan after arrival |
 | Levels | Takes recorded live from the page: 1 yr −15.4 LUFS, 10 yr −16.6, 30 yr −18.3; peaks −3.5 to −3.9 dBFS | Inside the mix range. **Limiter action not measured directly.** |
-| Main page | `engine_core.js`, `room.js`, `index.html`, `app_v5.js` untouched; `engine_v3.js` gains 4 lines that do nothing unless `passage` is set | **Before/after render of `/circadian/` not run yet. Do this before merging.** |
+| Main page | `engine_core.js`, `room.js`, `index.html`, `app_v5.js` untouched; `engine_v3.js` gains 4 lines that do nothing unless `passage` is set | Before/after offline renders at 01, 07:30, 14, 18:12 (seed 4242, 45 s): breath plans identical, level identical to 0.001 dB, peaks identical. Page loads with no errors. |
+| Arrival vs direct | — | Same link, 45 s: after a journey −22.8 LUFS, started directly −21.4 (within 1.4 LU). |
+| Glide level | The passage voice adds no measurable level; the glide moves between the two moments' own levels (a winter night here peaks about 6 LU above a summer afternoon there). | The brief's "within ±2 LU of the arrival" cannot hold when the two moments differ by more than that. Left as is; author to judge by ear. |
 
 **Not done / next:**
-1. Before/after check of the main page (plan and levels), then the author listens, then merge on "push".
+1. The author listens on the live page and answers the questions below.
 2. The place layer (`env.js`) is not restarted on arrival, so wind/rain choices can differ slightly by journey; the breath plan does not.
 3. Brief's "last 20 s cover only the final 24 hours" pacing is not built; the glide is one ease-in-out curve.
 4. Within one hour of now there is no journey (here is already there).

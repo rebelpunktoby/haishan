@@ -450,6 +450,7 @@ function applyLang() {
   $("langToggle").setAttribute("aria-label", lang === "zh" ? "Switch to English" : "Switch to Traditional Chinese");
   $("pauseBtn").textContent = document.body.classList.contains("paused") ? t("resume") : t("pause");
   fillPlaces(); if (T0) { syncPicker(); render(); }
+  if (passageUI) say(t(passageUI.dir === "going" ? "going" : "coming"));
 }
 $("langToggle").addEventListener("click", () => { lang = lang === "zh" ? "en" : "zh"; applyLang(); });
 
