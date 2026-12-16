@@ -1169,6 +1169,74 @@ section.block .seclabel .tx{opacity:.3;}
 section.block.lit .seclabel .tx{opacity:.58;}
 .row .title .role,.wt-r,.perf .v,.orm-r,.links a{color:var(--haze);}
 .perf .v,.wt-t,.orm-t{color:var(--mist);}
+/* 14 · Other work as three doors, Contact as one voice and three ways to listen */
+section.block.other .row{position:relative;overflow:hidden;isolation:isolate;min-height:16rem;padding:1.3rem 1.2rem 1.2rem;border:0;border-top:1px solid color-mix(in srgb,var(--dc) 70%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--dc) 9%,transparent),transparent 75%);}
+section.block.other .row::before{content:attr(data-mark);position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font-family:var(--zh-hand),var(--serif);font-weight:600;font-size:clamp(6rem,4rem + 6vw,10rem);line-height:1;letter-spacing:-.04em;
+  color:var(--dc);opacity:.12;transition:opacity 1.2s var(--ease),transform 1.6s var(--ease);}
+section.block.other .row:hover::before,section.block.other .row:focus-visible::before{opacity:.26;transform:translateY(-.06em);}
+section.block.other .row::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--dc);transform:scaleX(.18);transform-origin:left;transition:transform 1.2s var(--ease);}
+section.block.other .row:hover::after,section.block.other .row:focus-visible::after{transform:none;}
+section.block.other .row .title{display:flex;flex-direction:column;gap:.7rem;}
+section.block.other .row .title .role{display:flex;flex-direction:column;gap:.55rem;max-width:22ch;}
+section.block.other .row .title .role .seg{display:block;}
+section.block.other .row .title .role .seg:last-child{order:-1;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dc);}
+section.block.other .row .title .role .seg:not(:last-child){font-size:.95rem;line-height:1.45;color:var(--haze);}
+body.lang-zh section.block.other .row .title .role .seg:last-child{font-family:"Noto Serif TC",serif;font-size:.78rem;letter-spacing:.3em;}
+section.block.other .row .title>span:first-child{order:1;}
+section.block.other .row .title .role{order:2;}
+section.block.other .row .meta .yr{font-size:1rem;transition:transform .8s var(--ease);display:inline-block;}
+section.block.other .row:hover .meta .yr{transform:translate(4px,-4px);}
+@media(max-width:759px){
+  section.block.other .rows{gap:1rem;}
+  section.block.other .row{min-height:9.5rem;display:grid;grid-template-columns:1fr auto;align-items:end;padding:1.1rem 1rem 1rem;}
+  section.block.other .row::before{font-size:6.5rem;}
+}
+/* Contact: email is the voice; the rest is where to listen */
+section.block#contact .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.6rem;max-width:640px;}
+#contact .links a{border-top:0;padding:1rem 0 .4rem;align-items:flex-end;}
+#contact .links a:first-child{grid-column:1 / -1;padding:0 0 1.6rem;margin-bottom:1.2rem;border-bottom:1px solid color-mix(in srgb,var(--rc) 30%,var(--line));}
+#contact .links a:first-child > span:first-child{font-family:var(--serif);font-weight:300;font-size:clamp(1.35rem,1rem + 1.5vw,2.1rem);letter-spacing:-.01em;color:var(--mist);word-break:break-all;}
+#contact .links a:first-child .k{display:block;margin-bottom:.6rem;font-size:.62rem;}
+#contact .links a:first-child br{display:none;}
+#contact .links a:first-child .arr{font-size:1.3rem;color:var(--rc2);}
+#contact .links a:first-child:hover{padding-left:0;}
+#contact .links a:first-child:hover > span:first-child{color:var(--rc2);}
+#contact .links a:not(:first-child){font-size:.78rem;color:var(--faint);flex-direction:column;align-items:flex-start;gap:.35rem;}
+#contact .links a:not(:first-child) .k{font-family:var(--serif);font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--mist);}
+body.lang-zh #contact .links a:not(:first-child) .k{letter-spacing:.06em;}
+#contact .links a:not(:first-child) .arr{position:absolute;opacity:0;}
+#contact .links a:not(:first-child){position:relative;border-bottom:0;}
+#contact .links a:not(:first-child) > span:first-child{display:flex;flex-direction:column;gap:.3rem;}
+#contact .links a:not(:first-child) br{display:none;}
+#contact .links a:not(:first-child) .k::after{content:" ↗";font-family:var(--mono);font-size:.7rem;color:var(--rc2);}
+#contact .links a:not(:first-child):hover{padding-left:0;}
+#contact .links a:not(:first-child):hover .k{color:var(--rc);}
+@media(max-width:600px){
+  section.block#contact .links{display:flex;flex-direction:row;flex-wrap:wrap;column-gap:1.6rem;max-width:100%;}
+  #contact .links a:first-child{flex-basis:100%;}
+  #contact .links a:not(:first-child){flex:0 0 auto;width:auto;padding-top:.2rem;}
+  #contact .links a{min-width:0;}
+  #contact .links a:first-child > span:first-child{font-size:clamp(1.15rem,5.4vw,1.6rem);min-width:0;}
+  #contact .links a:not(:first-child) > span:first-child{font-size:0;}
+  #contact .links a:not(:first-child) .k{font-size:1.02rem;white-space:nowrap;}
+}
+/* 15 · small living things in the last rooms */
+#contact .links{position:relative;}
+.copy-mail{position:absolute;right:0;top:0;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);background:none;border:1px solid var(--line);border-radius:99px;padding:.35rem .7rem;cursor:pointer;transition:color .4s,border-color .4s;}
+.copy-mail:hover{color:var(--mist);border-color:var(--haze);}
+.copy-mail.ok{color:var(--ink);background:var(--rc,#8FE3D2);border-color:var(--rc,#8FE3D2);}
+body.lang-zh .copy-mail{font-family:"Noto Serif TC",serif;font-size:.72rem;letter-spacing:.12em;}
+/* the email's rule draws in when the room is lit */
+#contact .links a:first-child{border-bottom-color:transparent;position:relative;}
+#contact .links a:first-child::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--rc2,#E8D47A),color-mix(in srgb,var(--rc) 40%,transparent) 60%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 2.4s var(--ease) .3s;}
+#contact.lit .links a:first-child::after{transform:none;}
+/* the doors: one slow pass of light when the room is first lit */
+section.block.other .row .title::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--dc) 16%,transparent) 50%,transparent 70%);transform:translateX(-100%);pointer-events:none;}
+section.block.other.lit .row .title::before{animation:doorSweep 3.2s var(--ease) 1 both;}
+section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}section.block.other.lit .row:nth-child(3) .title::before{animation-delay:.7s}
+@keyframes doorSweep{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){section.block.other.lit .row .title::before{animation:none}#contact .links a:first-child::after{transition:none}}
 </style>
 </head>
 <body>
@@ -1494,15 +1562,15 @@ section.block.lit .seclabel .tx{opacity:.58;}
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_other">Other work</span><span class="tx" aria-hidden="true">其他</span><span class="rule"></span><span class="idx" data-i18n="idx_other"></span></div>
       <div class="rows">
-        <a class="row" href="https://a8recordingnyc.studio/" target="_blank" rel="noopener" data-reveal>
+        <a class="row" href="https://a8recordingnyc.studio/" target="_blank" rel="noopener" data-reveal data-mark="A8">
           <div class="title"><span>A8 Recording</span><span class="role" data-i18n="ow1_role">Founder, director &amp; producer · Recording studio</span></div>
           <div class="meta"><span class="yr">↗</span></div>
         </a>
-        <a class="row" href="https://project21design.com/" target="_blank" rel="noopener" data-reveal>
+        <a class="row" href="https://project21design.com/" target="_blank" rel="noopener" data-reveal data-mark="21">
           <div class="title"><span>PROJECT21</span><span class="role" data-i18n="ow2_role">Art Director · Design studio</span></div>
           <div class="meta"><span class="yr">↗</span></div>
         </a>
-        <a class="row" href="https://xikanglai.art/" target="_blank" rel="noopener" data-reveal>
+        <a class="row" href="https://xikanglai.art/" target="_blank" rel="noopener" data-reveal data-mark="賴">
           <div class="title"><span data-i18n="ow3_title">Xikang Lai 賴錫康</span><span class="role" data-i18n="ow3_role">Creative Director &amp; Collaborator · Sculpture</span></div>
           <div class="meta"><span class="yr">↗</span></div>
         </a>
@@ -1524,7 +1592,7 @@ section.block.lit .seclabel .tx{opacity:.58;}
       <h2 class="contact-head" data-reveal data-i18n="contact_head"><span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span></h2>
       <p class="mentor" data-reveal><span class="lbl" data-i18n="lbl_based">Based</span><b data-i18n="based_cities">Mexico City · New York</b><span class="ls-line"><span class="lbl" data-i18n="link_ls_k">Lessons</span><b><button class="ls-t" id="lsT" type="button" aria-expanded="false" aria-controls="lsFold"><span data-i18n="link_ls_v">A few private students, any level</span><i aria-hidden="true">+</i></button></b></span><span class="ls-fold" id="lsFold"><span class="ls-in"><span class="ls-a" data-i18n="ls_a">Anyone can press a key.<br>What you hear in it<br>keeps changing<br>for as long as you play.</span><span data-i18n="ls_b">Come with nothing,<br>or with years of playing.</span><span class="ls-go"><a href="mailto:Tobycantonese@gmail.com" data-i18n="ls_w">Write to me →</a><a href="/lessons/" data-i18n="ls_p">Open the page ↗</a></span></span></span></p>
       <div class="links" data-reveal>
-        <a href="mailto:Tobycantonese@gmail.com"><span><span class="k" data-i18n="link_email_k">Email</span><br>Tobycantonese@gmail.com</span><span class="arr">→</span></a>
+        <a href="mailto:Tobycantonese@gmail.com"><span><span class="k" data-i18n="link_email_k">Email</span><br>Tobycantonese@gmail.com</span><span class="arr">→</span></a><button class="copy-mail" id="copyMail" type="button" data-i18n="copy_mail">Copy address</button>
         <a href="https://soundcloud.com/tobyhysan" target="_blank" rel="noopener"><span><span class="k" data-i18n="link_sc_k">SoundCloud</span><br>soundcloud.com/tobyhysan</span><span class="arr">↗</span></a>
         <a href="https://oceanmountain.bandcamp.com/music" target="_blank" rel="noopener"><span><span class="k" data-i18n="link_bc_k">Bandcamp</span><br>oceanmountain.bandcamp.com</span><span class="arr">↗</span></a>
         <a href="https://linktr.ee/TobyHysan" target="_blank" rel="noopener"><span><span class="k" data-i18n="link_links_k">Links</span><br>linktr.ee/TobyHysan</span><span class="arr">↗</span></a>
@@ -1603,7 +1671,7 @@ section.block.lit .seclabel .tx{opacity:.58;}
       npress_sub:{en:"Vinyl & CD · Summer 2027 · reserve now",zh:"黑膠與 CD · 2027 夏 · 現在預訂"},
       press_sub:{en:"Vinyl & CD · Summer 2027 · reserve now",zh:"黑膠與 CD · 2027 夏 · 現在預訂"},
       ow3_title:{en:"山海 OceanMountain",zh:"山海 OceanMountain"},now3_role:{en:"Rebuilding the engine's sound in RNBO",zh:"以 RNBO 重建引擎的聲音"},
-      lbl_based:{en:"Based",zh:"據點"},based_cities:{en:"Mexico City · New York",zh:"墨西哥城 · 紐約"},
+      lbl_based:{en:"Based",zh:"據點"},copy_mail:{en:"Copy address",zh:"複製地址"},copied_mail:{en:"Copied",zh:"已複製"},based_cities:{en:"Mexico City · New York",zh:"墨西哥城 · 紐約"},
       nav_art:{en:"Practice",zh:"實踐"},
       lbl_art:{en:"Practice",zh:"實踐"},
       idx_art:{en:"Improvisation · Systems · Art",zh:"即興 · 系統 · 藝術"},
@@ -1702,7 +1770,7 @@ section.block.lit .seclabel .tx{opacity:.58;}
     function segDots(){
       document.querySelectorAll('.wt-r,.row .title .role,.press-t>span,.perf .p .v small,.up-cta').forEach(function(el){
         if(el.children.length) return; var t=el.textContent; if(t.indexOf(' · ')<0) return;
-        el.innerHTML=''; var parts=t.split(' · '); parts.forEach(function(part,i){ var sp=document.createElement('span'); sp.className='seg'; sp.textContent=part+(i<parts.length-1?' ·':''); el.appendChild(sp); if(i<parts.length-1) el.appendChild(document.createTextNode(' ')); });
+        el.innerHTML=''; var parts=t.split(' · '); parts.forEach(function(part,i){ var sp=document.createElement('span'); sp.className='seg'; sp.textContent=part+(i<parts.length-1&&!el.closest('.other')?' ·':''); el.appendChild(sp); if(i<parts.length-1) el.appendChild(document.createTextNode(' ')); });
       });
     }
     // OMT windows only move while the section is on screen
@@ -1711,6 +1779,10 @@ section.block.lit .seclabel .tx{opacity:.58;}
     (function(){if(matchMedia('(hover: hover)').matches)return;var o=document.getElementById('omt'),rs=[].slice.call(document.querySelectorAll('.orm')),cur=null,q=false;if(!o||!rs.length)return;
       function pick(){q=false;if(!o.classList.contains('live')){if(cur){cur.classList.remove('on');cur=null;}return;}var mid=innerHeight/2,best=null,d=1e9;rs.forEach(function(r){var b=r.querySelector('.orm-win').getBoundingClientRect(),c=Math.abs(b.top+b.height/2-mid);if(c<d&&b.bottom>innerHeight*.2&&b.top<innerHeight*.8){d=c;best=r;}});if(best!==cur){if(cur)cur.classList.remove('on');if(best)best.classList.add('on');cur=best;}}
       addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(pick);}},{passive:true});})();
+    // the email copies in one tap; the address stays the same in both languages
+    (function(){var b=document.getElementById('copyMail');if(!b)return;b.addEventListener('click',function(){
+      var done=function(){var zh=document.body.classList.contains('lang-zh');b.textContent=zh?'已複製':'Copied';b.classList.add('ok');setTimeout(function(){b.classList.remove('ok');b.textContent=document.body.classList.contains('lang-zh')?'複製地址':'Copy address';},1800);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('Tobycantonese@gmail.com').then(done,function(){});});})();
     // Initial State: English
     setYear(); segDots();
     document.getElementById('langToggle').addEventListener('click', function(){ applyLang(lang==='en'?'zh':'en'); });
@@ -1886,7 +1958,7 @@ section.block.lit .seclabel .tx{opacity:.58;}
   els.forEach(function(e){ io.observe(e); });
 })();
 </script>
-<script type="module" src="home-sky.js?v=5"></script>
+<script type="module" src="home-sky.js?v=7"></script>
 <script src="/lang-ease.js?v=1" defer></script>
 </body>
 </html>
