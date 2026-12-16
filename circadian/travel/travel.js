@@ -1,9 +1,9 @@
-// travel.js — OceanMountain · the travel entry (T1)
+// travel.js — OceanMountain · the travel entry (T1 the moment · T2 the passage there and back)
 // A listener chooses a moment: a date, an hour, a place. The sky of that moment is computed again
 // (sky.js) and the engine rings it, then flows forward from there in real time.
 // The engine does not remember; nothing of its past is recalled or replayed (om.memory stays empty).
 // Always 時辰: the moment is carried as true solar time at the place, so no time zone is needed to share it.
-import { OceanMountainV3, leanOf } from "../engine_v3.js?v=8";
+import { OceanMountainV3, leanOf, rng, lightToCutoff, SEASON_OCT } from "../engine_v3.js?v=9";
 import { sunLongitude, moonLongitude, moonPhase, sunTimes, solarHours, sunAltitude, dateFromSolar, solarDayOf, jieqiIndexOf } from "../sky.js?v=2";
 
 const $ = id => document.getElementById(id);
@@ -83,6 +83,8 @@ const MIN_Y = 1900, MAX_Y = 2100;                       // where the low-precisi
 let lang = "en", place = null, T0 = null, atStr = "", playing = false;
 let audioCtx = null, engine = null, master = null, audioT0 = null, uiTimer = null, speakers = true;
 
+let journey = null, passageUI = null, voice = null, hereOverride = null;
+const presentDate = () => (hereOverride != null ? new Date(hereOverride) : new Date());
 const thereNow = () => (engine && audioCtx && audioT0 != null ? new Date(T0.getTime() + Math.max(0, audioCtx.currentTime - audioT0) * 1000) : T0);
 
 // canonical form: Y-M-D h:m of true solar time at the place (what the link carries)
@@ -119,6 +121,7 @@ const I18N = {
   begin: { en: "Travel", zh: "回去" }, hint: { en: "Headphones recommended · Starts softly", zh: "建議使用耳機 · 聲音輕輕淡入" },
   pause: { en: "Pause", zh: "暫停" }, resume: { en: "Resume", zh: "繼續" }, again: { en: "Another moment", zh: "換一刻" },
   phones: { en: "Headphones", zh: "耳機" }, spk: { en: "Speakers", zh: "外放" },
+  ret: { en: "Return", zh: "回來" }, going: { en: "Going there", zh: "往彼時" }, coming: { en: "Coming back", zh: "歸此刻" },
   share: { en: "Copy this moment", zh: "把那一刻寄出去" }, copied: { en: "Copied. The moment is in the link.", zh: "已複製。那一刻在連結裡。" },
   now: { en: "now", zh: "此刻" }, sun: { en: "Sun", zh: "日" }, there: { en: "there", zh: "彼時" },
   pnight: { en: "polar night", zh: "永夜" }, pday: { en: "midnight sun", zh: "永晝" },
@@ -227,7 +230,7 @@ function placeName() {
 }
 function render() {
   if (!T0) return;
-  const m = momentFor(thereNow(), place), ph = drawWheel(m), sc = SHICHEN[m.sc], term = JIEQI[m.jieqi], s = solarDayOf(new Date(m.now.getTime() + 30000), place.lon);
+  const m = passageMoment() || momentFor(thereNow(), place), ph = drawWheel(m), sc = SHICHEN[m.sc], term = JIEQI[m.jieqi], s = solarDayOf(new Date(m.now.getTime() + 30000), place.lon);
   paintSky(m);
   $("rHour").textContent = `${sc[0]}時`;
   $("rLine").textContent = lang === "zh" ? sc[3] : sc[2];
@@ -294,6 +297,95 @@ fPlace.addEventListener("change", () => {
 [fDate, fTime].forEach(el => el.addEventListener("change", () => { if (readPicker()) render(); }));
 $("nowBtn").addEventListener("click", () => { setInstant(new Date()); syncPicker(); render(); });
 
+// ---------- T2 · the passage: between two moments the engine is asked for a glide, written in breaths ----------
+// Going: one breath of here, about 8 breaths out, the last one still, then the moment opens as a new home.
+// Return: about 5 breaths back to now. The room's tail and the conductor are held; the core turns once, at the midpoint;
+// a small passage voice (here, in the app layer) carries the years and the slide of the season's register.   R3
+const GOING = 8, RETURN = 5;
+const ease = p => (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p));
+const cyc = (a, b, n, x) => { let d = (((b - a) % n) + n) % n; if (d > n / 2) d -= n; return (((a + d * x) % n) + n) % n; };   // the short way round
+const lerpN = (a, b, x) => (a == null || b == null ? (x < 0.5 ? a : b) : a + (b - a) * x);
+function between(J, x) {                                 // the sky part-way: hours and seasons by their short way, the year straight
+  const f = J.mf, g = J.mt, lamS = cyc(f.lamS, g.lamS, 360, x), hourF = cyc(f.hourF, g.hourF, 24, x), late = x >= 0.5;
+  return { now: new Date(f.now.getTime() + (g.now - f.now) * x), hourF, riseH: lerpN(f.riseH, g.riseH, x), setH: lerpN(f.setH, g.setH, x),
+    alt: f.alt + (g.alt - f.alt) * x, lamS, jieqi: jieqiIndexOf(lamS), hour: late ? g.hour : f.hour, month: late ? g.month : f.month,   // the core turns once, at the midpoint
+    times: late ? g.times : f.times, sc: shichenIdx(Math.floor(hourF)) };
+}
+function startJourney(dir, from, to) {
+  const mf = momentFor(from, place), mt = momentFor(to, place), K = dir === "going" ? GOING : RETURN;
+  journey = { dir, K, k: dir === "going" ? -1 : 0, mf, mt, to, years: Math.abs(to - from) / 31556952000, carry: 0, r: rng(seedFor(atStr, place.lat, place.lon) + 4041) };
+  passageUI = { dir, J: journey, marks: [], end: null };
+  document.body.classList.add("passage"); document.body.classList.remove("here"); say(t(dir === "going" ? "going" : "coming"));
+  clearInterval(uiTimer); uiTimer = setInterval(render, 400);
+}
+function passageMoment() {                               // what the wheel shows while the passage sounds
+  const U = passageUI; if (!U || !audioCtx) return null;
+  const now = audioCtx.currentTime, M = U.marks;
+  if (U.end != null && now >= U.end) {                   // arrived (the engine plans a breath ahead; the page follows the sound)
+    passageUI = null; document.body.classList.remove("passage"); document.body.classList.toggle("here", U.dir === "return");
+    say(""); clearInterval(uiTimer); uiTimer = setInterval(render, 30000); if (U.dir === "return") syncPicker(); return null;
+  }
+  if (!M.length || now < M[0].t) return U.J.mf;
+  let i = M.length - 1; while (i > 0 && M[i].t > now) i--;
+  const a = M[i], b = M[i + 1] || { t: a.t + 12, x: Math.min(1, a.x + 0.1) };
+  return between(U.J, a.x + (b.x - a.x) * Math.max(0, Math.min(1, (now - a.t) / Math.max(0.1, b.t - a.t))));
+}
+const fold = (f, lo, hi) => { while (f < lo) f *= 2; while (f > hi) f /= 2; return f; };
+function passageVoice(J, at, dur, x0, x1, still) {       // years as soft glints from the room's open partials; the register slides, never steps
+  const ctx = audioCtx, o0 = SEASON_OCT[J.mf.month] ?? 1, o1 = SEASON_OCT[J.mt.month] ?? 1;
+  if (!voice) {
+    const bus = ctx.createGain(); bus.gain.value = 1; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600; lp.Q.value = 0.5;
+    bus.connect(lp); lp.connect(engine.sum); voice = { bus, gl: null };
+    if (o0 !== o1) { const osc = ctx.createOscillator(); osc.type = "sine"; osc.frequency.value = 220 * o0; const g = ctx.createGain(); g.gain.value = 0;
+      osc.connect(g); g.connect(bus); osc.start(at); g.gain.setTargetAtTime(0.05, at, 2.2); voice.gl = { osc, g }; }
+  }
+  if (voice.gl) { voice.gl.osc.frequency.setTargetAtTime(220 * o0 * Math.pow(o1 / o0, x1), at, dur / 2.5); if (still) voice.gl.g.gain.setTargetAtTime(0, at, dur / 4); }
+  if (still) return;
+  J.carry += Math.min(J.years, 3 * J.K - 3) * (x1 - x0);
+  const n = Math.min(3, Math.floor(J.carry)); J.carry -= n;
+  const open = engine.room.modes.filter(m => engine.room.open.has(m.n)); if (!n || !open.length) return;
+  for (let i = 0; i < n; i++) {
+    const f = fold(open[Math.floor(J.r() * open.length)].f, 440, 1760), t = at + dur * (i + 0.3 + 0.4 * J.r()) / n;
+    const osc = ctx.createOscillator(); osc.type = "sine"; osc.frequency.value = f; const g = ctx.createGain(); g.gain.value = 0;
+    const pan = ctx.createStereoPanner(); pan.pan.value = (J.r() - 0.5) * 1.1;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035 + 0.02 * J.r(), t + 0.3); g.gain.setTargetAtTime(0, t + 0.3, 1.1);   // a glow, not a dot
+    osc.connect(g); g.connect(pan); pan.connect(voice.bus); osc.start(t); osc.stop(t + 8);
+  }
+}
+function askMoment(at) {                                 // the engine asks, once per breath
+  const J = journey;
+  if (!J) { if (audioT0 == null) audioT0 = at; return forEngine(momentFor(new Date(T0.getTime() + (at - audioT0) * 1000), place)); }
+  if (J.k < 0) { J.k = 0; return forEngine(J.mf); }      // here: one breath of the present
+  if (J.k < J.K) {                                       // the passage
+    const k = ++J.k, x0 = ease((k - 1) / J.K), x1 = ease(k / J.K), p = k / J.K, still = k === J.K, back = J.dir === "going";
+    engine.passage = { still }; engine.holdRoom = true;
+    engine.state.breath = back ? 10 + 3 * p : 12 - 2 * p;                 // going, the breath lengthens; coming home, it returns
+    engine.cutoff = lightToCutoff(50 - (back ? 14 : 8) * Math.sin(Math.PI * Math.min(1, p)));   // the air closes through the middle
+    engine.room.phase = back ? 0.75 : 0.25;              // the answering line falls going out, rises coming home
+    if (!still) engine.ansWait = Math.min(engine.ansWait ?? 0, 2);
+    passageUI.marks.push({ t: at, x: x0 });
+    const m = between(J, ease((k - 0.5) / J.K));
+    passageVoice(J, at, engine.lean.breathPeriod * engine.state.breath / 10, x0, x1, still);
+    return forEngine(m);
+  }
+  // arrival: the moment is set once, and opens as the new home. The engine starts this moment's own form afresh,
+  // so the same link sounds the same whatever the journey was.
+  const R = engine.room, v = voice; journey = null; voice = null;
+  if (v) { if (v.gl) { v.gl.g.gain.setTargetAtTime(0, at, 0.8); v.gl.osc.stop(at + 8); } setTimeout(() => { try { v.bus.disconnect(); } catch (_) {} }, 30000); }
+  engine.passage = null; engine.holdRoom = false; engine.state.breath = 10; engine.cutoff = lightToCutoff(50);
+  engine.r = rng(engine.seed); engine.walk = 0; engine.breathIndex = 0; engine.ansWait = 0; engine.ansPrev = null; engine.ansCount = 0; engine.ansLeap = false;
+  R.r = rng(engine.seed + 303); R.arcLen = 24 + Math.floor(R.r() * 12); R.arcPos = Math.floor(R.arcLen * (0.2 + 0.25 * R.r()));
+  R.intensity = 0.4; R.age = 0; R.lastGlint = -9; R.section = -1; R.path = []; R.reachedFar = false; R.budget = 0; R.idx = -1;
+  if (J.dir === "return") setInstant(J.to);
+  passageUI.marks.push({ t: at, x: 1 }); passageUI.end = at; audioT0 = at;
+  const m = forEngine(momentFor(T0, place)); engine.setMoment(m, true);
+  return m;
+}
+function comeBack() {                                    // Return: about five breaths home to now
+  if (!playing || journey || passageUI || !audioCtx || audioCtx.state !== "running") return;
+  startJourney("return", thereNow(), presentDate());
+}
+
 // ---------- sound ----------
 const say = s => { $("msg").textContent = s; };
 async function begin() {
@@ -307,23 +399,24 @@ async function begin() {
     engine = new OceanMountainV3(audioCtx, { seed: seedFor(atStr, place.lat, place.lon) });
     master = audioCtx.createGain(); master.gain.value = 0; engine.output.connect(master); master.connect(audioCtx.destination);
     applyMode();
-    const here = place; audioT0 = null;
-    engine.setMoment(forEngine(momentFor(T0, here)), true);
-    engine.momentAt = at => { if (audioT0 == null) audioT0 = at;                // the first breath is the moment itself
-      return forEngine(momentFor(new Date(T0.getTime() + (at - audioT0) * 1000), here)); };   // the engine asks for the moment, breath by breath
+    audioT0 = null; journey = null; passageUI = null; voice = null;
+    const present = presentDate(), far = Math.abs(T0 - present) > 3600000;   // within the hour, here is already there
+    if (far) startJourney("going", present, T0);
+    engine.setMoment(forEngine(far ? journey.mf : momentFor(T0, place)), true);
+    engine.momentAt = askMoment;                            // the engine asks for the moment, breath by breath
     engine.setBreath(10); engine.setLight(50, true); engine.setRoom(40, true);
     engine.start();
     master.gain.setTargetAtTime(1, audioCtx.currentTime, 0.9);
     playing = true; document.body.classList.add("on"); document.body.classList.remove("paused");
     try { history.replaceState(null, "", linkFor()); } catch (_) {}
-    say(""); render(); uiTimer = setInterval(render, 30000);
+    if (!journey) { say(""); uiTimer = setInterval(render, 30000); } render();
   } catch (e) { say(String(e && e.message || e)); }
 }
 async function again() {                                // leave softly, then choose again
   if (!audioCtx) return;
   clearInterval(uiTimer); const ctx = audioCtx, eng = engine, here = thereNow();
   try { master.gain.setTargetAtTime(0, ctx.currentTime, 0.35); } catch (_) {}
-  playing = false; engine = null; audioCtx = null; document.body.classList.remove("on", "paused");
+  playing = false; engine = null; audioCtx = null; journey = null; passageUI = null; voice = null; document.body.classList.remove("on", "paused", "passage", "here");
   setTimeout(() => { try { eng.stop(); ctx.close(); } catch (_) {} }, 1600);
   setInstant(here); syncPicker(); render(); $("pauseBtn").textContent = t("pause");
 }
@@ -338,6 +431,7 @@ function applyMode() {
 }
 $("beginBtn").addEventListener("click", begin);
 $("againBtn").addEventListener("click", again);
+$("returnBtn").addEventListener("click", comeBack);
 $("pauseBtn").addEventListener("click", togglePause);
 $("modeBtn").addEventListener("click", () => { speakers = !speakers; applyMode(); });
 $("shareBtn").addEventListener("click", async () => {
@@ -363,4 +457,4 @@ $("langToggle").addEventListener("click", () => { lang = lang === "zh" ? "en" : 
 fDate.min = `${MIN_Y}-01-01`; fDate.max = `${MAX_Y}-12-31`;
 if (!parseUrl()) { place = CITIES.find(c => c.tz === deviceTz()) || CITIES[0]; setInstant(new Date()); }
 applyLang();
-window.__travel = { momentFor, seedFor, leanOf, forEngine, plan: () => engine ? engine.planned.map(b => [+(b.t0 - audioT0).toFixed(3), +b.period.toFixed(3), b.rest ? 1 : 0, b.answer ? +b.answer.f.toFixed(1) : 0, b.room?.move ?? "", b.room?.glint?.n ?? 0]) : null, state: () => ({ at: atStr, place, T0: T0 && T0.toISOString(), link: linkFor() }) };   // for tests
+window.__travel = { setHere: ms => { hereOverride = ms; }, passage: () => (passageUI ? { dir: passageUI.dir, marks: passageUI.marks, end: passageUI.end } : null), comeBack, momentFor, seedFor, leanOf, forEngine, plan: () => engine ? engine.planned.map(b => [+(b.t0 - audioT0).toFixed(3), +b.period.toFixed(3), b.rest ? 1 : 0, b.answer ? +b.answer.f.toFixed(1) : 0, b.room?.move ?? "", b.room?.glint?.n ?? 0]) : null, state: () => ({ at: atStr, place, T0: T0 && T0.toISOString(), link: linkFor() }) };   // for tests

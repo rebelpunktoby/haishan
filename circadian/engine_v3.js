@@ -98,6 +98,7 @@ export class OceanMountainV3 {
     this.planned = []; this.nextT = null; this.timer = null;
     this.momentAt = null;      // optional hook (the travel entry): t => moment, asked once per breath. Unset on the main page.
     this.holdRoom = false;     // while true the room's tail is not rebuilt (a passage between two moments)
+    this.passage = null;       // while set (the travel entry, between two moments): the conductor keeps its section, no breath rests; { still: true } also quiets the answering voice. Unset on the main page.
     this.lastTone = -1; this.dir = 1; this.held = 0;
 
     const core = this.core = new CircadianEngine(ctx);
@@ -278,12 +279,13 @@ export class OceanMountainV3 {
     const b = nextBreath(this.nextT, this.breathPeriod, this.r, this.walk);
     b.index = this.breathIndex++; const lean = this.lean;
     b.rest = lean.restEvery ? (b.index % lean.restEvery === lean.restEvery - 1) : false;
+    if (this.passage) b.rest = false;
     b.weather = this.weatherOverride || this.weather;
     b.lean = lean;
-    this.room.conduct(this.moment, lean);
+    if (!this.passage) this.room.conduct(this.moment, lean);
     this.room.plan(b, lean, b.weather);
     this.chooseAnswer(b);
-    if (b.room && b.room.glint) b.answer = null;              // when the room glints, the answering tone waits
+    if ((b.room && b.room.glint) || (this.passage && this.passage.still)) b.answer = null;   // when the room glints, the answering tone waits; so does it in the still breath before an arrival
     this.env.plan(b, this.moment, lean, b.weather);
     this.planned.push(b); this.applyBreath(b); this.nextT = b.t3;
   }
