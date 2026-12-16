@@ -319,3 +319,36 @@ Defaults were used for the three questions left open after run 2; all are easy t
 **Not done:** Movement I as a 2–3 minute "here" before travelling (it is still one breath); voice-note trace; real weather (T3b); pilot switch (T4). The full 20-minute session was tested compressed, not at full length. On small phones the Travel button now sits just below the first screen.
 
 **For the author:** all new 繁中 lines are first drafts in need of your voice: 停留 · 不設限 · 給那一刻一個字 · 痕 · 想起了什麼？ · 有多清楚？ · 感覺如何？ · 來自那一刻，還是別處？ · 那聲音，對你是什麼？ · 留下 / 不留 · 說不清 · 痕跡.
+
+---
+
+## Status — run B (15 Dec, evening): the answering voice and the four extras, on branch `engine-b`, **not merged, not live**
+
+**Job 8 · the answering voice (main page and travel; `engine_v3.js` v10).** A leap past a fifth now folds back: the plain step if the leap was a double step, else the same partial an octave nearer; never onto the note just sung, so an octave leap with nowhere nearer to go stays a leap. [D]
+
+| Day audit (January, 大雪) | leaps over a fifth | same note | steps 1–4 st | 5–7 st | everything else |
+|---|---|---|---|---|---|
+| seed 4242 | 11.7% → **4.1%** | 17.6% → 17.2% | 23% → 28% | 47% → 51% | identical, breath for breath (7,209) |
+| seed 1001 | 11.2% → **3.7%** | 14.8% → 14.9% | 22% → 26% | 53% → 56% | identical (7,211) |
+| seed 77 | 10.3% → **5.8%** | 17.9% → 18.1% | 23% → 25% | 49% → 51% | identical (7,153) |
+| summer (seed 4242) | 0.7% → 0.4% | 19.1% → 19.0% | — | — | identical |
+
+Only the answer's pitch changes (202–365 of about 1,100 answers a day); timing, level, walls, glints, returns home and the place layer are untouched. The 60 s takes at 07 and 14 are identical before and after (no fold falls inside them; difference −103 dB). **R2:** its planner bundles this file, so rebuild `om.planner.js` on `rnbo-r2` after the merge.
+
+**Job 9 · Time Travel extras (`travel/` only).**
+
+| Item | Built | Check |
+|---|---|---|
+| a · Here 此時 | Before the journey: about 2½ minutes of now, at the listener's own place (the device's time zone city, or "Where I am"), flowing as on the main page. "Go now · 現在就去" skips it: the passage begins with the next breath. The return lands at home too. [D] | Default opening holds `opening` for 150 s; skipped at 26 s, the passage was heard after the planned breaths; a 15 s opening ran on by itself. EN and 繁中, no errors. |
+| b · Final-day pacing | Journeys over ten years: the years and the season are crossed before the last stretch (two breaths of eight; one when the passage is short), which holds only the final day. The year-glints follow. [D] | 30 years, 8 breaths: breath 6 already reads the moment's own day (within an hour); a 5-year journey is unchanged. |
+| c · That day's weather (T3b) | **Off unless asked** (a box in the picker, with the privacy line). One request to Open-Meteo's archive (date, and place to 0.1°), 6 s limit; no record or no network → the sky alone, and the page says so. [M] the hourly record; [D] the mapping through `setWeather()`: wind → turbulence, rain → grain (a dry hour quiets the term's rain; rain brings it in any term, heavier comes further forward), cloud → brightness. Temperature is shown only. It arrives with the moment, follows the hours there, and leaves on the return. | Off: no request. On, 14 Aug 2019 15:30 CDMX: 23°, dry, wind 6 km/h, cloud 61%. Offline: falls back. A mock storm on a dry 節氣: rain comes forward. |
+| d · Pilot switch (T4) | Hidden `?pilot=1`: each session is arm A (the chosen sky) or B (the same hour of day, the opposite season, 3–12 years away), balanced over the kept traces and shown nowhere; the page keeps showing the chosen moment. The arm and the sounded sky are written into the trace; "Export CSV" (pilot only) saves all traces as a file. Weather is off in pilot. No request is made. [H] | Full session: arm B sounded 23 Feb 2027 while the page read 14 Aug 2019; returned by itself; trace kept; CSV exported with quoting intact. Only the font hosts were contacted. |
+
+**Not done / to know:**
+1. The archive begins in 1940 and ends a few days before today; outside that the sky sounds alone.
+2. Home is guessed from the device's time zone (27 cities). Elsewhere, Here plays at the destination's place unless "Where I am" is chosen.
+3. With weather on, the same link no longer sounds the same as with it off (the seed is the same; the weather differs). The link does not carry the weather choice.
+4. The pilot is for the author's own sessions only. Other listeners need informed consent, and formal data needs an ethics review (section 3).
+5. New 繁中 lines are first drafts: 先在此刻。一會兒，自會啟程。 · 現在就去 · 那天的天氣 · 不問，就不查。問了，日期與地點會送到 Open-Meteo，僅此而已。 · 當時 · 無雨 · 實測 · 那天沒有天氣紀錄 · 只有天 · 試行 · 盲測 · 只留本機.
+
+**For the author:** Is 2½ minutes the right Here? Should a shared link skip it? Keep weather out of the shared link, as built?

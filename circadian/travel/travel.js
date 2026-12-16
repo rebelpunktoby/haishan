@@ -1,9 +1,10 @@
-// travel.js — OceanMountain · the travel entry (T1 the moment · T2 the passage there and back · T3 the session and its trace)
+// travel.js — OceanMountain · the travel entry (T1 the moment · T2 the passage there and back · T3 the session and its trace
+//   · run B: the Here opening, final-day pacing, that day's weather (off unless asked), the hidden pilot switch)
 // A listener chooses a moment: a date, an hour, a place. The sky of that moment is computed again
 // (sky.js) and the engine rings it, then flows forward from there in real time.
 // The engine does not remember; nothing of its past is recalled or replayed (om.memory stays empty).
 // Always 時辰: the moment is carried as true solar time at the place, so no time zone is needed to share it.
-import { OceanMountainV3, leanOf, rng, lightToCutoff, SEASON_OCT } from "../engine_v3.js?v=10";
+import { OceanMountainV3, leanOf, rng, lightToCutoff, SEASON_OCT, defaultWeather } from "../engine_v3.js?v=10";
 import { sunLongitude, moonLongitude, moonPhase, sunTimes, solarHours, sunAltitude, dateFromSolar, solarDayOf, jieqiIndexOf } from "../sky.js?v=2";
 
 const $ = id => document.getElementById(id);
@@ -85,6 +86,12 @@ let audioCtx = null, engine = null, master = null, audioT0 = null, uiTimer = nul
 
 let journey = null, passageUI = null, voice = null, hereOverride = null;
 let stayOverride = null, returnQueued = false, pick = null, tracing = false;   // T3: the session
+let homePlace = null, hereLen = 150;                    // Here: about two and a half minutes of now, at the listener's own place, before the journey   [D]
+let wx = null, wxState = "", session = 0;               // that day's weather: asked for only when the listener turns it on   [M] input, [D] mapping
+const PILOT = new URLSearchParams(location.search).get("pilot") === "1";   // hidden: the author's own blind A/B sessions; nothing leaves the device
+let pilot = null, soundShift = 0;                       // arm B sounds another sky (same hour of day, another season and year) while the page shows the chosen one   [H]
+const soundDate = d => new Date(d.getTime() + soundShift);
+const homeOf = () => (place.kind === "mine" ? place : CITIES.find(c => c.tz === deviceTz()) || place);   // where the listener is, without asking for their position
 const presentDate = () => (hereOverride != null ? new Date(hereOverride) : new Date());
 const thereNow = () => (engine && audioCtx && audioT0 != null ? new Date(T0.getTime() + Math.max(0, audioCtx.currentTime - audioT0) * 1000) : T0);
 
@@ -146,7 +153,13 @@ const I18N = {
   a4: { en: "The hour is read by the sun at that place. The moon is shown, not sounded. Near the poles the light follows the sun's true height: a night can last all day, a day all night.", zh: "時辰，看當地的日。月，只見不鳴。<br>近極之地，光隨日高低：夜可終日，晝可通宵。" },
   a5: { en: "What comes back is yours. A way of listening, nothing more.", zh: "回來的，是你的。<br>只是一種聆聽。" },
   back: { en: "The engine, now →", zh: "回到此刻的聲境 →" },
-  colophon: { en: "sound · body · space", zh: "聲 · 身 · 空" }
+  colophon: { en: "sound · body · space", zh: "聲 · 身 · 空" },
+  here1: { en: "Here first. The journey begins by itself.", zh: "先在此刻。一會兒，自會啟程。" }, go: { en: "Go now", zh: "現在就去" },
+  l_wx: { en: "That day's weather", zh: "那天的天氣" },
+  wx_note: { en: "Off unless you ask. Asking sends the date and the place to Open-Meteo, and nothing else.", zh: "不問，就不查。問了，日期與地點會送到 Open-Meteo，僅此而已。" },
+  wx_hour: { en: "that hour", zh: "當時" }, wx_rain: { en: "rain", zh: "雨" }, wx_dry: { en: "dry", zh: "無雨" }, wx_wind: { en: "wind", zh: "風" }, wx_cloud: { en: "cloud", zh: "雲" },
+  wx_src: { en: "measured · Open-Meteo", zh: "實測 · Open-Meteo" }, wx_none: { en: "no weather record for that day · the sky only", zh: "那天沒有天氣紀錄 · 只有天" }, wx_wait: { en: "asking for that day's weather…", zh: "正在查那天的天氣…" },
+  p_tag: { en: "pilot · blind A/B · stays on this device", zh: "試行 · 盲測 · 只留本機" }, csv: { en: "Export CSV", zh: "匯出 CSV" }
 };
 const t = k => I18N[k][lang];
 
@@ -233,10 +246,10 @@ function drawWheel(m) {
 // ---------- the reading, in words ----------
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const hm = h => { if (h == null) return "—"; const n = Math.floor(h * 60 + 0.5) % 1440; return `${pad(Math.floor(n / 60))}:${pad(n % 60)}`; };
-function placeName() {
-  if (place.kind === "city") return lang === "zh" ? place.zh : place.en;
-  const c = `${Math.abs(place.lat).toFixed(1)}°${place.lat >= 0 ? "N" : "S"} ${Math.abs(place.lon).toFixed(1)}°${place.lon >= 0 ? "E" : "W"}`;
-  return place.kind === "mine" ? `${t("o_mine")} · ${c}` : c;
+function placeName(pl = place) {
+  if (pl.kind === "city") return lang === "zh" ? pl.zh : pl.en;
+  const c = `${Math.abs(pl.lat).toFixed(1)}°${pl.lat >= 0 ? "N" : "S"} ${Math.abs(pl.lon).toFixed(1)}°${pl.lon >= 0 ? "E" : "W"}`;
+  return pl.kind === "mine" ? `${t("o_mine")} · ${c}` : c;
 }
 function render() {
   if (!T0) return;
@@ -246,13 +259,15 @@ function render() {
   $("rLine").textContent = lang === "zh" ? sc[3] : sc[2];
   $("rTerm").innerHTML = lang === "zh" ? `<b>${term[0]}</b>` : `<b>${term[0]}</b>${term[1]}`;
   const dateTxt = lang === "zh" ? `${s.y}年${s.mo}月${s.d}日` : `${s.d} ${MONTHS[s.mo - 1]} ${s.y}`;
-  $("rMeta").textContent = `${dateTxt} · ${t("sun")} ${hm(m.hourF)} · ${placeName()}`;
+  $("rMeta").textContent = `${dateTxt} · ${t("sun")} ${hm(m.hourF)} · ${placeName(passageUI && document.body.classList.contains("opening") ? passageUI.J.pf : place)}`;   // Here is read where the listener is
   const altTxt = lang === "zh" ? `日在${t("horizon")}${m.alt >= 0 ? t("above") : t("below")} ${Math.abs(m.alt).toFixed(0)}°` : `sun ${Math.abs(m.alt).toFixed(0)}° ${m.alt >= 0 ? t("above") : t("below")} ${t("horizon")}`;
   const dayTxt = m.riseH != null ? `↑ ${hm(m.riseH)} · ↓ ${hm(m.setH)}` : (m.times.polar === "day" ? t("pday") : t("pnight"));
   const moonTxt = lang === "zh" ? `月${ph.name.zh} · ${Math.round(ph.fraction * 100)}%` : `${ph.name.en.toLowerCase()} ${Math.round(ph.fraction * 100)}%`;
   $("rSky").textContent = `${dayTxt} · ${altTxt} · ${moonTxt}`;
   const snd = engine ? engine.env.sounding : null;
   $("rSound").textContent = snd ? `${t("sounding")} · ${snd.length ? snd.map(d => (lang === "zh" ? d.zh : d.en)).join(" · ") : t("voices")}` : "";
+  const there = playing && !passageUI && !document.body.classList.contains("here"), w = there && wx ? wxAt(thereNow()) : null;
+  $("rWx").textContent = !there || !wxState ? "" : w ? `${t("wx_hour")} · ${Math.round(w.temp)}° · ${w.rain > 0.04 ? `${t("wx_rain")} ${w.rain.toFixed(1)} mm` : t("wx_dry")} · ${t("wx_wind")} ${Math.round(w.wind)} km/h · ${t("wx_cloud")} ${Math.round(w.cloud)}% · ${t("wx_src")}` : wxState === "wait" ? t("wx_wait") : t("wx_none");
   // T3: the stay. When There has lasted its length, the return begins by itself (0 = open)
   if (playing && !passageUI && !journey && !tracing && audioT0 != null && audioCtx && !document.body.classList.contains("here")) {
     const stay = stayOverride ?? (+$("fStay").value || 0) * 60;
@@ -320,34 +335,49 @@ const GOING = 8, RETURN = 5;
 const ease = p => (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p));
 const cyc = (a, b, n, x) => { let d = (((b - a) % n) + n) % n; if (d > n / 2) d -= n; return (((a + d * x) % n) + n) % n; };   // the short way round
 const lerpN = (a, b, x) => (a == null || b == null ? (x < 0.5 ? a : b) : a + (b - a) * x);
-function between(J, x) {                                 // the sky part-way: hours and seasons by their short way, the year straight
-  const f = J.mf, g = J.mt, lamS = cyc(f.lamS, g.lamS, 360, x), hourF = cyc(f.hourF, g.hourF, 24, x), late = x >= 0.5;
-  return { now: new Date(f.now.getTime() + (g.now - f.now) * x), hourF, riseH: lerpN(f.riseH, g.riseH, x), setH: lerpN(f.setH, g.setH, x),
+function between(P, x) {                                 // the sky part-way: hours and seasons by their short way, the year straight
+  const f = P.mf, g = P.mt, hourF = cyc(f.hourF, g.hourF, 24, x), late = x >= 0.5, span = g.now - f.now;
+  // long journeys (over ten years): the years and the season are crossed first; the last stretch holds only the final day,
+  // the hand finishing its way to the hour   [D]
+  const u = yearsAt(P, x), left = h => { let d = (((g.hourF - h) % 24) + 24) % 24; if (d > 12) d -= 24; return d * 3600000; };
+  const now = !P.xd ? f.now.getTime() + span * x
+    : x < P.xd ? f.now.getTime() + (g.now.getTime() - left(cyc(f.hourF, g.hourF, 24, P.xd)) - f.now.getTime()) * u
+    : g.now.getTime() - left(hourF);
+  const lamS = cyc(f.lamS, g.lamS, 360, u);
+  return { now: new Date(now), hourF, riseH: lerpN(f.riseH, g.riseH, x), setH: lerpN(f.setH, g.setH, x),
     alt: f.alt + (g.alt - f.alt) * x, lamS, jieqi: jieqiIndexOf(lamS), hour: late ? g.hour : f.hour, month: late ? g.month : f.month,   // the core turns once, at the midpoint
     times: late ? g.times : f.times, sc: shichenIdx(Math.floor(hourF)) };
 }
+const yearsAt = (P, x) => (P.xd ? Math.min(1, x / P.xd) : x);   // how much of the years (and the season) has passed at x
 function startJourney(dir, from, to) {
-  const mf = momentFor(from, place), mt = momentFor(to, place), per = leanOf(forEngine(mf)).breathPeriod;
+  // going: from now at the listener's own place to the moment; return: from there back to now at home.
+  // (pilot arm B: the sound's "there" is the shifted sky; the page keeps showing the chosen one)
+  const going = dir === "going", pf = going ? homePlace : place, pt = going ? place : homePlace;
+  const mf = momentFor(going ? from : soundDate(from), pf), mt = momentFor(going ? soundDate(to) : to, pt), per = leanOf(forEngine(mf)).breathPeriod;
   // written in breaths, held near the same span of time: at night the breath is long, so the passage takes fewer of them
-  const K = dir === "going" ? Math.max(5, Math.min(GOING, Math.round(105 / (per * 1.15)))) : Math.max(3, Math.min(RETURN, Math.round(55 / (per * 1.1))));
-  journey = { dir, K, k: dir === "going" ? -1 : 0, mf, mt, to, years: Math.abs(to - from) / 31556952000, carry: 0, r: rng(seedFor(atStr, place.lat, place.lon) + 4041) };
-  passageUI = { dir, J: journey, marks: [], end: null };
-  document.body.classList.add("passage"); document.body.classList.remove("here"); document.body.classList.toggle("coming", dir === "return"); say(t(dir === "going" ? "going" : "coming"));
+  const K = going ? Math.max(5, Math.min(GOING, Math.round(105 / (per * 1.15)))) : Math.max(3, Math.min(RETURN, Math.round(55 / (per * 1.1))));
+  const years = Math.abs(to - from) / 31556952000, xd = years > 10 ? ease((K - (K >= 7 ? 2 : 1)) / K) : 0;
+  journey = { dir, K, k: going ? -1 : 0, mf, mt, xd, from, to, pf, pt, years, carry: 0, hereEnd: null, t0: null, r: rng(seedFor(atStr, place.lat, place.lon) + 4041) };
+  passageUI = { dir, J: journey, S: { mf: going ? mf : momentFor(from, pf), mt: going ? momentFor(to, pt) : mt, xd }, marks: [], end: null };
+  const opening = going && hereLen > 0;
+  document.body.classList.add("passage"); document.body.classList.toggle("opening", opening); document.body.classList.remove("here"); document.body.classList.toggle("coming", !going);
+  say(t(opening ? "here1" : going ? "going" : "coming"));
   clearInterval(uiTimer); uiTimer = setInterval(render, 400);
 }
 function passageMoment() {                               // what the wheel shows while the passage sounds
   const U = passageUI; if (!U || !audioCtx) return null;
   const now = audioCtx.currentTime, M = U.marks;
   if (U.end != null && now >= U.end) {                   // arrived (the engine plans a breath ahead; the page follows the sound)
-    passageUI = null; document.body.classList.remove("passage"); document.body.classList.toggle("here", U.dir === "return");
+    passageUI = null; document.body.classList.remove("passage", "opening"); document.body.classList.toggle("here", U.dir === "return");
     say(""); clearInterval(uiTimer); uiTimer = setInterval(render, 30000); document.body.classList.remove("coming");
     if (U.dir === "return") { syncPicker(); openTrace(); } else if (returnQueued) { returnQueued = false; setTimeout(comeBack, 0); }
     return null;
   }
-  if (!M.length || now < M[0].t) return U.J.mf;
+  if (!M.length || now < M[0].t) return document.body.classList.contains("opening") ? momentFor(presentDate(), U.J.pf) : U.S.mf;   // Here: the wheel shows now
+  if (document.body.classList.contains("opening")) { document.body.classList.remove("opening"); say(t("going")); }                  // the page follows the sound into the passage
   let i = M.length - 1; while (i > 0 && M[i].t > now) i--;
   const a = M[i], b = M[i + 1] || { t: a.t + 12, x: Math.min(1, a.x + 0.1) };
-  return between(U.J, a.x + (b.x - a.x) * Math.max(0, Math.min(1, (now - a.t) / Math.max(0.1, b.t - a.t))));
+  return between(U.S, a.x + (b.x - a.x) * Math.max(0, Math.min(1, (now - a.t) / Math.max(0.1, b.t - a.t))));
 }
 const fold = (f, lo, hi) => { while (f < lo) f *= 2; while (f > hi) f /= 2; return f; };
 function passageVoice(J, at, dur, x0, x1, still) {       // years as soft glints from the room's open partials; the register slides, never steps
@@ -360,7 +390,7 @@ function passageVoice(J, at, dur, x0, x1, still) {       // years as soft glints
   }
   if (voice.gl) { voice.gl.osc.frequency.setTargetAtTime(220 * o0 * Math.pow(o1 / o0, x1), at, dur / 2.5); if (still) voice.gl.g.gain.setTargetAtTime(0, at, dur / 4); }
   if (still) return;
-  J.carry += Math.min(J.years, 3 * J.K - 3) * (x1 - x0);
+  J.carry += Math.min(J.years, 3 * J.K - 3) * (yearsAt(J, x1) - yearsAt(J, x0));   // with final-day pacing the years are spent before the last stretch
   const n = Math.min(3, Math.floor(J.carry)); J.carry -= n;
   const open = engine.room.modes.filter(m => engine.room.open.has(m.n)); if (!n || !open.length) return;
   for (let i = 0; i < n; i++) {
@@ -373,8 +403,14 @@ function passageVoice(J, at, dur, x0, x1, still) {       // years as soft glints
 }
 function askMoment(at) {                                 // the engine asks, once per breath
   const J = journey;
-  if (!J) { if (audioT0 == null) audioT0 = at; return forEngine(momentFor(new Date(T0.getTime() + (at - audioT0) * 1000), place)); }
-  if (J.k < 0) { J.k = 0; return forEngine(J.mf); }      // here: one breath of the present
+  if (!J) { if (audioT0 == null) audioT0 = at; return forEngine(momentFor(soundDate(new Date(T0.getTime() + (at - audioT0) * 1000)), place)); }
+  if (J.k < 0) {                                         // Here: now, at the listener's own place, flowing as on the main page; then one last breath of it
+    if (J.t0 == null) { J.t0 = at; J.hereEnd = at + hereLen; }
+    const nowD = new Date(J.from.getTime() + (at - J.t0) * 1000);
+    if (at < J.hereEnd - 0.01) return forEngine(momentFor(nowD, J.pf));
+    J.k = 0; J.mf = momentFor(nowD, J.pf); passageUI.S.mf = J.mf;
+    if (!J.skip) return forEngine(J.mf);                  // (asked to go now: the passage begins with this breath)
+  }
   if (J.k < J.K) {                                       // the passage
     const k = ++J.k, x0 = ease((k - 1) / J.K), x1 = ease(k / J.K), p = k / J.K, still = k === J.K, back = J.dir === "going";
     engine.passage = { still }; engine.holdRoom = true;
@@ -395,9 +431,10 @@ function askMoment(at) {                                 // the engine asks, onc
   engine.r = rng(engine.seed); engine.walk = 0; engine.breathIndex = 0; engine.ansWait = 0; engine.ansPrev = null; engine.ansCount = 0; engine.ansLeap = false;
   R.r = rng(engine.seed + 303); R.arcLen = 24 + Math.floor(R.r() * 12); R.arcPos = Math.floor(R.arcLen * (0.2 + 0.25 * R.r()));
   R.intensity = 0.4; R.age = 0; R.lastGlint = -9; R.section = -1; R.path = []; R.reachedFar = false; R.budget = 0; R.idx = -1;
-  if (J.dir === "return") setInstant(J.to);
+  if (J.dir === "return") { soundShift = 0; place = J.pt; setInstant(J.to); }      // home: now, where the listener is
   passageUI.marks.push({ t: at, x: 1 }); passageUI.end = at; audioT0 = at;
-  const m = forEngine(momentFor(T0, place)); engine.setMoment(m, true);
+  engine.setWeather(J.dir === "going" && wx ? wxOverride() : null);                // that day's weather arrives with the moment and stays there
+  const m = forEngine(momentFor(soundDate(T0), place)); engine.setMoment(m, true);
   return m;
 }
 function comeBack() {                                    // Return: about five breaths home to now
@@ -427,12 +464,63 @@ function openTrace() {
 function closeTrace(save) {
   if (save && pick) {
     const e = { v: 1, saved: new Date().toISOString(), at: pick.atStr, lat: pick.place.lat, lon: pick.place.lon, word: $("fWord").value.trim() || null,
-      q1: $("tQ1").value.trim() || null, clarity: chosen("tQ2") && +chosen("tQ2"), feeling: chosen("tQ3") && +chosen("tQ3"), source: chosen("tQ4"), q5: $("tQ5").value.trim() || null };
+      q1: $("tQ1").value.trim() || null, clarity: chosen("tQ2") && +chosen("tQ2"), feeling: chosen("tQ3") && +chosen("tQ3"), source: chosen("tQ4"), q5: $("tQ5").value.trim() || null,
+      weather: pick.wx ? 1 : 0, pilot: pick.pilot ? { arm: pick.pilot.arm, sounded: pick.pilot.sounded } : null };
     try { const L = loadTraces(); L.push(e); localStorage.setItem(KEY, JSON.stringify(L.slice(-200))); } catch (_) {}
   }
   const p = pick; again();                                                                   // the sound leaves softly
   if (p) { place = p.place; T0 = p.T0; atStr = p.atStr; syncPicker(); render(); }             // the picker shows the moment that was visited
   clearTraceForm(); listTraces(); say(save ? t("kept") : ""); if (save) setTimeout(() => { if ($("msg").textContent === t("kept")) say(""); }, 5000);
+}
+
+// ---------- that day's weather (T3b): off unless the listener asks; one request to a public archive; offline or no record → the sky alone ----------
+// [M] the archive's hourly record (ERA5 reanalysis through Open-Meteo, 1940 → a few days ago). [D] how it reaches the sound, all through engine.setWeather():
+//   wind speed → turbulence (the wind's swell, the upper modes' flicker) · rain → grain (a dry hour quiets the term's rain; a wet one brings rain in any term,
+//   and the heavier it fell the further forward it comes)
+//   cloud → brightness (the light closes a little under cloud). Temperature is shown, not sounded.
+async function fetchWeather(date, pl) {
+  const d0 = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()), iso = ms => new Date(ms).toISOString().slice(0, 10);
+  const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${pl.lat.toFixed(1)}&longitude=${pl.lon.toFixed(1)}&start_date=${iso(d0)}&end_date=${iso(d0 + 86400000)}&hourly=temperature_2m,precipitation,wind_speed_10m,cloud_cover&timezone=GMT`;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" }); if (!r.ok) return null;
+    const h = (await r.json()).hourly; if (!h || !Array.isArray(h.time) || h.temperature_2m.every(v => v == null)) return null;
+    return { t0: d0, temp: h.temperature_2m, rain: h.precipitation, wind: h.wind_speed_10m, cloud: h.cloud_cover };
+  } catch (_) { return null; } finally { clearTimeout(timer); }
+}
+function wxAt(date) {
+  if (!wx) return null; const i = Math.floor((date.getTime() - wx.t0) / 3600000);
+  if (i < 0 || i >= wx.temp.length || wx.temp[i] == null) return null;
+  return { temp: wx.temp[i], rain: wx.rain[i] ?? 0, wind: wx.wind[i] ?? 0, cloud: wx.cloud[i] ?? 0 };
+}
+function wxOverride() {                                   // read once per breath by the engine; follows the hours as time flows there
+  const base = () => defaultWeather(engine.lean, engine.moment), now = () => wxAt(thereNow());
+  return {
+    get density() { return base().density; },
+    get turbulence() { const w = now(); return w ? Math.max(0.1, Math.min(1, 0.12 + w.wind / 40)) : base().turbulence; },
+    get brightness() { const w = now(), b = base().brightness; return w ? b * (1 - 0.6 * w.cloud / 100) : b; },
+    get grain() { const w = now(); return w ? (w.rain < 0.05 ? -0.25 : Math.min(9.5, 1.5 + 2.5 * w.rain)) : base().grain; }   // heavier rain comes forward, past the wind
+  };
+}
+
+// ---------- the pilot switch (T4): hidden behind ?pilot=1, for the author's own sessions until consent and ethics review are in place ----------
+// A: the chosen sky. B: another sky at the same hour of day (the opposite season, 3–12 years away), sounded while the page shows the chosen moment.
+// The arm is balanced over the kept traces, shown nowhere, and written only into the trace and its CSV. Nothing leaves the device.   [H]
+function pilotArm() {
+  const L = loadTraces().filter(x => x.pilot), a = L.filter(x => x.pilot.arm === "A").length, b = L.length - a;
+  const arm = a === b ? (Math.random() < 0.5 ? "A" : "B") : a < b ? "A" : "B";
+  pilot = { arm }; if (arm === "A") return;
+  const c = canonical(T0, place.lon), r = rng((seedFor(atStr, place.lat, place.lon) + L.length * 7919) >>> 0);
+  let yrs = (3 + Math.floor(r() * 10)) * (r() < 0.5 ? -1 : 1); if (c.y + yrs < MIN_Y + 1 || c.y + yrs > MAX_Y - 1) yrs = -yrs;
+  const d = new Date(Date.UTC(c.y + yrs, c.mo - 1, c.d) + Math.round(182 + (r() - 0.5) * 50) * 86400000);
+  soundShift = dateFromSolar(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), c.hh + c.mi / 60, place.lon).getTime() - T0.getTime();
+}
+function exportCsv() {                                    // built in the browser, saved as a file by the listener; no request is made
+  const cols = ["saved", "at", "lat", "lon", "word", "q1", "clarity", "feeling", "source", "q5", "weather", "pilot_arm", "sounded_at"];
+  const cell = v => (v == null ? "" : /[",\n\r]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+  const rows = loadTraces().map(x => [x.saved, x.at, x.lat, x.lon, x.word, x.q1, x.clarity, x.feeling, x.source, x.q5, x.weather ?? 0, x.pilot ? x.pilot.arm : "", x.pilot ? x.pilot.sounded : ""].map(cell).join(","));
+  const blob = new Blob(["\ufeff" + [cols.join(","), ...rows].join("\r\n")], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `omt-traces-${new Date().toISOString().slice(0, 10)}.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
 // ---------- sound ----------
@@ -445,13 +533,22 @@ async function begin() {
     audioCtx = new AC({ latencyHint: "playback" });
     try { const b = audioCtx.createBuffer(1, 1, 22050), s = audioCtx.createBufferSource(); s.buffer = b; s.connect(audioCtx.destination); s.start(0); } catch (_) {}
     if (audioCtx.state !== "running") await audioCtx.resume();
-    engine = new OceanMountainV3(audioCtx, { seed: seedFor(atStr, place.lat, place.lon) });
+    homePlace = homeOf(); const my = ++session; wx = null; wxState = ""; soundShift = 0; pilot = null;
+    if (PILOT) pilotArm();                                  // blind: which sky sounds is decided here and shown nowhere
+    const sAt = atOf(canonical(soundDate(T0), place.lon));  // the sky that sounds (the chosen one, except in pilot arm B)
+    engine = new OceanMountainV3(audioCtx, { seed: seedFor(sAt, place.lat, place.lon) });
     master = audioCtx.createGain(); master.gain.value = 0; engine.output.connect(master); master.connect(audioCtx.destination);
     applyMode();
-    audioT0 = null; journey = null; passageUI = null; voice = null; returnQueued = false; tracing = false; pick = { T0, atStr, place };
-    const present = presentDate(), far = Math.abs(T0 - present) > 3600000;   // within the hour, here is already there
+    audioT0 = null; journey = null; passageUI = null; voice = null; returnQueued = false; tracing = false;
+    pick = { T0, atStr, place, wx: false, pilot: pilot && { arm: pilot.arm, sounded: sAt } };
+    const present = presentDate(), far = Math.abs(T0 - present) > 3600000 || !!soundShift;   // within the hour, here is already there
     if (far) startJourney("going", present, T0);
     engine.setMoment(forEngine(far ? journey.mf : momentFor(T0, place)), true);
+    if ($("fWx").checked && !PILOT) {                       // asked for: one request, the date and the place (to 0.1°); silence or failure falls back to the sky alone
+      wxState = "wait"; const T = T0, pl = place;
+      fetchWeather(T, pl).then(r => { if (my !== session) return; wx = r; wxState = r ? "ok" : "none"; if (pick) pick.wx = !!r;
+        if (r && engine && !journey && !(passageUI && passageUI.dir === "return") && !document.body.classList.contains("here")) engine.setWeather(wxOverride()); render(); });
+    }
     engine.momentAt = askMoment;                            // the engine asks for the moment, breath by breath
     engine.setBreath(10); engine.setLight(50, true); engine.setRoom(40, true);
     engine.start();
@@ -465,7 +562,7 @@ async function again() {                                // leave softly, then ch
   if (!audioCtx) return;
   clearInterval(uiTimer); const ctx = audioCtx, eng = engine, here = thereNow();
   try { master.gain.setTargetAtTime(0, ctx.currentTime, 0.35); } catch (_) {}
-  playing = false; engine = null; audioCtx = null; journey = null; passageUI = null; voice = null; returnQueued = false; tracing = false; $("trace").hidden = true; document.body.classList.remove("on", "paused", "passage", "here", "coming", "tracing");
+  playing = false; engine = null; audioCtx = null; journey = null; passageUI = null; voice = null; returnQueued = false; tracing = false; session++; wx = null; wxState = ""; soundShift = 0; $("trace").hidden = true; document.body.classList.remove("on", "paused", "passage", "opening", "here", "coming", "tracing");
   setTimeout(() => { try { eng.stop(); ctx.close(); } catch (_) {} }, 1600);
   setInstant(here); syncPicker(); render(); $("pauseBtn").textContent = t("pause");
 }
@@ -481,6 +578,8 @@ function applyMode() {
 $("beginBtn").addEventListener("click", begin);
 $("againBtn").addEventListener("click", again);
 $("returnBtn").addEventListener("click", comeBack);
+$("goBtn").addEventListener("click", () => { if (journey && journey.k < 0) { journey.hereEnd = 0; journey.skip = true; say(t("going")); } });   // skip Here: the journey begins with the next breath
+$("csvBtn").addEventListener("click", exportCsv);
 $("trace").addEventListener("click", e => { const b = e.target.closest(".choice button"); if (!b) return; const el = b.parentElement;
   el.dataset.v = el.dataset.v === b.dataset.v ? "" : b.dataset.v; [...el.children].forEach(c => c.setAttribute("aria-pressed", String(c.dataset.v === el.dataset.v))); });
 $("keepBtn").addEventListener("click", () => closeTrace(true));
@@ -505,7 +604,7 @@ function applyLang() {
   $("pauseBtn").textContent = document.body.classList.contains("paused") ? t("resume") : t("pause");
   $("fWord").placeholder = t("w_note");
   fillPlaces(); if (T0) { syncPicker(); render(); }
-  if (passageUI) say(t(passageUI.dir === "going" ? "going" : "coming"));
+  if (passageUI) say(t(document.body.classList.contains("opening") ? "here1" : passageUI.dir === "going" ? "going" : "coming"));
 }
 $("langToggle").addEventListener("click", () => { lang = lang === "zh" ? "en" : "zh"; applyLang(); });
 
@@ -513,5 +612,6 @@ $("langToggle").addEventListener("click", () => { lang = lang === "zh" ? "en" : 
 fDate.min = `${MIN_Y}-01-01`; fDate.max = `${MAX_Y}-12-31`;
 if (!parseUrl()) { place = CITIES.find(c => c.tz === deviceTz()) || CITIES[0]; setInstant(new Date()); }
 fillScale("tQ2", 1, 7); fillScale("tQ3", -3, 3); listTraces();
+if (PILOT) { document.body.classList.add("pilot"); $("pWx").hidden = true; }
 applyLang();
-window.__travel = { setStay: sec => { stayOverride = sec; }, setHere: ms => { hereOverride = ms; }, passage: () => (passageUI ? { dir: passageUI.dir, marks: passageUI.marks, end: passageUI.end } : null), comeBack, momentFor, seedFor, leanOf, forEngine, plan: () => engine ? engine.planned.map(b => [+(b.t0 - audioT0).toFixed(3), +b.period.toFixed(3), b.rest ? 1 : 0, b.answer ? +b.answer.f.toFixed(1) : 0, b.room?.move ?? "", b.room?.glint?.n ?? 0]) : null, state: () => ({ at: atStr, place, T0: T0 && T0.toISOString(), link: linkFor() }) };   // for tests
+window.__travel = { setHereLen: sec => { hereLen = sec; }, sounding: () => (engine ? { jieqi: engine.moment.jieqi, hourF: +engine.moment.hourF.toFixed(2), month: engine.moment.month } : null), between, pilot: () => (pilot ? { arm: pilot.arm, shiftDays: soundShift / 86400000 } : null), weather: () => ({ state: wxState, now: wx ? wxAt(thereNow()) : null, override: engine && engine.weatherOverride ? { turbulence: engine.weatherOverride.turbulence, brightness: engine.weatherOverride.brightness, grain: engine.weatherOverride.grain } : null }), journey: () => (journey ? { k: journey.k, K: journey.K, xd: journey.xd, hereEnd: journey.hereEnd } : null), setStay: sec => { stayOverride = sec; }, setHere: ms => { hereOverride = ms; }, passage: () => (passageUI ? { dir: passageUI.dir, marks: passageUI.marks, end: passageUI.end } : null), comeBack, momentFor, seedFor, leanOf, forEngine, plan: () => engine ? engine.planned.map(b => [+(b.t0 - audioT0).toFixed(3), +b.period.toFixed(3), b.rest ? 1 : 0, b.answer ? +b.answer.f.toFixed(1) : 0, b.room?.move ?? "", b.room?.glint?.n ?? 0]) : null, state: () => ({ at: atStr, place, T0: T0 && T0.toISOString(), link: linkFor() }) };   // for tests
