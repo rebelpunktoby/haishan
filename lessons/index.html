@@ -23,6 +23,8 @@ main{position:relative;z-index:0;overflow:hidden;width:var(--w);margin:0 auto;mi
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .leaf{transform-box:fill-box;transform-origin:10.4% 98.9%}
 @media(prefers-reduced-motion:no-preference){.leaf{animation:sway 13s ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference){.poem .l:nth-child(3){animation:drift 13s ease-in-out infinite;will-change:letter-spacing}}
+@keyframes drift{0%,34%,100%{letter-spacing:0;color:inherit;font-style:normal}9%{letter-spacing:.085em;color:#4c6a3a}20%{letter-spacing:.03em;color:#3c4f31}}
 @keyframes sway{0%,100%{transform:rotate(0) skewX(0)}16%{transform:rotate(1.5deg) skewX(-1.3deg)}33%{transform:rotate(.35deg) skewX(-.2deg)}50%{transform:rotate(1deg) skewX(-.8deg)}72%{transform:rotate(-.35deg) skewX(.3deg)}}
 nav{display:flex;gap:.3rem;margin-left:-.7rem}
 nav button{font:inherit;font-size:1.05rem;min-width:44px;min-height:44px;background:none;border:0;color:var(--soft);cursor:pointer}
