@@ -59,6 +59,7 @@
   .nav-row{display:flex;align-items:center;justify-content:space-between;padding-block:1rem;gap:1rem;}
   .brand{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;}
   .brand b{color:var(--lumen);font-weight:400;}
+  @media(max-width:560px){.brand .br-long{display:none;}.knob-row{min-width:0;}}
   .nav-right{display:flex;align-items:center;gap:1.6rem;}
   .nav-links{display:flex;gap:1.8rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--haze);}
   .nav-links a:hover{color:var(--mist);}
@@ -335,13 +336,13 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
   .seclabel .tag{color:var(--hit);}
   .hero::before{content:"";position:absolute;inset:-10% -20% auto auto;width:60vmax;height:60vmax;pointer-events:none;z-index:-1;
     background:radial-gradient(circle at 70% 30%,rgba(229,104,76,.10),rgba(229,104,76,0) 60%);}
-  .hero{position:relative;isolation:isolate;}
+  .hero{position:relative;isolation:isolate;overflow-x:clip;}
 </style>
 </head>
 <body>
 <div class="band">山海 OceanMountain · The Laws · Theory corpus 2026</div>
 <header class="nav" id="nav"><div class="wrap nav-row">
-  <span class="knob-row"><a class="omt-knob" href="/#omt" aria-label="Back" title="Back">←</a><a class="brand" href="/">OceanMountain <b>/</b> 山海 OMT</a></span>
+  <span class="knob-row"><a class="omt-knob" href="/#omt" aria-label="Back" title="Back">←</a><a class="brand" href="/"><span class="br-long">OceanMountain <b>/</b> </span>山海 OMT</a></span>
   <nav class="nav-right"><div class="nav-links"><a href="/circadian/" data-t="navE">Engine</a><a href="#now" data-t="navN">Now</a><a href="#sky" data-t="navS">Sky</a><a href="#laws" data-t="navL">Laws</a></div><button type="button" class="lang-toggle" id="langBtn" aria-label="Switch to Traditional Chinese">中</button></nav>
 </div></header>
 <main>
@@ -599,5 +600,6 @@ var q=new URLSearchParams(location.search).get("lang");applyLang(q==="zh"?"zh":"
 })();
 </script>
 <script src="/omt/knob.js"></script>
+<script src="/lang-ease.js?v=1" defer></script>
 </body>
 </html>
