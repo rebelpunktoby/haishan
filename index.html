@@ -1080,6 +1080,77 @@ body.lang-zh .nr-d{font-family:"Noto Serif TC",serif;font-size:.9rem;letter-spac
 .next-rec:hover .nr-go{color:var(--sun,#E8D47A);}
 .next-cta{display:inline-block;margin-top:1.6rem;}
 @media(min-width:980px){#next .next-rec,#next .now-list,#next .next-cta{grid-column:2;}}
+/* 11 · each room keeps its own colour, quietly: a stronger two-tone light, the room's mark and tag in its hue,
+   hairlines and hovers tinted. Static colour only; no new motion. */
+section.block#work{--rc:#A99BEA;--rc2:#E2AC6E;--light:rgba(124,107,179,.30);--light2:rgba(226,172,110,.12);--lx2:86%;--ly2:78%;}
+section.block#omt{--rc:#8FE3D2;--rc2:#7C8CF0;--light:rgba(63,168,156,.28);--light2:rgba(110,124,232,.14);--lx2:16%;--ly2:82%;}
+section.block#stage{--rc:#ECB777;--rc2:#CE7E8E;--light:rgba(226,172,110,.24);--light2:rgba(206,126,142,.13);--lx2:20%;--ly2:85%;}
+section.block.other{--rc:#E39AAA;--rc2:#A99BEA;--light:rgba(206,126,142,.24);--light2:rgba(124,107,179,.13);--lx2:85%;--ly2:20%;}
+section.block#contact{--rc:#8FE3D2;--rc2:#E8D47A;--light:rgba(143,227,210,.22);--light2:rgba(232,212,122,.10);--lx2:80%;--ly2:75%;}
+section.block::before{background:radial-gradient(ellipse 60% 55% at var(--lx,30%) var(--ly,40%),var(--light) 0%,rgba(9,11,20,0) 70%),radial-gradient(ellipse 46% 40% at var(--lx2,80%) var(--ly2,80%),var(--light2,transparent) 0%,rgba(9,11,20,0) 72%);}
+/* a coloured horizon where one room meets the next */
+section.block[style],section.block{--edge:color-mix(in srgb,var(--rc,#8FE3D2) 38%,transparent);}
+.block + .block{border-top-color:transparent;}
+.block + .block::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent 0%,var(--edge) 22%,var(--edge) 55%,transparent 100%);opacity:.9;}
+/* the room's mark and tag */
+section.block .seclabel .tag{color:var(--rc,var(--lumen));}
+section.block .seclabel .tx{color:var(--rc,#F2EEE4);}
+section.block.lit .seclabel .tx{opacity:.3;}
+/* lines and dates take the hue, lightly */
+section.block .row{border-top-color:color-mix(in srgb,var(--rc,#8FE3D2) 16%,var(--line));}
+section.block .perf .d,section.block .row .meta .yr{color:color-mix(in srgb,var(--rc,#8FE3D2) 55%,var(--faint));}
+section.block a:hover .arr,section.block a:hover .go,section.block .row a:hover{color:var(--rc);}
+section.block .perf-toggle,section.block .more-work summary{border-bottom-color:color-mix(in srgb,var(--rc,#8FE3D2) 45%,transparent);}
+section.block .mentor .lbl{color:var(--rc);}
+section.block#contact .contact-head em{color:var(--rc2);font-style:italic;}
+section.block#contact .links a:hover{color:var(--rc);}
+section.block.other .row{border-top-color:color-mix(in srgb,var(--rc) 30%,transparent);}
+/* 12 · more colour, still low: light up a notch, the room's mark in two tones, small things carry the hue */
+section.block#work{--light:rgba(124,107,179,.40);--light2:rgba(226,172,110,.18);}
+section.block#omt{--light:rgba(63,168,156,.38);--light2:rgba(110,124,232,.22);}
+section.block#stage{--light:rgba(226,172,110,.34);--light2:rgba(206,126,142,.20);}
+section.block.other{--light:rgba(206,126,142,.34);--light2:rgba(124,107,179,.20);}
+section.block#contact{--light:rgba(143,227,210,.24);--light2:rgba(232,212,122,.12);}
+section.block::before{background:
+  radial-gradient(ellipse 60% 55% at var(--lx,30%) var(--ly,40%),var(--light) 0%,rgba(9,11,20,0) 70%),
+  radial-gradient(ellipse 46% 40% at var(--lx2,80%) var(--ly2,80%),var(--light2,transparent) 0%,rgba(9,11,20,0) 72%),
+  linear-gradient(180deg,color-mix(in srgb,var(--rc,#8FE3D2) 9%,transparent) 0%,transparent 34%);}
+section.block::before{inset:0 -10%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 80%,transparent 100%);}
+section.block#stage{--ly2:55%;}
+/* the mark: a slow slide from the room's colour into its neighbour's */
+section.block .seclabel .tx{background:linear-gradient(165deg,var(--rc,#F2EEE4) 10%,var(--rc2,var(--rc,#F2EEE4)) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+section.block.lit .seclabel .tx{opacity:.46;}
+/* the rail on the right follows the room you are in */
+.room-index a[href="#work"]{--rc:#A99BEA}.room-index a[href="#omt"]{--rc:#8FE3D2}.room-index a[href="#stage"]{--rc:#ECB777}.room-index a[href="#other"]{--rc:#E39AAA}.room-index a[href="#contact"]{--rc:#E8D47A}
+.room-index a.cur .mk{background:var(--rc,var(--lumen));box-shadow:0 0 10px color-mix(in srgb,var(--rc,#8FE3D2) 55%,transparent);}
+.room-index a.cur .lbl{color:var(--rc,var(--mist));}
+/* Work: dates and arrows in violet; the lead piece gets one amber line */
+#work .wt-y{color:color-mix(in srgb,var(--rc) 62%,var(--faint));}
+#work .wt-t .arr{color:var(--rc);opacity:.8;}
+#work .wt-xl .wt-cap{border-left:1px solid var(--rc2);padding-left:1rem;}
+#work .wt-img{box-shadow:0 0 0 1px color-mix(in srgb,var(--rc) 22%,transparent);}
+#work .press{border-color:color-mix(in srgb,var(--sun,#E8D47A) 32%,transparent);}
+/* OMT: the four windows keep their own colour at rest, softly; pointing still brings the full light */
+.orm-win svg{color:color-mix(in srgb,var(--rc) 62%,rgb(143,227,210));}
+.orm-win{border-color:color-mix(in srgb,var(--rc) 30%,transparent);}
+.orm-win::before{opacity:.3;transform:scale(.85);}
+.orm-t i{color:color-mix(in srgb,var(--rc) 80%,rgb(143,227,210));}
+.orm-k{color:var(--rc);opacity:.07;}
+.onow-k{color:var(--sun,#E8D47A);}
+/* On Stage: a brass thread down the list, the latest date brightest */
+#stage > .wrap > .perf{border-left:1px solid;border-image:linear-gradient(180deg,var(--rc),color-mix(in srgb,var(--rc2) 60%,transparent) 70%,transparent) 1;padding-left:1.2rem;}
+#stage > .wrap > .perf .p:first-child .d{color:var(--rc);}
+#stage > .wrap > .perf .p:first-child .v{color:var(--mist);}
+#stage .perf-toggle{color:var(--rc);}
+/* Other work: three doors, three colours */
+section.block.other .row:nth-child(1){--dc:#E39AAA}section.block.other .row:nth-child(2){--dc:#A99BEA}section.block.other .row:nth-child(3){--dc:#8FE3D2}
+section.block.other .row{border-top:1px solid color-mix(in srgb,var(--dc,var(--rc)) 60%,transparent);}
+section.block.other .row .arr,section.block.other .row .meta{color:var(--dc,var(--rc));}
+section.block.other .row:hover .title>span:first-child{color:var(--dc);}
+/* Contact: keys in jade, arrows in sun */
+#contact .links a .k{color:color-mix(in srgb,var(--rc) 70%,var(--haze));}
+#contact .links a .arr{color:var(--rc2);}
+#contact .links a{border-top-color:color-mix(in srgb,var(--rc) 18%,var(--line));}
 </style>
 </head>
 <body>
