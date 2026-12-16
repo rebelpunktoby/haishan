@@ -39,10 +39,9 @@ h1{font-weight:400}
 h1 .en{font-family:"Cormorant Garamond","EB Garamond",serif;font-weight:300;font-size:min(calc(var(--w)*.092),3.1rem);line-height:1.16;letter-spacing:.035em}
 h1 .en .l:nth-child(2){font-style:italic;letter-spacing:0}
 h1 .en .l:nth-child(2){padding-left:.75em}h1 .en .l:nth-child(3){padding-left:1.5em}
-h1 .zh{font-family:"Noto Serif TC",serif;font-weight:300;font-size:min(calc(var(--w)*.05),1.55rem);line-height:1.95;letter-spacing:.14em}
-h1 .zh .l:nth-child(2){padding-left:.6em}h1 .zh .l:nth-child(3){padding-left:1.2em}
-html[lang="en"] .verse{margin-top:1.6rem;padding-top:0;border-top:0}
-.poem{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid rgba(42,56,36,.32);max-width:21rem;font-size:min(calc(var(--w)*.0445),1.28rem);line-height:1.42}
+h1 .zh{font-family:"Noto Serif TC",serif;font-weight:300;font-size:min(calc(var(--w)*.074),2.3rem);line-height:1.62;letter-spacing:.16em}
+h1 .zh .pn{letter-spacing:0}h1 .zh .l:nth-child(2){padding-left:1em}h1 .zh .l:nth-child(3){margin-top:.55em}h1 .zh .l:nth-child(4){padding-left:1em}h1 .zh .l:nth-child(5){padding-left:2em}
+.poem{margin-top:2.6rem;max-width:21rem;font-size:min(calc(var(--w)*.0445),1.28rem);line-height:1.42}
 .poem .l:nth-child(2),.poem .l:nth-child(4){padding-left:1.3em}.poem .l:nth-child(3){padding-left:2.6em}
 .verse .l:nth-child(2){padding-left:1.1em}.verse .l:nth-child(3){padding-left:2.2em}.verse .l:nth-child(4){margin-top:.7em}.verse.full .l{padding-left:0;margin-top:0}
 .verse{margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(42,56,36,.32);max-width:21rem;font-size:min(calc(var(--w)*.041),1.12rem);line-height:1.45;color:var(--soft)}
@@ -56,6 +55,7 @@ html[lang="zh-Hant"] .verse{line-height:1.7}
 .rock i{display:block;font-size:.88rem;margin-top:.15rem}
 /* where the QR sat: a paper label */
 .label{position:absolute;right:var(--pad);bottom:1.4rem;display:flex;flex-direction:column;padding:.15rem .9rem;background:#FBF8F0;outline:1px solid rgba(47,46,41,.24)}
+.info{font-size:.84rem;line-height:1.45;color:var(--soft);padding:.7rem 0 .55rem;border-bottom:1px solid rgba(42,56,36,.28)}
 .lk{display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:.5rem 0;text-decoration:none;transition:color .3s}
 .lk[hidden]{display:none}
 .lk:not([hidden])~.lk{border-top:1px solid rgba(42,56,36,.28)}
@@ -64,7 +64,8 @@ html[lang="zh-Hant"] .verse{line-height:1.7}
 html[lang="zh-Hant"] .w .zh{font-family:"Noto Serif TC",serif;font-style:normal;font-size:1.05rem}
 .ad{font-size:.86rem;color:var(--soft);margin-top:.2rem}
 a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
-@media(max-width:359px){.rock i{display:none}.top{padding-right:6.2rem}.cols{gap:.55rem}h1 .zh,.verse{letter-spacing:-.01em}.verse{font-size:.92rem;margin-right:.8rem}}
+@media(max-width:429px){.rock i{display:none}.rock b{letter-spacing:.24em}.info{font-size:.78rem}}
+@media(max-width:359px){.rock{display:none}.top{padding-right:6.2rem}.cols{gap:.55rem}h1 .zh,.verse{letter-spacing:-.01em}.verse{font-size:.92rem;margin-right:.8rem}}
 @media(min-width:760px){
   :root{--pad:3rem}
   main{box-shadow:0 2px 46px rgba(58,52,36,.3)}
@@ -88,16 +89,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offse
 <p class="name" lang="zh-Hant">海山創意音樂工作室</p>
 <p class="cols" lang="zh-Hant"><span>從音符到演奏、創作</span><span>探索節奏與和聲之美</span><span>在即興音樂中發現自己的聲音</span></p>
 <div class="top">
-  <h1><span class="en"><span class="l">Discover</span><span class="l">your musical</span><span class="l">voice</span></span><span class="zh"><span class="l">誰都能按下一個鍵。</span><span class="l">聽見什麼，</span><span class="l">會跟著你一直變。</span></span></h1>
-  <p class="verse taking"><span class="en"><span class="l">Classical,</span><span class="l">jazz,</span><span class="l">or your own music.</span><span class="l">Any level,</span><span class="l">in person or online.</span></span><span class="zh"><span class="l">古典，</span><span class="l">爵士，</span><span class="l">或你自己的音樂。</span><span class="l">程度不限，</span><span class="l">面授或線上。</span></span></p>
+  <h1><span class="en"><span class="l">Discover</span><span class="l">your musical</span><span class="l">voice</span></span><span class="zh"><span class="l">誰都能</span><span class="l">按下一個<span class="pn">鍵。</span></span><span class="l">聽見<span class="pn">什麼，</span></span><span class="l">會跟著你</span><span class="l">一直<span class="pn">變。</span></span></span></h1>
   <p class="verse full"><span class="en"><span class="l">My hours are full right now.</span><span class="l">Write anyway,</span><span class="l">I’ll tell you when one opens.</span></span><span class="zh"><span class="l">目前時段已滿。</span><span class="l">還是歡迎來信，</span><span class="l">有空位我會告訴你。</span></span></p>
   <p class="poem en"><span class="l">Anyone can press a key.</span><span class="l">What you hear in it</span><span class="l">keeps changing</span><span class="l">for as long as you play.</span></p>
 </div>
 <a class="home" href="/#work"><span class="en">Listen</span><span class="zh">聽</span></a>
 <p class="rock"><b>Haishan</b><i>Creative Music Studio</i></p>
 <div class="label">
+  <p class="info taking"><span class="en">Classical, jazz, or your own music<br>Any level · in person or online</span><span class="zh">古典、爵士、你自己的音樂<br>程度不限 · 面授或線上</span></p>
   <a class="lk" id="wa" hidden rel="noopener"><span class="w">WhatsApp →</span></a>
-  <a class="lk" id="em" href="mailto:Tobycantonese@gmail.com"><span class="w"><span class="en">Write to me →</span><span class="zh">寫信給我 →</span></span><span class="ad" id="addr">Tobycantonese@gmail.com</span></a>
+  <a class="lk" id="em" href="mailto:Tobycantonese@gmail.com"><span class="w"><span class="en">Ask for a lesson →</span><span class="zh">約一堂課 →</span></span><span class="ad" id="addr">Tobycantonese@gmail.com</span></a>
 </div>
 </main>
 <script>
