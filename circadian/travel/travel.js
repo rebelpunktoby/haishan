@@ -415,7 +415,7 @@ function listTraces() {
 }
 function fillScale(id, lo, hi) {
   const el = $(id); el.replaceChildren();
-  for (let v = lo; v <= hi; v++) { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", "false"); b.textContent = v < 0 ? "−" + -v : lo < 0 && v > 0 ? "+" + v : String(v); el.append(b); }
+  for (let v = lo; v <= hi; v++) { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", "false"); b.textContent = v < 0 ? "−" + -v : lo < 0 && v > 0 ? "+" + v : String(v); if (lo < 0) b.setAttribute("aria-label", String(v)); el.append(b); }
 }
 const chosen = id => $(id).dataset.v || null;
 function clearTraceForm() { ["tQ1", "tQ5"].forEach(i => { $(i).value = ""; }); ["tQ2", "tQ3", "tQ4"].forEach(i => { $(i).dataset.v = ""; [...$(i).children].forEach(c => c.setAttribute("aria-pressed", "false")); }); }
