@@ -309,7 +309,16 @@ export class OceanMountainV3 {
     else if (this.r() < 0.2) step = 0;                         // sometimes the voice holds its note
     let j = i + step; if (j < 0 || j >= ladder.length) j = i - step;
     j = Math.max(0, Math.min(ladder.length - 1, j));
-    const f = ladder[j]; this.ansPrev = f;
+    let f = ladder[j];
+    // a leap past a fifth is folded back: first the plain step, else the same partial an octave nearer;
+    // never onto the note just sung (an octave leap with nowhere nearer to go stays a leap)   R3
+    const far = g => Math.abs(Math.log2(g / this.ansPrev)) > 0.6, same = g => Math.abs(Math.log2(g / this.ansPrev)) < 0.01;
+    if (this.ansPrev != null && far(f)) {
+      const k = Math.max(0, Math.min(ladder.length - 1, i + Math.sign(step))), g = f > this.ansPrev ? f / 2 : f * 2;
+      if (Math.abs(step) === 2 && !far(ladder[k]) && !same(ladder[k])) f = ladder[k];
+      else if (g >= 185 && g <= 740 && !same(g)) f = g;
+    }
+    this.ansPrev = f;
     b.answer = { f, level: lean.answerLevel * (0.7 + 0.5 * this.r()) };
   }
   // everything that breathes, scheduled at absolute times; idempotent per breath

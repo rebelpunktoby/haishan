@@ -3,7 +3,7 @@
 // (sky.js) and the engine rings it, then flows forward from there in real time.
 // The engine does not remember; nothing of its past is recalled or replayed (om.memory stays empty).
 // Always 時辰: the moment is carried as true solar time at the place, so no time zone is needed to share it.
-import { OceanMountainV3, leanOf, rng, lightToCutoff, SEASON_OCT } from "../engine_v3.js?v=9";
+import { OceanMountainV3, leanOf, rng, lightToCutoff, SEASON_OCT } from "../engine_v3.js?v=10";
 import { sunLongitude, moonLongitude, moonPhase, sunTimes, solarHours, sunAltitude, dateFromSolar, solarDayOf, jieqiIndexOf } from "../sky.js?v=2";
 
 const $ = id => document.getElementById(id);
