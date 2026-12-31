@@ -481,8 +481,6 @@
   #stage .study .perf .p .v{font-family:var(--sans);font-weight:300;font-size:.86rem;letter-spacing:.01em;color:var(--haze);}
   #stage .study .perf .p .v small{display:inline;font-size:.78rem;color:var(--faint);margin:0 0 0 .5rem;}
   #stage .study-h{margin-bottom:.6rem;}
-  #stage .mentor{margin-top:1.4rem;font-size:.86rem;}
-  #stage .mentor b{font-weight:300;color:var(--haze);}
 
   /* reading: headings balance their lines, paragraphs avoid a lone last word */
   h1,h2,h3,h4{text-wrap:balance}p,li,dd,blockquote,figcaption{text-wrap:pretty}
@@ -744,7 +742,6 @@ section.block::before{inset:-45% -20%;background:radial-gradient(ellipse 60% 55%
 
 .study{margin-top:3rem;}
 .study-h{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lumen);margin:0 0 .4rem;}
-.study .mentor{margin-top:1.6rem;grid-column:auto;align-self:auto;}
 body.lang-zh .study-h{letter-spacing:.24em;}
 @media(min-width:980px){section.block#omt .row:not([hidden])+.row:not([hidden]){margin-top:3.2rem;}}
 
@@ -1379,7 +1376,7 @@ section.block#contact .links a:nth-last-child(n){border-bottom:0;}
 #stage .study .perf .p .v small{font-size:.68rem;}
 #stage .perf .p.up{padding:0 0 .8rem !important;}
 #stage .perf .p.up .v,body.lang-zh #stage .perf .p.up .v{font-size:1.05rem !important;color:var(--mist);opacity:1;}
-#stage .mentor,#stage .study-h{font-size:.72rem;}
+#stage .study-h{font-size:.72rem;}
 #stage .perf-toggle{margin-top:.8rem;font-size:.58rem;border-bottom:0;}
 @media(max-width:600px){#stage .perf .p .v,#stage .study .perf .p .v,body.lang-zh #stage .perf .p .v{font-size:.72rem !important;}}
 /* 29: On Stage, more air: a pale next-show line, no side rule, wider rows */
@@ -1391,6 +1388,16 @@ section.block#contact .links a:nth-last-child(n){border-bottom:0;}
 #stage .seclabel{margin-bottom:2rem;}
 #stage .perf-toggle{margin-top:1.8rem;}
 #stage .study{margin-top:3rem;}
+/* 30: open and close as a small round plus and minus, not words */
+.pm{position:relative;display:inline-block;width:28px;height:28px;border:1px solid color-mix(in srgb,var(--rc,#8FE3D2) 45%,transparent);border-radius:50%;flex:none;vertical-align:middle;transition:border-color .3s,background .3s;}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s var(--ease);}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg);}
+[aria-expanded="true"] > .pm::after,details[open] > summary .pm::after{transform:translate(-50%,-50%) rotate(0deg);}
+button:hover > .pm,summary:hover > .pm{background:color-mix(in srgb,var(--rc,#8FE3D2) 14%,transparent);border-color:var(--rc,#8FE3D2);}
+#perfToggle{position:relative;padding:8px 0;border:0;line-height:0;}
+#perfToggle .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+summary.perf-toggle{border-bottom:0;list-style:none;}
+summary.perf-toggle .pm{margin-left:.9rem;}
 </style>
 <script src="/scene.js?v=1"></script>
 </head>
@@ -1501,7 +1508,7 @@ section.block#contact .links a:nth-last-child(n){border-bottom:0;}
         </div></div>
       </div>
       <details class="more-work" data-reveal>
-        <summary class="perf-toggle"><span data-i18n="more_work">More work</span> · <span data-i18n="expand">Expand</span></summary>
+        <summary class="perf-toggle"><span data-i18n="more_work">More work</span><i class="pm" aria-hidden="true"></i></summary>
         <div class="more-list">
           <div class="row">
             <div class="title has-cover">
@@ -1706,10 +1713,9 @@ section.block#contact .links a:nth-last-child(n){border-bottom:0;}
           <div class="p"><span class="v"><span data-i18n="edu1_title">New York University</span><small data-i18n="edu1_role">Graduate study, Music Technology</small></span><span class="y" data-i18n="edu1_yr">2025</span></div>
           <div class="p"><span class="v"><span data-i18n="edu3_title">Affiliated High School of Xinghai Conservatory</span><small data-i18n="edu3_role">Piano · Guangzhou</small></span><span class="y">2013 — 2019</span></div>
         </div>
-        <p class="mentor"><span class="lbl" data-i18n="lbl_mentor">Mentorship</span><b><span class="nw">Yuri Kim</span> · <span class="nw">Brian Marsella</span> · <span class="nw">Elsa Nilsson</span></b></p>
       </div>
       </div></div>
-      <button class="perf-toggle" id="perfToggle" type="button" aria-expanded="false" aria-controls="perfMore"><span data-i18n="perf_more">Earlier</span></button>
+      <button class="perf-toggle" id="perfToggle" type="button" aria-expanded="false" aria-controls="perfMore"><i class="pm" aria-hidden="true"></i><span class="sr" data-i18n="perf_more">Earlier</span></button>
     </div>
   </section>
 
@@ -1898,7 +1904,6 @@ window.MAIL=['hello','oceanmountainlai.art'].join(String.fromCharCode(64));docum
       edu2_role:{en:"B.F.A., Jazz Piano",zh:"爵士鋼琴 · B.F.A."},
       edu3_title:{en:"Affiliated High School of Xinghai Conservatory",zh:"星海音樂學院附屬中學"},
       edu3_role:{en:'Piano · Guangzhou',zh:'鋼琴 · 廣州'},
-      lbl_mentor:{en:"Mentorship",zh:"師承"},
       lbl_contact:{en:"Contact",zh:"聯絡"},
       idx_contact:{en:'',zh:''},
       contact_head:{en:'<span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span>',zh:'<span class="ln">開放<em>配樂</em></span><span class="ln">與<em>合作</em>。</span>'},
