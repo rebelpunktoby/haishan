@@ -144,7 +144,7 @@ const I18N = {
   a2: { en: "For any moment, anywhere, it works out the sky — the sun’s height, the hour, the season — and lets the room ring it. Same moment, same sound.", zh: "任何一刻，任何一地，<br>它重算那片天，讓室響起。<br>同一刻，同一聲。" },
   a3: { en: "The same moment always sounds the same.", zh: "同一刻，回去幾次，<br>都是同一片聲音。" },
   a4: { en: "The hour is read by the sun at that place. The moon is shown, not sounded. Near the poles the light follows the sun's true height: a night can last all day, a day all night.", zh: "時辰，看當地的日。月，只見不鳴。<br>近極之地，光隨日高低：夜可終日，晝可通宵。" },
-  a5: { en: "What comes back is yours. A way of listening, nothing more.", zh: "回來的，是你的。<br>只是一種聆聽。" },
+  a5: { en: "Measured: the sky of that moment. Hypothesis: that its sound helps a memory come. Not yet tested, which is why the trace asks.<br>What comes back is yours.", zh: "所量：那一刻的天。<br>假說：其聲有助記憶浮現。尚未檢驗，故有「痕」之問。<br>回來的，是你的。" },
   back: { en: "The engine, now →", zh: "回到此刻的聲境 →" },
   colophon: { en: "sound · body · space", zh: "聲 · 身 · 空" }
 };

@@ -90,7 +90,8 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rrow .lb{display:block;font-size:12px;color:var(--elec);margin-bottom:4px}.rrow p{margin:0;font-size:15px;line-height:1.7;max-width:34ch;word-break:keep-all;overflow-wrap:anywhere}
 .rd .note{color:var(--mute);font-size:14px;margin:22px 0 10px}
 .src{color:var(--mute);font-size:13px;padding-left:20px;margin:0}.src a{color:var(--mute)}.src a:hover{color:var(--ink)}
-@media(max-width:800px){.rrow{grid-template-columns:minmax(0,1fr)}}
+.ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,40px);margin:0;padding:clamp(26px,4vh,40px) 0}.ledger dt{font-size:12px;color:var(--elec);margin-bottom:6px}.ledger dd{margin:0;font-size:14.5px;line-height:1.7}
+@media(max-width:800px){.rrow{grid-template-columns:minmax(0,1fr)}.ledger{grid-template-columns:minmax(0,1fr);gap:18px}}
 
 /* how to read */
 .how{margin-top:clamp(36px,6vh,64px);padding-top:clamp(22px,3.5vh,32px);border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:18px 32px;align-items:start}
@@ -448,17 +449,17 @@ const READ = [
     f: ["Arrive. Just notice.", "到場，只是覺察。"],
     o: ["Breath awareness in meditation; Buddhist 數息.", "冥想的覺察呼吸；佛教數息。"] },
   { n: "I", name: "Tide 潮", m: ["in 4 · out 6 · about 6 a minute", "吸4 吐6 · 每分鐘約六次"],
-    f: ["Heart and breath rise together. The long exhale settles.", "心跳與呼吸同起同落，長吐氣讓人安定。"],
+    f: ["Slow enough for heart rate and breath to swing together [1]. The long exhale is there to settle.", "慢到心率與呼吸得以同起同落 [1]。長吐氣，意在安定。"],
     o: ["Heart-rate biofeedback [1]; slow-breathing studies [2]; the pace of the rosary and of mantras [3]; bhramari, yoga's humming breath.", "心率變異度回饋 [1]；慢呼吸 [2]；玫瑰經與咒語的節奏 [3]；蜂鳴呼吸。"] },
   { n: "II", name: "Square 方", m: ["in · hold · out · rest, 4 each", "吸 · 屏 · 吐 · 歇，各四拍"],
-    f: ["An even count steadies attention.", "均等的拍數，穩住注意力。"],
+    f: ["An even count gives attention something to hold.", "均等的拍數，讓注意力有所依。"],
     o: ["Yoga's even breath (sama vritti), also used in military stress training. The evidence is weaker than for the sigh [5].", "瑜伽的等長呼吸，也用於軍警的壓力訓練。證據比嘆息弱 [5]。"] },
   { n: "III", name: "Still Air 靜氣", m: ["no clock", "無時鐘"],
     f: ["Each body keeps its own pace. Sound follows one heartbeat.", "各自的步調，聲音跟隨一顆心跳。"],
     o: ["Biofeedback turned around: the sound follows the body. Zhuangzi: 真人之息以踵, the true person breathes from the heels.", "反過來的生物回饋：聲音跟著身體。莊子：真人之息以踵。"] },
   { n: "IV", name: "Sigh 嘆", m: ["two inhales, one long exhale", "兩次吸氣，一次長吐"],
-    f: ["The body's own reset. It brings everyone back.", "身體自有的重置，把大家帶回來。"],
-    o: ["Sighs reopen the lungs [4]; the largest mood lift in a 2023 trial [5].", "嘆息重新撐開肺部 [4]；2023 年試驗中情緒改善最大 [5]。"] }
+    f: ["A reflex the body already has, used to bring everyone back.", "身體本有的反射，用來把大家帶回來。"],
+    o: ["Sighs reopen the lungs [4]; the largest gain in positive mood of four daily practices in one 2023 trial [5]. One study, not settled.", "嘆息重新撐開肺部 [4]；2023 年一項試驗比較四種每日練習，正向情緒提升最多 [5]。僅一項研究，未成定論。"] }
 ];
 const SRC = [
   ["Lehrer & Gevirtz 2014 · HRV biofeedback", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929/"],
@@ -468,7 +469,15 @@ const SRC = [
   ["Balban et al. 2023 · cyclic sighing", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"]
 ];
 $("rdlist").innerHTML = READ.map(r => `<div class="rrow"><div><b>${r.n ? r.n + " · " : ""}${r.name}</b><small>${T(r.m[0], r.m[1])}</small></div>
-  <p><span class="lb">${T("What it does", "作用")}</span>${T(r.f[0], r.f[1])}</p><p><span class="lb">${T("Where it comes from", "出處")}</span>${T(r.o[0], r.o[1])}</p></div>`).join("");
+  <p><span class="lb">${T("What it is for", "用意")}</span>${T(r.f[0], r.f[1])}</p><p><span class="lb">${T("Where it comes from", "出處")}</span>${T(r.o[0], r.o[1])}</p></div>`).join("");
+// the same four labels as the other rooms: what is measured, inherited, composed, and still a hypothesis
+const LEDGER = [
+  ["Measured", "所量", "Tempo and barlines fix the pace: 6.4, 3.75 and 7.5 breaths a minute. This page senses nothing about the players.", "速度與小節線定下步調：每分鐘 6.4、3.75、7.5 息。本頁不感測演奏者。"],
+  ["Inherited", "所承", "Counted breath, even breath, the sigh. Older than the studies that now describe them.", "數息、等長呼吸、嘆息，都早於如今描述它們的研究。"],
+  ["Composed", "所作", "The four movements, their order, and where the count is let go.", "四個樂章、其次序，以及何處放下拍數。"],
+  ["Hypothesis", "假說", "Players who share a breath start and end phrases closer together than players who share only a click. Not yet tested.", "共用一息的演奏者，樂句起落比只共用節拍器者更齊。尚未檢驗。"]
+];
+$("rdlist").insertAdjacentHTML("beforeend", `<dl class="ledger">${LEDGER.map(l => `<div><dt>${T(l[0], l[1])}</dt><dd>${T(l[2], l[3])}</dd></div>`).join("")}</dl>`);
 $("rdsrc").innerHTML = SRC.map(x => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a></li>`).join("");
 
 // Sessions: add one line per session after you play. url can be SoundCloud, Bandcamp, a video, or "".
