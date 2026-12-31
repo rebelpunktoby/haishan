@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/transit.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OMT Motion 身境 — the body, as a room</title>
 <meta name="description" content="OMT Motion 山海 · 身境 — a motion synth from OceanMountain. A dancer's body, or your hand, shapes four pure-tone worlds. Beta, by Haishan Lai.">
@@ -219,7 +220,6 @@ body.zh .about p,body.zh .about ul,body.zh .intro .sub{letter-spacing:.03em}
 /* reading: no lone last words */
 h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 </style>
-<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}</style>
 <style>
 /* ground only: the room takes the colour of the world being played */
 @property --wg{syntax:'<color>';inherits:true;initial-value:#6b4a2c}
@@ -245,7 +245,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <div class="wrap">
   <section class="intro">
     <div class="han" aria-hidden="true">身</div>
-    <h1>OMT Motion<i>β 0.20</i></h1>
+    <h1>Motion<i>β 0.20</i></h1>
     <p class="sub" data-t="intro">The body, as a room.</p>
   </section>
   <p class="err" id="err" hidden></p>
@@ -272,13 +272,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     <div class="under">
       <div class="world"><span class="glyph" id="wGlyph">土</span><div><div class="wname" id="wName">Ground</div><div class="wdesc" id="wDesc"></div></div></div>
       <div class="btns" id="wBtns"></div>
-      <div class="ctl"><button id="relBtn" title="A long musical let-go">Release <kbd>Space</kbd></button><button id="stopBtn" class="stop">Stop <kbd>Esc</kbd></button></div>
+      <div class="ctl"><button id="relBtn" title="A long musical let-go"><span data-t="b_rel">Release</span> <kbd>Space</kbd></button><button id="stopBtn" class="stop">Stop <kbd>Esc</kbd></button></div>
     </div>
     <p class="how" data-t="how">Slow, it opens · sudden, it strikes · wild with two or more worlds, it breaks · still, it rests.</p>
   </section>
 
   <details class="read" id="about">
-    <summary><span data-t="read">Read</span><i>閱讀 · about · rules · privacy</i></summary>
+    <summary><span data-t="read">Read</span><i data-t="read_sub">about · rules · privacy</i></summary>
     <div class="about">
     <div>
       <h2 data-t="a_h1">About</h2>
@@ -1432,7 +1432,7 @@ $('camSel').addEventListener('change',e=>initCam(e.target.value).catch(()=>showE
 $('stopBtn').addEventListener('click',()=>setStop(!S.stopped));
 try{const r=JSON.parse(localStorage.getItem('mb-room')||'null');if(Array.isArray(r)&&r.length>=6)useRoom(r,false)}catch(_){}
 /* Red light: everything silent within about 50 ms. Press again for a slow 3 s return. */
-function setStop(on){S.stopped=on;const b=$('stopBtn');b.innerHTML=(on?'Resume':'Stop')+' <kbd>Esc</kbd>';b.setAttribute('aria-pressed',on);
+function setStop(on){S.stopped=on;const b=$('stopBtn');b.innerHTML=(LANG==='zh'?(on?'繼續':'停止'):(on?'Resume':'Stop'))+' <kbd>Esc</kbd>';b.setAttribute('aria-pressed',on);
   if(on){allNotesOff();setBody(false);S.stormHold=false;S.storm=0}
   if(stopG){const t=ctx.currentTime;stopG.gain.cancelScheduledValues(t);stopG.gain.setValueAtTime(stopG.gain.value,t);on?stopG.gain.setTargetAtTime(0,t,.012):stopG.gain.setTargetAtTime(1,t,1)}
   flag();toast(on?'STOPPED':'Resuming')}
@@ -1572,7 +1572,7 @@ const ZH={
  nav_play:'演奏',nav_about:'關於',nav_omt:'山海 ↗',
  band:'測試版 0.20 · 進行中 · 建議在筆電上用 Chrome，外放或戴耳機',
  intro:'以身為境。',
- notes:'音集',g_touch:'觸控演奏',g_cam:'鏡頭＋麥克風',
+ notes:'音集',b_rel:'放開',read_sub:'關於 · 規則 · 隱私',g_touch:'觸控演奏',g_cam:'鏡頭＋麥克風',
  g_note:'在這裡移動滑鼠或手指。不錄音。',how:'慢，便展開 · 突然，便敲響 · 疊上兩個以上的世界後狂動，便碎裂 · 靜，便休止。',read:'閱讀',
  rig:'演出設定：鏡頭、姿態、舞台範圍、調音、MIDI、踏板、左手鍵位',
  a_h1:'關於',a_lead:'身境是山海四境之一，聲與空間在此合而為一。聲境演奏時辰；息境以呼吸為鐘；殿境讓天氣演奏建築；身境讓身體演奏空間。',
@@ -1601,7 +1601,8 @@ function L(k){return (LANG==='zh'&&ZH[k])||EN[k]||k}
 document.querySelectorAll('[data-t]').forEach(el=>{el.dataset.en=el.innerHTML});
 function applyLang(){document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';document.body.classList.toggle('zh',LANG==='zh');
   document.querySelectorAll('[data-t]').forEach(el=>{const z=ZH[el.dataset.t];el.innerHTML=LANG==='zh'&&z?z:el.dataset.en});
-  $('langBtn').textContent=LANG==='zh'?'EN':'中'}
+  $('langBtn').textContent=LANG==='zh'?'EN':'中';
+  const sb=$('stopBtn'),on=sb.getAttribute('aria-pressed')==='true';sb.innerHTML=(LANG==='zh'?(on?'繼續':'停止'):(on?'Resume':'Stop'))+' <kbd>Esc</kbd>'}
 $('langBtn').addEventListener('click',()=>{LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('omt-lang',LANG)}catch(_){}applyLang()});
 applyLang();
 </script>

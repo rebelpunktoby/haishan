@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/transit.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Breath · Still Air</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,7 +150,6 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   /* reading: headings balance their lines, paragraphs avoid a lone last word */
   h1,h2,h3,h4{text-wrap:balance}p,li,dd,blockquote,figcaption{text-wrap:pretty}
 </style>
-<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -157,7 +157,7 @@ button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 <body>
 <button id="bLang" aria-label="Switch language">中</button><a class="home" href="/#work" aria-label="Back" title="Back" onclick="return goBack()">←</a>
 <header class="pg" id="top">
-  <h1>Breath <span>息</span></h1>
+  <h1>Breath <span>息境</span></h1>
   <p class="sub" data-en="Still Air · four movements for any instruments, played with the breath" data-zh="靜氣 · 四個樂章，任何樂器，跟著呼吸奏"></p>
   <div class="ctl"><button class="go" id="bSuite" data-en="Perform the suite" data-zh="演出全曲"></button></div>
   <nav class="idx" id="idx" aria-label="Movements"></nav>

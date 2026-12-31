@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script src="/transit.js?v=1"></script>
+<link rel="expect" href="#omt" blocking="render">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Haishan Lai — Musician &amp; Sound Artist</title>
 <meta name="description" content="Haishan Lai (Toby Hysan) — musician and sound artist. Impressionist in expression, progressive in form&nbsp;— music that dissolves edges, from the screen to the stage, and stretches into different dimensions." />
@@ -1024,8 +1026,7 @@ body.lang-zh .orm-r{font-family:"Noto Serif TC",serif;font-style:normal;font-siz
 /* covers brighten at the speed of a breath */
 .wt-img img{opacity:.84;transition:transform 4s var(--ease),opacity 4s var(--ease);}
 /* one shared fade between pages */
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}
-@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}
+
 /* 7 · each room has its own light when you point at it (or, on a phone, when it reaches the middle of the screen) */
 .orm-eng{--rc:#E8B676;}.orm-breath{--rc:#E39AAA;}.orm-site{--rc:#7FC3E8;}.orm-body{--rc:#F2906F;}
 .omt-glow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
@@ -1315,7 +1316,53 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
 #stage .perf .p.up .y i{display:block;width:7px;height:7px;margin-left:2px;border-radius:50%;background:var(--sun,#E8D47A);animation:upDot 3.6s ease-in-out infinite;}
 @keyframes upDot{0%,100%{opacity:.35;box-shadow:0 0 0 0 rgba(232,212,122,0)}50%{opacity:1;box-shadow:0 0 0 5px rgba(232,212,122,.16)}}
 @media(prefers-reduced-motion:reduce){#stage .perf .p.up .y i{animation:none;}}
+/* 24 · seams: the colour changes through three ridges at three depths, 山 into Other work, 海 into Contact */
+.ridge{position:relative;z-index:2;height:clamp(64px,10vw,132px);margin-top:calc(-1 * clamp(64px,10vw,132px));overflow:hidden;pointer-events:none;}
+.ridge svg{position:absolute;left:-3%;top:0;width:106%;height:100%;overflow:visible;translate:0 var(--y,0px);}
+.ridge path{fill:var(--c);}
+.ridge .crest{fill:none;stroke:var(--edge-lit);stroke-width:1;vector-effect:non-scaling-stroke;}
+.ridge .r1{opacity:.28;animation:ridgeDrift 26s ease-in-out infinite alternate;}
+.ridge .r2{opacity:.55;animation:ridgeDrift 34s ease-in-out infinite alternate-reverse;}
+@keyframes ridgeDrift{from{transform:translateX(-1.8%)}to{transform:translateX(1.8%)}}
+.ridge.to-paper{--c:var(--g-paper);--edge-lit:rgba(255,236,236,.55);}
+.ridge.to-night{--c:var(--g-night);--edge-lit:rgba(143,227,210,.28);}
+section.block#stage{padding-bottom:clamp(7rem,13vw,10rem);}
+section.block.other{padding-bottom:clamp(7rem,13vw,10rem);}
+section.block.other::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%);mask-image:linear-gradient(180deg,transparent 0,#000 34%);}
+@media(prefers-reduced-motion:reduce){.ridge svg{animation:none;translate:none;}}
+/* Contact answers Other work from the other side: title on the right, words on the left */
+section.block#contact .seclabel{align-items:flex-end;text-align:right;}
+section.block#contact .seclabel .tx{margin-right:0;}
+@media(min-width:980px){
+  section.block#contact>.wrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);}
+  section.block#contact .seclabel{grid-column:2;grid-row:1 / span 2;justify-self:end;}
+  section.block#contact :is(.contact-head,.mentor,.links){grid-column:1;}
+  section.block#contact .mentor{grid-row:2;}
+  section.block#contact .links{grid-row:3;}
+}
+section.block#contact .seclabel .tx{left:auto;right:0;}
+/* 25 · section titles: small, flat, solid. No watermark, gradient or texture. */
+section.block .seclabel{gap:1rem;}
+section.block .seclabel .tx,section.block.lit .seclabel .tx,
+section.block#omt .seclabel .tx,section.block#omt.lit .seclabel .tx,
+section.block.other.other .seclabel .tx,section.block.other.other.lit .seclabel .tx{
+  position:static;font-size:1.5rem;font-weight:500;line-height:1.3;letter-spacing:.42em;margin:0;opacity:1;filter:none;
+  color:#EDE8DC;background:none;-webkit-text-fill-color:currentColor;-webkit-mask:none;mask:none;z-index:auto;}
+section.block.other.other .seclabel .tx,section.block.other.other.lit .seclabel .tx{color:#2A1C3F;}
+section.block#contact .seclabel .tx{margin-right:-.42em;}
+.orm-k{display:none;}
+/* 26 · pointing at a room tints the whole 山海 ground in that room's colour. Plain gradients, only opacity and scale move. */
+.omt-glow{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 84%,transparent);}
+.omt-glow i{inset:0;transform:scale(1.12);transform-origin:var(--gx) var(--gy);transition:opacity 1.3s var(--ease),transform 2.6s var(--ease);}
+.omt-glow .g-eng{--gx:52%;--gy:28%;--gc:232,182,118;--gd:58,38,20;}
+.omt-glow .g-breath{--gx:80%;--gy:34%;--gc:227,154,170;--gd:64,28,48;}
+.omt-glow .g-site{--gx:52%;--gy:72%;--gc:127,195,232;--gd:18,42,78;}
+.omt-glow .g-body{--gx:80%;--gy:76%;--gc:242,144,111;--gd:72,30,24;}
+.omt-glow .g-eng,.omt-glow .g-breath,.omt-glow .g-site,.omt-glow .g-body{
+  background:radial-gradient(ellipse 48% 52% at var(--gx) var(--gy),rgba(var(--gc),.30),transparent 74%),radial-gradient(ellipse 60% 70% at 8% 96%,rgba(var(--gc),.13),transparent 76%),linear-gradient(rgba(var(--gd),.62),rgba(var(--gd),.62));}
+@media(prefers-reduced-motion:reduce){.omt-glow i{transform:none;}}
 </style>
+<script src="/scene.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#work" data-i18n="skip">Skip to content</a>
@@ -1369,7 +1416,7 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
           <a class="wt-img" href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/room-live-bella-l.webp" alt="" width="920" height="920" loading="lazy" decoding="async"></a>
           <div class="wt-cap">
             <h3 class="wt-t"><span class="work-link-group"><a href="https://soundcloud.com/tobyhysan/room-live-04122026-i-1" target="_blank" rel="noopener" class="work-link">Room Live · i <span class="arr">↗</span></a>&nbsp;&nbsp;<a href="https://soundcloud.com/tobyhysan/room-live-04122026-ii-2" target="_blank" rel="noopener" class="work-link">ii <span class="arr">↗</span></a>&nbsp;&nbsp;<a href="https://soundcloud.com/tobyhysan/room-live-12112026-iii" target="_blank" rel="noopener" class="work-link">iii <span class="arr">↗</span></a></span></h3>
-            <p class="wt-r" data-i18n="mw3_role">Live room · with Bella</p>
+            <p class="wt-r" data-i18n="mw3_role">Improvisation · with Bella</p>
             <span class="wt-y">12.2026</span>
           </div>
         </article>
@@ -1430,14 +1477,14 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
             <div class="title has-cover">
               <a class="cover" href="https://on.soundcloud.com/ZVRYnaE3raApNMQku0" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/live-room-i.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></a>
               <span class="work-link-group"><a href="https://on.soundcloud.com/ZVRYnaE3raApNMQku0" target="_blank" rel="noopener" class="work-link">i <span class="arr">↗</span></a>&nbsp;&nbsp;<a href="https://soundcloud.com/tobyhysan/ii-2" target="_blank" rel="noopener" class="work-link">ii <span class="arr">↗</span></a></span>
-              <span class="role" data-i18n="mw2_role">Live room · with Elsa Nilsson</span>
+              <span class="role" data-i18n="mw2_role">Improvisation · with Elsa Nilsson</span>
             </div>
           </div>
           <div class="row">
             <div class="title has-cover">
               <a class="cover" href="https://on.soundcloud.com/HgM7X6OQTOALEw0tVU" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/greenroom-live.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></a>
               <a href="https://on.soundcloud.com/HgM7X6OQTOALEw0tVU" target="_blank" rel="noopener" class="work-link">The Green Room live <span class="arr">↗</span></a>
-              <span class="role" data-i18n="mw1_role">Live session · with Hana, Ean, Evan</span>
+              <span class="role" data-i18n="mw1_role">Session · with Hana, Ean, Evan</span>
             </div>
             <div class="meta"><span class="yr">11.2025</span></div>
           </div>
@@ -1636,6 +1683,11 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
     </div>
   </section>
 
+  <div class="ridge to-paper" aria-hidden="true">
+    <svg class="r1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M-60 74C-30 69 67 48 120 46C173 44 208 66 260 60C312 54 380 14 430 12C480 10 515 41 560 50C605 59 643 69 700 66C757 63 843 31 900 30C957 29 985 59 1040 58C1095 57 1173 23 1230 22C1287 21 1335 48 1380 52C1425 56 1480 45 1500 44V260H-60Z"/></svg>
+    <svg class="r2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M-60 90C-23 87 93 78 160 70C227 62 280 41 340 42C400 43 457 75 520 76C583 77 663 49 720 48C777 47 800 71 860 72C920 73 1015 53 1080 54C1145 55 1180 79 1250 80C1320 81 1458 63 1500 60V260H-60Z"/></svg>
+    <svg class="r3" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M-60 96C-27 95 75 87 140 88C205 89 263 101 330 100C397 99 468 82 540 82C612 82 687 97 760 98C833 99 910 86 980 86C1050 86 1120 100 1180 100C1240 100 1287 89 1340 88C1393 87 1473 95 1500 96V260H-60Z"/><path class="crest" d="M-60 96C-27 95 75 87 140 88C205 89 263 101 330 100C397 99 468 82 540 82C612 82 687 97 760 98C833 99 910 86 980 86C1050 86 1120 100 1180 100C1240 100 1287 89 1340 88C1393 87 1473 95 1500 96"/></svg>
+  </div>
   <section class="block other" id="other">
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_other">Other work</span><span class="tx" aria-hidden="true">其他</span><span class="rule"></span><span class="idx" data-i18n="idx_other"></span></div>
@@ -1652,6 +1704,11 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
     </div>
   </section>
 
+  <div class="ridge to-night" aria-hidden="true">
+    <svg class="r1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M-60 52C-20 48 100 26 180 28C260 30 340 62 420 62C500 62 580 30 660 30C740 30 820 61 900 60C980 59 1070 27 1140 26C1210 25 1260 52 1320 54C1380 56 1470 39 1500 36V260H-60Z"/></svg>
+    <svg class="r2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M-60 70C-17 72 117 85 200 82C283 79 357 52 440 52C523 52 617 80 700 80C783 80 860 54 940 54C1020 54 1087 81 1180 82C1273 83 1447 62 1500 58V260H-60Z"/></svg>
+    <svg class="r3" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M-60 96C-13 94 130 83 220 84C310 85 393 100 480 100C567 100 653 86 740 86C827 86 913 100 1000 100C1087 100 1177 87 1260 86C1343 85 1460 94 1500 96V260H-60Z"/><path class="crest" d="M-60 96C-13 94 130 83 220 84C310 85 393 100 480 100C567 100 653 86 740 86C827 86 913 100 1000 100C1087 100 1177 87 1260 86C1343 85 1460 94 1500 96"/></svg>
+  </div>
   <section class="block" id="contact">
     <svg class="ls-wind" viewBox="0 0 480 606" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path style="--o:.2;--d:.25s" fill="#2F4A38" d="M-16 452C60 408 150 392 236 416C250 480 244 542 214 596C130 612 50 604-16 574Z"/>
@@ -1678,7 +1735,7 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
 <div class="modal-overlay" id="contactModal">
   <div class="modal-window">
     <button class="modal-close" id="closeModal" aria-label="Close window">close // ✕</button>
-    <p class="eyebrow" style="margin-bottom: 0.2rem;">Reach Out</p>
+    <p class="eyebrow" style="margin-bottom: 0.2rem;" data-i18n="md_title">Reach Out</p>
     <form action="https://api.web3forms.com/submit" method="POST" class="modal-form">
       <input type="hidden" name="access_key" value="bf59822a-5e57-4902-93b7-86a65c0fca50">
       <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
@@ -1687,7 +1744,7 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
       <input type="email" name="email" placeholder="email" required>
       <textarea name="message" placeholder="message..." rows="5" required></textarea>
       
-      <button type="submit" class="modal-submit">send</button>
+      <button type="submit" class="modal-submit" data-i18n="md_send">send</button>
     </form>
   </div>
 </div>
@@ -1767,9 +1824,9 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
       work6_role:{en:"Indie rock quintet · feature composition",zh:"獨立搖滾五重奏 · 合作創作"},
       expand:{en:'Expand',zh:'展開'},
       more_work:{en:'More work',zh:'更多作品'},
-      mw1_role:{en:'Live session · with Hana, Ean, Evan',zh:'現場演出 · 與 Hana、Ean、Evan'},
-      mw2_role:{en:'Live room · with Elsa Nilsson',zh:'現場即興 · 與 Elsa Nilsson'},
-      mw3_role:{en:'Live room · with Bella',zh:'現場即興 · 與 Bella'},
+      mw1_role:{en:'Session · with Hana, Ean, Evan',zh:'現場 · 與 Hana、Ean、Evan'},
+      mw2_role:{en:'Improvisation · with Elsa Nilsson',zh:'即興 · 與 Elsa Nilsson'},
+      mw3_role:{en:'Improvisation · with Bella',zh:'即興 · 與 Bella'},
       album1_role:{en:'Contemporary R&B · with Eric Leo',zh:'當代 R&B · 與 Eric Leo'},
       album1_state:{en:'Unreleased album',zh:'未發行專輯'},
       album1_demo:{en:'Listen to the demo collection',zh:'聆聽試聽合輯'},
@@ -1783,6 +1840,8 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
       idx_stage:{en:'',zh:''},
       perf_more:{en:"Earlier",zh:"往昔"},
       perf_less:{en:"Close",zh:"收起"},
+      md_title:{en:"Reach Out",zh:"來信"},
+      md_send:{en:"send",zh:"寄出"},
       perf_next:{en:"Next show, to be announced",zh:"下一場，敬請期待"},
       perf1:{en:"Carnegie Hall<small>Elite International Competition</small>",zh:"Carnegie Hall<small>Elite International Competition</small>"},
       perf2:{en:"Merkin Hall<small>Elite International Competition</small>",zh:"Merkin Hall<small>Elite International Competition</small>"},
@@ -1799,12 +1858,12 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
       perf13:{en:"Mannes Sound Festival<small>Art Along Save Me</small>",zh:"Mannes Sound Festival<small>Art Along Save Me</small>"},
       lbl_edu:{en:"Education",zh:"學歷"},
       idx_edu:{en:'',zh:''},
-      edu1_title:{en:"New York University",zh:"New York University"},
+      edu1_title:{en:"New York University",zh:"紐約大學"},
       edu1_role:{en:"Graduate study, Music Technology",zh:"音樂科技研究所進修"},
       edu1_yr:{en:"2025",zh:"2025"},
       edu2_title:{en:"The New School for Jazz and Contemporary Music",zh:"The New School for Jazz and Contemporary Music"},
       edu2_role:{en:"B.F.A., Jazz Piano",zh:"爵士鋼琴 · B.F.A."},
-      edu3_title:{en:"Affiliated High School of Xinghai Conservatory",zh:"Affiliated High School of Xinghai Conservatory"},
+      edu3_title:{en:"Affiliated High School of Xinghai Conservatory",zh:"星海音樂學院附屬中學"},
       edu3_role:{en:'Piano · Guangzhou',zh:'鋼琴 · 廣州'},
       lbl_mentor:{en:"Mentorship",zh:"師承"},
       lbl_contact:{en:"Contact",zh:"聯絡"},
@@ -2038,5 +2097,23 @@ body.lang-zh #stage .perf .p.up .v{font-style:normal;}
 </script>
 <script type="module" src="home-sky.js?v=7"></script>
 <script src="/lang-ease.js?v=1" defer></script>
+<script>
+(function(){var f=document.querySelector('#contactModal form');if(!f)return;
+  function run(){var zh=document.documentElement.lang.indexOf('zh')===0,m=zh?['名字','電子郵件','想說的話……']:['name','email','message...'];
+    ['name','email','message'].forEach(function(n,i){var el=f.querySelector('[name="'+n+'"]');if(el){el.placeholder=m[i];el.setAttribute('aria-label',m[i])}})}
+  new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});run();})();
+</script>
+<script>
+/* seams: nearer ridges travel less than far ones, so the joint has depth as you scroll */
+(function(){
+  var R=[].slice.call(document.querySelectorAll('.ridge'));
+  if(!R.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var q=0,K=[30,18,6];
+  function run(){q=0;var h=innerHeight;R.forEach(function(el){var t=el.getBoundingClientRect().top;if(t>h+200||t<-300)return;
+    var p=Math.max(-.6,Math.min(1,(t-h*.5)/(h*.5)));[].forEach.call(el.children,function(s,i){s.style.setProperty('--y',(p*K[i]).toFixed(1)+'px')})})}
+  function ask(){if(!q)q=requestAnimationFrame(run)}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run();
+})();
+</script>
 </body>
 </html>
