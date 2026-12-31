@@ -1372,6 +1372,25 @@ section.block#contact .links a:nth-last-child(n){border-bottom:0;}
 #contact .mail-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--rc2,#E8D47A),color-mix(in srgb,var(--rc) 40%,transparent) 60%,transparent);}
 #contact .mentor{line-height:1.5;}
 @media (max-width:600px){section.block#contact .contact-head{margin-top:0;}#contact .mail-row{row-gap:.9rem;}}
+/* 28: On Stage: the next show leads; past shows and study are a small quiet record */
+#stage .perf .p,#stage .study .perf .p{grid-template-columns:4.6rem 1fr !important;padding:.14rem 0 !important;}
+#stage .perf .p .v,#stage .study .perf .p .v,body.lang-zh #stage .perf .p .v{font-size:.72rem !important;line-height:1.55;color:var(--haze);opacity:.85;}
+#stage .perf .p .y,#stage .study .perf .p .y{font-size:.58rem !important;}
+#stage .study .perf .p .v small{font-size:.68rem;}
+#stage .perf .p.up{padding:0 0 .8rem !important;}
+#stage .perf .p.up .v,body.lang-zh #stage .perf .p.up .v{font-size:1.05rem !important;color:var(--mist);opacity:1;}
+#stage .mentor,#stage .study-h{font-size:.72rem;}
+#stage .perf-toggle{margin-top:.8rem;font-size:.58rem;border-bottom:0;}
+@media(max-width:600px){#stage .perf .p .v,#stage .study .perf .p .v,body.lang-zh #stage .perf .p .v{font-size:.72rem !important;}}
+/* 29: On Stage, more air: a pale next-show line, no side rule, wider rows */
+#stage > .wrap > .perf{border-left:0;border-image:none;padding-left:0;}
+#stage .perf .p,#stage .study .perf .p{padding:.36rem 0 !important;}
+#stage .perf .p.up{padding:0 0 1.9rem !important;}
+#stage .perf .p.up .v,body.lang-zh #stage .perf .p.up .v{color:#FFF8EC !important;font-weight:300;}
+#stage .perf .p.up .y i{width:5px;height:5px;background:#FFF1C9;}
+#stage .seclabel{margin-bottom:2rem;}
+#stage .perf-toggle{margin-top:1.8rem;}
+#stage .study{margin-top:3rem;}
 </style>
 <script src="/scene.js?v=1"></script>
 </head>
