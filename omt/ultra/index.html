@@ -19,9 +19,9 @@
    each passage turns the plan to what it describes. Brass = sunlight, celadon = wind and water. */
 :root{
   color-scheme:dark;
-  --stone:#0c1015;--stone-2:#131920;--stone-3:#1b232c;
+  --stone:#0b1119;--stone-2:#121c29;--stone-3:#1a293a;
   --ink:#ebe7dd;--ink-2:#9aa5ae;--line:rgba(232,229,220,.11);
-  --brass:#dba84a;--celadon:#8ec7b8;
+  --brass:#dba84a;--celadon:#7fc3e8;
   --f-display:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
   --f-body:"IBM Plex Sans","Noto Sans TC",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,monospace;
@@ -29,7 +29,7 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 30% at 78% 18%,rgba(142,199,184,.10),transparent 70%),radial-gradient(35% 28% at 12% 70%,rgba(219,168,74,.07),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 30% at 78% 18%,rgba(127,195,232,.10),transparent 70%),radial-gradient(35% 28% at 12% 70%,rgba(219,168,74,.07),transparent 70%)}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-4%,3%,0)}}
 body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.04;background:url(../../noise.png) 0 0/128px 128px}
 a{color:var(--celadon)}
@@ -54,11 +54,11 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:52px}
 
 .stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:start;padding-top:22px;padding-bottom:40px}
 .temple{position:sticky;top:68px}
-.cvwrap{position:relative;background:var(--stone-2);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 50px -30px rgba(142,199,184,.28),inset 0 1px 0 rgba(255,255,255,.03)}
+.cvwrap{position:relative;background:var(--stone-2);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 50px -30px rgba(127,195,232,.28),inset 0 1px 0 rgba(255,255,255,.03)}
 canvas#cv{display:block;width:100%;aspect-ratio:1/1;border-radius:10px}
 .arcm{position:relative;height:14px;margin:10px 6px 0}
 .arcm i{position:absolute;left:0;height:2px;border-radius:2px;transition:width 1.2s linear}
-#arcw{top:2px;background:var(--celadon);box-shadow:0 0 10px rgba(142,199,184,.7)}
+#arcw{top:2px;background:var(--celadon);box-shadow:0 0 10px rgba(127,195,232,.7)}
 #arcr{top:9px;background:var(--brass);box-shadow:0 0 10px rgba(219,168,74,.6)}
 .readout{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2);padding:6px 6px 0;min-height:3.2em}
 .readout b{color:var(--celadon);font-weight:500}
@@ -68,7 +68,7 @@ button.play[aria-pressed="true"]{background:var(--ink);animation:breathe 9s ease
 @keyframes breathe{0%,100%{box-shadow:0 0 18px -8px rgba(235,231,221,.5)}50%{box-shadow:0 0 36px -4px rgba(235,231,221,.7)}}
 .chip{font:500 13.5px var(--f-body);background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
 .chip .h{font-family:var(--f-han);margin-right:5px;color:var(--ink-2)}
-.chip[aria-pressed="true"]{border-color:var(--celadon);background:rgba(142,199,184,.14)}
+.chip[aria-pressed="true"]{border-color:var(--celadon);background:rgba(127,195,232,.14)}
 .chip[aria-pressed="true"] .h{color:var(--celadon)}
 .toggles{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 .toggles label{display:flex;gap:7px;align-items:center;cursor:pointer}
@@ -80,13 +80,13 @@ button.play[aria-pressed="true"]{background:var(--ink);animation:breathe 9s ease
 .pass{position:relative;min-height:46vh;padding:28px 0 30px;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:.34;transition:opacity .7s}
 .pass.on{opacity:1}
 .pass::before{content:"";position:absolute;left:-29px;top:calc(50% - 6px);width:11px;height:11px;border-radius:50%;background:var(--stone);border:1px solid var(--ink-2);transition:all .5s}
-.pass.on::before{background:var(--celadon);border-color:var(--celadon);box-shadow:0 0 14px rgba(142,199,184,.8)}
+.pass.on::before{background:var(--celadon);border-color:var(--celadon);box-shadow:0 0 14px rgba(127,195,232,.8)}
 .kick{font-family:var(--f-mono);font-size:11.5px;color:var(--brass);text-transform:uppercase;letter-spacing:.18em;opacity:.85}
 .pass h2{font-size:clamp(22px,2.3vw,28px);line-height:1.2;font-weight:500;letter-spacing:-.005em}
 .pass .body{font-size:16.5px;line-height:1.75;max-width:31em;color:rgba(235,231,221,.9)}
 .pass .body b{color:var(--ink);font-weight:600}
 details{border-top:1px solid var(--line);padding-top:6px;max-width:40em}
-summary{cursor:pointer;font:500 12px var(--f-mono);color:rgba(142,199,184,.85);letter-spacing:.04em;list-style:none;display:inline-flex;gap:8px;align-items:center;padding:3px 0}
+summary{cursor:pointer;font:500 12px var(--f-mono);color:rgba(127,195,232,.85);letter-spacing:.04em;list-style:none;display:inline-flex;gap:8px;align-items:center;padding:3px 0}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"+";display:inline-block;width:1em;color:var(--brass);font-size:15px}
 details[open]>summary::before{content:"\2212"}
@@ -115,11 +115,11 @@ td.n{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
 .tracks>div{display:grid;gap:2px}
 .tracks>div>span{font-size:14px}
 .trk{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
-.tp{width:34px;height:34px;border-radius:50%;border:1px solid rgba(142,199,184,.45);background:rgba(142,199,184,.08);color:var(--celadon);cursor:pointer;display:grid;place-items:center;padding:0}
-.tp[aria-pressed="true"]{background:var(--celadon);color:var(--stone);box-shadow:0 0 22px -4px rgba(142,199,184,.8)}
+.tp{width:34px;height:34px;border-radius:50%;border:1px solid rgba(127,195,232,.45);background:rgba(127,195,232,.08);color:var(--celadon);cursor:pointer;display:grid;place-items:center;padding:0}
+.tp[aria-pressed="true"]{background:var(--celadon);color:var(--stone);box-shadow:0 0 22px -4px rgba(127,195,232,.8)}
 .tp svg{width:12px;height:12px;fill:currentColor}
 .tbar{height:3px;border-radius:2px;background:rgba(232,229,220,.12);position:relative;overflow:hidden;cursor:pointer}
-.tbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--celadon),var(--brass));box-shadow:0 0 10px rgba(142,199,184,.6)}
+.tbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--celadon),var(--brass));box-shadow:0 0 10px rgba(127,195,232,.6)}
 .tt{font:500 11.5px var(--f-mono);color:var(--ink-2);min-width:3.2em;text-align:right}
 ol.laws{margin:0;padding-left:1.3em;display:grid;gap:5px;font-size:14.5px}
 ol.laws b{color:var(--ink);font-weight:500}
@@ -128,7 +128,7 @@ ol.laws b{color:var(--ink);font-weight:500}
 .steps li{position:relative;padding:22px 12px 0 0;display:grid;gap:2px}
 .steps li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--stone);border:1px solid var(--ink-2)}
 .steps li.now::before{background:var(--celadon);border-color:var(--celadon);animation:pulse 3.5s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(142,199,184,.55)}100%{box-shadow:0 0 0 14px rgba(142,199,184,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,195,232,.55)}100%{box-shadow:0 0 0 14px rgba(127,195,232,0)}}
 .steps b{font-family:var(--f-display);font-weight:600;font-size:15px}
 .steps span{font-size:13px;color:var(--ink-2)}
 .about{margin-top:22px;font-size:14px;color:var(--ink-2);max-width:36em}
@@ -136,10 +136,10 @@ ol.laws b{color:var(--ink);font-weight:500}
 /* view: minimal shows one line per passage; open shows everything */
 .view{position:absolute;top:18px;right:18px;z-index:2;display:flex;border:1px solid rgba(232,229,220,.16);border-radius:999px;padding:2px;background:rgba(12,16,21,.72);backdrop-filter:blur(6px)}
 .view button{font:500 12px var(--f-mono);background:none;border:0;color:var(--ink-2);padding:4px 10px;border-radius:999px;cursor:pointer}
-.view button[aria-pressed="true"]{background:rgba(142,199,184,.16);color:var(--ink)}
+.view button[aria-pressed="true"]{background:rgba(127,195,232,.16);color:var(--ink)}
 
 .short{display:none;font-size:15.5px;line-height:1.6;color:rgba(235,231,221,.82);max-width:30em}
-.opn{display:none;align-self:flex-start;font:500 11.5px var(--f-mono);letter-spacing:.06em;color:rgba(142,199,184,.9);background:none;border:0;padding:2px 0;cursor:pointer}
+.opn{display:none;align-self:flex-start;font:500 11.5px var(--f-mono);letter-spacing:.06em;color:rgba(127,195,232,.9);background:none;border:0;padding:2px 0;cursor:pointer}
 .opn::before{content:"+ "}
 body.min .short,body.min .opn{display:block}
 body.min .pass>:not(.kick):not(h2):not(.short):not(.opn):not(.tracks):not(.door):not(.fig):not(.scorebox){display:none}
@@ -157,7 +157,7 @@ body.min .pass.open>.opn{display:block}
 @media (max-width:900px){.view{top:10px;right:10px}.view button{font-size:10.5px;padding:3px 7px}}
 @media (max-width:480px){.brand{white-space:nowrap}}
 .scoreS{display:block;width:100%;height:64px;margin-top:8px;border-radius:8px;background:rgba(19,25,32,.6);border:1px solid var(--line)}
-.scorebox{margin:8px 0 2px;background:var(--stone-2);border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px;box-shadow:0 30px 90px -60px rgba(142,199,184,.4)}
+.scorebox{margin:8px 0 2px;background:var(--stone-2);border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px;box-shadow:0 30px 90px -60px rgba(127,195,232,.4)}
 .scoreB{display:block;width:100%;height:240px}
 .scap{font-size:12.5px;color:var(--ink-2);padding:6px 6px 0}
 .swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 10px;vertical-align:baseline}
@@ -274,10 +274,28 @@ body.scrolled .totop{opacity:1;pointer-events:auto}
   h1,h2,h3,h4{text-wrap:balance}p,li,dd,blockquote,figcaption{text-wrap:pretty}
 </style>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}</style>
+<style>
+/* ground only: rain blue, leaning a little with the chosen season */
+@property --sea{syntax:'<color>';inherits:true;initial-value:#1d4a66}
+:root{--sea:#1d4a66;transition:--sea 2.4s ease}
+:root:has(.chip:nth-of-type(2)[aria-pressed="true"]){--sea:#17545c}
+:root:has(.chip:nth-of-type(3)[aria-pressed="true"]){--sea:#3b4468}
+:root:has(.chip:nth-of-type(4)[aria-pressed="true"]){--sea:#2b4a78}
+/* still texture: fine rain-slant grain over two soft pools, like wet stone */
+body::before{background:
+ repeating-linear-gradient(101deg,rgba(190,224,244,.022) 0 1px,transparent 1px 5px,rgba(6,12,20,.05) 5px 6px,transparent 6px 13px),
+ radial-gradient(60% 42% at 82% 12%,color-mix(in srgb,var(--sea) 55%,transparent),transparent 72%),
+ radial-gradient(55% 45% at 8% 78%,color-mix(in srgb,var(--sea) 34%,transparent),transparent 72%),
+ linear-gradient(180deg,color-mix(in srgb,var(--sea) 56%,#0b1119),color-mix(in srgb,var(--sea) 24%,#0b1119) 75%)!important}
+body::after{opacity:.075!important}
+html{background:#0b1119}body{background:transparent!important}
+@media(max-width:900px){.temple{background:color-mix(in srgb,var(--sea) 44%,#0b1119)!important}}
+@media(prefers-reduced-motion:reduce){:root{transition:none}}
+</style>
 </head>
 <body class="min">
 <div class="band"><div class="wrap" data-i="band">Concept stage. Nothing is built. All sound on this page is modelled.</div></div>
-<header><div class="wrap"><a class="back" href="/#omt" aria-label="Back to OMT">←<span data-i="vback">OMT</span></a><a class="brand" href="#top">風雨殿 <span>OMT Site</span></a><button class="totop" id="totop" type="button" aria-label="Back to top">↑</button><button class="lang" id="lang" type="button" aria-label="Switch language">中文</button></div></header>
+<header><div class="wrap"><a class="back" href="/#omt" aria-label="Back to OMT">←<span data-i="vback">OMT</span></a><a class="brand" href="#top">風雨殿 <span>OMT Site</span></a><button class="totop" id="totop" type="button" aria-label="Back to top">↑</button><button class="lang" id="lang" type="button" aria-label="Switch language">中</button></div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
   <p class="eyebrow" data-i="eyebrow">OMT Site 殿境 · a study for a building</p>
@@ -325,7 +343,7 @@ body.scrolled .totop{opacity:1;pointer-events:auto}
       <figure class="fig"><div class="dia"><svg viewBox="0 0 320 150" role="img" aria-label="Wind enters a slot, strikes an edge, and a chamber behind sets the pitch">
           <rect x="96" y="20" width="8" height="46" fill="#a3adb5" opacity=".5"/><rect x="96" y="80" width="8" height="50" fill="#a3adb5" opacity=".5"/>
           <path d="M104 20H290V60M290 86V130H104" fill="none" stroke="#a3adb5" stroke-width="1.2"/>
-          <line x1="14" y1="73" x2="88" y2="73" stroke="#8ec7b8" stroke-width="2"/><path d="M88 73l-9-5v10z" fill="#8ec7b8"/>
+          <line x1="14" y1="73" x2="88" y2="73" stroke="#7fc3e8" stroke-width="2"/><path d="M88 73l-9-5v10z" fill="#7fc3e8"/>
           <line x1="104" y1="73" x2="132" y2="73" stroke="#dba84a" stroke-width="2"/><path d="M134 73l18-7v14z" fill="none" stroke="#dba84a" stroke-width="2"/>
           <line x1="292" y1="73" x2="312" y2="73" stroke="#a3adb5" stroke-width="1.2"/>
           <text x="14" y="60" font-size="11" class="q" data-i="d1a">wind</text>
@@ -348,7 +366,7 @@ body.scrolled .totop{opacity:1;pointer-events:auto}
       <h2 data-i="p4t">Eight faces</h2>
       <p class="short" data-i="p4s">Each season's wind opens a different face.</p>
       <p class="body" data-i="p4b">One face for each trigram. The prevailing wind turns with the year: 震 in spring, 巽 in summer, 兌 in autumn, 乾 in winter. Over the same A, each face sounds its own chord: summer cool and open, winter warm.</p>
-      <div class="scorebox"><canvas class="scoreB" id="scoreB" role="img" aria-label="Live score: sounding strings as lines by pitch, rain on glass as marks, time drifting left"></canvas><p class="scap"><span data-i="scap">Live. Each line a sounding string, each mark a drop on glass. In the drawing, time drifts left.</span><br><span class="swatch" style="background:#8ec7b8;margin-left:0"></span><span data-i="sw0">pedal</span><span class="swatch" style="background:#96ceaa"></span><span data-i="sw1">spring</span><span class="swatch" style="background:#96bee8"></span><span data-i="sw2">summer</span><span class="swatch" style="background:#e2a860"></span><span data-i="sw3">autumn</span><span class="swatch" style="background:#ecb696"></span><span data-i="sw4">winter</span><span class="swatch" style="background:#dba84a"></span><span data-i="sw5">rain</span></p></div><details><summary data-i="m4a">The other four faces</summary><div class="in"><p data-i="m4ap">離, south: light. 坤, southwest: entrance. 坎, north: water out. 艮, northeast: silence. Spring and autumn are piano-tuned and lean away from A, so they play softer. Summer and winter use the harmonic series and rest on it. Voicings are provisional.</p></div></details><details><summary data-i="m4b">Four seasons in hertz</summary><div class="in" style="max-width:none"><div class="ladder" id="ladder"></div><div class="tablewrap"><table>
+      <div class="scorebox"><canvas class="scoreB" id="scoreB" role="img" aria-label="Live score: sounding strings as lines by pitch, rain on glass as marks, time drifting left"></canvas><p class="scap"><span data-i="scap">Live. Each line a sounding string, each mark a drop on glass. In the drawing, time drifts left.</span><br><span class="swatch" style="background:#7fc3e8;margin-left:0"></span><span data-i="sw0">pedal</span><span class="swatch" style="background:#96ceaa"></span><span data-i="sw1">spring</span><span class="swatch" style="background:#96bee8"></span><span data-i="sw2">summer</span><span class="swatch" style="background:#e2a860"></span><span data-i="sw3">autumn</span><span class="swatch" style="background:#ecb696"></span><span data-i="sw4">winter</span><span class="swatch" style="background:#dba84a"></span><span data-i="sw5">rain</span></p></div><details><summary data-i="m4a">The other four faces</summary><div class="in"><p data-i="m4ap">離, south: light. 坤, southwest: entrance. 坎, north: water out. 艮, northeast: silence. Spring and autumn are piano-tuned and lean away from A, so they play softer. Summer and winter use the harmonic series and rest on it. Voicings are provisional.</p></div></details><details><summary data-i="m4b">Four seasons in hertz</summary><div class="in" style="max-width:none"><div class="ladder" id="ladder"></div><div class="tablewrap"><table>
       <thead><tr><th data-i="th1">Face</th><th data-i="th2">Wind</th><th data-i="th3">Colour notes</th><th data-i="th4">A becomes</th></tr></thead>
       <tbody>
         <tr><td><span class="h">震</span><span data-i="f1">East</span></td><td data-i="w1">Spring</td><td class="n">E4 A4 D5 · 330 440 587 Hz</td><td data-i="r1">The fifth of D · piano tuning</td></tr>
@@ -373,7 +391,7 @@ body.scrolled .totop{opacity:1;pointer-events:auto}
       <p class="body" data-i="p5b">Rain alone on glass is noise. Gathered, then released from a height, each drop strikes tuned glass in the open skywell. Light rain touches the octave and fifth. Heavier rain reaches the ninth, third and seventh, then the eleventh and thirteenth.</p>
       <figure class="fig"><div class="dia"><svg viewBox="0 0 320 150" role="img" aria-label="Rain is caught, falls as single drips onto a tilted glass bar, and drains away">
           <path d="M40 18H180L122 36H98z" fill="#28333f" stroke="#a3adb5" stroke-width="1.2"/>
-          <line x1="110" y1="40" x2="110" y2="96" stroke="#8ec7b8" stroke-width="2" stroke-dasharray="2 7"/>
+          <line x1="110" y1="40" x2="110" y2="96" stroke="#7fc3e8" stroke-width="2" stroke-dasharray="2 7"/>
           <path d="M62 108L160 96L161 101L63 113z" fill="rgba(219,168,74,.2)" stroke="#dba84a" stroke-width="1.6"/>
           <path d="M52 124V132H172V124" fill="none" stroke="#a3adb5" stroke-width="1.2"/>
           <text x="196" y="30" font-size="11" data-i="d2a">catchment: tempo</text>
@@ -444,7 +462,7 @@ function applyLang(){
   document.documentElement.lang=lang==="zh"?"zh-Hant":"en";
   if(lang==="zh"&&!window.__zhFont){window.__zhFont=1;var zf=document.querySelector('meta[name="zh-font"]');if(zf){var l=document.createElement("link");l.rel="stylesheet";l.href=zf.content.replace(/&amp;/g,"&");document.head.appendChild(l);}}
   els.forEach(function(e){var k=e.dataset.i;if(k==="play")return;e.innerHTML=T(k);});
-  document.getElementById("lang").textContent=lang==="zh"?"EN":"中文";
+  document.getElementById("lang").textContent=lang==="zh"?"EN":"中";
   setPlayLabel();setReadout();drawLadder();
   [].slice.call(document.querySelectorAll(".pass.open .opn")).forEach(function(b){b.textContent=T("cls");});
 }
@@ -703,16 +721,16 @@ function drawLadder(){
   function Y(f){return bot-(Math.log(f)-lo)/(hi-lo)*(bot-top);}
   var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(lang==="zh"?"四季的音":"Notes of the four seasons")+'">';
   [55,110,220,440,880].forEach(function(f){var y=Y(f).toFixed(1),ped=f<=110;
-    o+='<line x1="'+x0+'" x2="'+(W-14)+'" y1="'+y+'" y2="'+y+'" stroke="'+(ped?"rgba(142,199,184,.75)":"rgba(235,231,221,.12)")+'" stroke-width="'+(ped?2:1)+'"'+(ped?' style="filter:drop-shadow(0 0 6px rgba(142,199,184,.7))"':' stroke-dasharray="3 6"')+'/>';
-    o+='<text x="'+(x0-10)+'" y="'+(+y+4)+'" text-anchor="end" font-size="11" fill="'+(ped?"#8ec7b8":"#9aa5ae")+'">A '+f+'</text>';});
+    o+='<line x1="'+x0+'" x2="'+(W-14)+'" y1="'+y+'" y2="'+y+'" stroke="'+(ped?"rgba(127,195,232,.75)":"rgba(235,231,221,.12)")+'" stroke-width="'+(ped?2:1)+'"'+(ped?' style="filter:drop-shadow(0 0 6px rgba(127,195,232,.7))"':' stroke-dasharray="3 6"')+'/>';
+    o+='<text x="'+(x0-10)+'" y="'+(+y+4)+'" text-anchor="end" font-size="11" fill="'+(ped?"#7fc3e8":"#9aa5ae")+'">A '+f+'</text>';});
   o+='<text x="'+(x0-10)+'" y="16" text-anchor="end" font-size="10.5" fill="#9aa5ae">Hz</text>';
   var TG=["震","巽","兌","乾"];
   S.forEach(function(s,i){var cx=x0+cw*i+cw/2,act=i===cur,op=act?1:.38;
-    if(act)o+='<rect x="'+(cx-cw/2+6)+'" y="'+(top-24)+'" width="'+(cw-12)+'" height="'+(bot-top+34)+'" rx="10" fill="rgba(142,199,184,.07)" stroke="rgba(142,199,184,.35)"/>';
-    o+='<g class="col" opacity="'+op+'"><text x="'+cx+'" y="'+(top-6)+'" text-anchor="middle" font-size="15" font-family="Noto Serif TC,serif" font-weight="700" fill="'+(act?"#8ec7b8":"#ebe7dd")+'">'+TG[i]+(sm?'':' <tspan font-size="11.5" font-family="IBM Plex Sans,Noto Sans TC,sans-serif" font-weight="500" fill="#9aa5ae">'+T("s"+i)+'</tspan>')+'</text>';
+    if(act)o+='<rect x="'+(cx-cw/2+6)+'" y="'+(top-24)+'" width="'+(cw-12)+'" height="'+(bot-top+34)+'" rx="10" fill="rgba(127,195,232,.07)" stroke="rgba(127,195,232,.35)"/>';
+    o+='<g class="col" opacity="'+op+'"><text x="'+cx+'" y="'+(top-6)+'" text-anchor="middle" font-size="15" font-family="Noto Serif TC,serif" font-weight="700" fill="'+(act?"#7fc3e8":"#ebe7dd")+'">'+TG[i]+(sm?'':' <tspan font-size="11.5" font-family="IBM Plex Sans,Noto Sans TC,sans-serif" font-weight="500" fill="#9aa5ae">'+T("s"+i)+'</tspan>')+'</text>';
     var fs=[55,110].concat(s.notes);
     o+='<line x1="'+cx+'" x2="'+cx+'" y1="'+Y(55).toFixed(1)+'" y2="'+Y(s.notes[2]).toFixed(1)+'" stroke="rgba(235,231,221,.18)"/>';
-    fs.forEach(function(f,j){var y=Y(f).toFixed(1),pd=j<2,c=pd?"#8ec7b8":"#dba84a";
+    fs.forEach(function(f,j){var y=Y(f).toFixed(1),pd=j<2,c=pd?"#7fc3e8":"#dba84a";
       o+='<circle cx="'+cx+'" cy="'+y+'" r="'+(pd?5:4.5)+'" fill="'+c+'"'+(act?' style="filter:drop-shadow(0 0 6px '+c+')"':'')+'/>';
       if(!pd&&act){var lb=s.n.indexOf("·")>0?"×"+s.n.split(" · ")[j-2]:s.n.split(" ")[j-2];o+='<text x="'+(cx+11)+'" y="'+(+y+4)+'" font-size="11" fill="#ebe7dd">'+lb+' <tspan fill="#9aa5ae">'+Math.round(f)+'</tspan></text>';}});
     o+='</g>';});
@@ -724,7 +742,7 @@ function door(ms){
   if(!dg)return;if(!onScr(dc)){if(!reduce)requestAnimationFrame(door);return;}var t=ms/1000,w=dc.width,h=dc.height,sx=w*.36,wa=reduce?.6:windArc();
   dg.clearRect(0,0,w,h);
   for(var i=0;i<9;i++){var y=h*(.18+.08*i),ph=((t*.55+i*.37)%1);
-    dg.strokeStyle="rgba(142,199,184,"+(.12+.35*wa)*(1-Math.abs(i-4)/5)+")";dg.lineWidth=2;dg.beginPath();
+    dg.strokeStyle="rgba(127,195,232,"+(.12+.35*wa)*(1-Math.abs(i-4)/5)+")";dg.lineWidth=2;dg.beginPath();
     var x1=ph*sx*.9,len=sx*.22;dg.moveTo(x1,y+(h/2-y)*(x1/sx));dg.lineTo(Math.min(sx-6,x1+len),y+(h/2-y)*(Math.min(sx-6,x1+len)/sx));dg.stroke();}
   dg.fillStyle="#9aa5ae";dg.fillRect(sx-5,h*.06,10,h*.42);dg.fillRect(sx-5,h*.52,10,h*.42);
   for(var k=1;k<=3;k++){dg.beginPath();var amp=h*.11/k*(.4+.8*wa);
@@ -790,7 +808,7 @@ function frame(ms){
   streaks.forEach(function(s){
     if(!reduce){s.v+=.0045*s.s*spd;if(s.v>1.1){s.v=-1.1;s.u=Math.random()*2-1;}}
     var x=C+px*s.u*W*.55+dx*s.v*W*.55,y=C+py*s.u*W*.55+dy*s.v*W*.55;
-    g.strokeStyle="rgba(142,199,184,"+(((.05+.5*gw)*(1-Math.abs(s.v))+.04)*E.w)+")";g.lineWidth=1.4+1.6*gg*s.s;
+    g.strokeStyle="rgba(127,195,232,"+(((.05+.5*gw)*(1-Math.abs(s.v))+.04)*E.w)+")";g.lineWidth=1.4+1.6*gg*s.s;
     var ll=s.l*(.7+.9*gw);g.beginPath();g.moveTo(x,y);g.lineTo(x+dx*ll*W,y+dy*ll*W);g.stroke();
   });
   /* rain across the plan */
@@ -812,21 +830,21 @@ function frame(ms){
     var p1=pt(45*k-22.5,R),p2=pt(45*k+22.5,R),active=k===S[cur].face,hi=k===E.hi;
     if(WINDF[k]){
       var on=active||hi,al=on?1:(.28+.5*E.aw);
-      if(on){g.shadowColor=hi?"rgba(219,168,74,.95)":"rgba(142,199,184,.95)";g.shadowBlur=(8+30*wa)*Math.max(E.w,.5);}
-      g.strokeStyle=hi?"rgba(219,168,74,"+al+")":"rgba(142,199,184,"+(al*Math.max(E.w,.35))+")";g.lineWidth=on?10:(5+3*E.aw);
+      if(on){g.shadowColor=hi?"rgba(219,168,74,.95)":"rgba(127,195,232,.95)";g.shadowBlur=(8+30*wa)*Math.max(E.w,.5);}
+      g.strokeStyle=hi?"rgba(219,168,74,"+al+")":"rgba(127,195,232,"+(al*Math.max(E.w,.35))+")";g.lineWidth=on?10:(5+3*E.aw);
       g.beginPath();g.moveTo(p1[0],p1[1]);g.lineTo(p2[0],p2[1]);g.stroke();g.shadowBlur=0;}
     if(k===4){g.strokeStyle="rgba(219,168,74,"+(.8*Math.max(E.l,.3))+")";g.lineWidth=5+3*E.lb;if(E.lb>.05){g.shadowColor="rgba(219,168,74,.9)";g.shadowBlur=24*E.lb;}g.setLineDash([10,12]);g.beginPath();g.moveTo(p1[0],p1[1]);g.lineTo(p2[0],p2[1]);g.stroke();g.setLineDash([]);g.shadowBlur=0;}
     var lp=pt(45*k,R+62);
     g.font=((active||hi)?"700 ":"500 ")+"46px 'Noto Serif TC',serif";g.textAlign="center";g.textBaseline="middle";
-    g.fillStyle=hi?"#dba84a":active?"rgba(142,199,184,"+Math.max(E.f,.6)+")":(k===4?"rgba(219,168,74,"+Math.max(E.l,.4)+")":"rgba(232,229,220,"+(.55*E.f)+")");g.fillText(TRI[k],lp[0],lp[1]);
+    g.fillStyle=hi?"#dba84a":active?"rgba(127,195,232,"+Math.max(E.f,.6)+")":(k===4?"rgba(219,168,74,"+Math.max(E.l,.4)+")":"rgba(232,229,220,"+(.55*E.f)+")");g.fillText(TRI[k],lp[0],lp[1]);
   }
   /* sound rings and the pedal ring */
   var fm=pt(45*S[cur].face,R*Math.cos(Math.PI/8));
   if(!reduce&&t>nextRing){nextRing=t+2.8-2.2*gg;rings.push(t);}
   rings=rings.filter(function(r0){return t-r0<4;});
   g.save();oct(R-3);g.clip();
-  var bg=g.createRadialGradient(fm[0],fm[1],0,fm[0],fm[1],R*(.55+.35*gg));bg.addColorStop(0,"rgba(142,199,184,"+((.05+.22*gg)*E.w)+")");bg.addColorStop(1,"rgba(142,199,184,0)");g.fillStyle=bg;g.fillRect(0,0,W,W);
-  rings.forEach(function(r0){var q=(t-r0)/4;g.strokeStyle="rgba(142,199,184,"+((1-q)*(.1+.45*gg)*E.w)+")";g.lineWidth=2;g.beginPath();g.arc(fm[0],fm[1],q*R*1.5,0,7);g.stroke();});
+  var bg=g.createRadialGradient(fm[0],fm[1],0,fm[0],fm[1],R*(.55+.35*gg));bg.addColorStop(0,"rgba(127,195,232,"+((.05+.22*gg)*E.w)+")");bg.addColorStop(1,"rgba(127,195,232,0)");g.fillStyle=bg;g.fillRect(0,0,W,W);
+  rings.forEach(function(r0){var q=(t-r0)/4;g.strokeStyle="rgba(127,195,232,"+((1-q)*(.1+.45*gg)*E.w)+")";g.lineWidth=2;g.beginPath();g.arc(fm[0],fm[1],q*R*1.5,0,7);g.stroke();});
   /* the chord inside the walls: each sounding note a ring; radius by pitch, lobes by its place in the A series, width by level */
   function ringR(f){return R*(.36+.5*Math.log(f/55)/Math.log(16));}
   function chordRing(f,L,col,al,glow,ph){
@@ -834,11 +852,11 @@ function frame(ms){
     g.beginPath();for(var i3=0;i3<=180;i3++){var th=i3/180*Math.PI*2,rr=r0+amp*Math.sin(lob*th+sp3)*Math.sin(t*(.7+.05*lob)+ph);var xx=C+rr*Math.cos(th),yy=C+rr*Math.sin(th);i3?g.lineTo(xx,yy):g.moveTo(xx,yy);}
     g.closePath();if(glow>.05){g.shadowColor=col+".9)";g.shadowBlur=22*glow;}
     g.strokeStyle=col+Math.min(1,(.08+.7*L)*al)+")";g.lineWidth=1.2+2.6*L;g.stroke();g.shadowBlur=0;}
-  VM.ped.forEach(function(p,j){chordRing(p.f,Math.min(1,p.L*.8),"rgba(142,199,184,",E.p+.5*E.pb,E.pb,j*1.7);});
+  VM.ped.forEach(function(p,j){chordRing(p.f,Math.min(1,p.L*.8),"rgba(127,195,232,",E.p+.5*E.pb,E.pb,j*1.7);});
   VM.col.forEach(function(arr,k){arr.forEach(function(n,j){chordRing(n.f,Math.min(1,n.L*1.6),SCOL[k],.35+.65*E.f,(k===cur?.4*E.f:0),k+j*2.1);});});
   g.shadowBlur=0;g.restore();
   /* skywell and rain on glass */
-  var sw=g.createRadialGradient(C,C,0,C,C,R*.3);sw.addColorStop(0,"rgba(142,199,184,"+((.10+.05*Math.sin(t*.7))*(.4+.6*E.r)+.12*E.rb)+")");sw.addColorStop(1,"#131920");g.beginPath();g.arc(C,C,R*.3,0,7);g.fillStyle=sw;g.fill();g.strokeStyle="rgba(232,229,220,"+(.15+.15*E.r+.3*E.rb)+")";g.lineWidth=2;g.stroke();
+  var sw=g.createRadialGradient(C,C,0,C,C,R*.3);sw.addColorStop(0,"rgba(127,195,232,"+((.10+.05*Math.sin(t*.7))*(.4+.6*E.r)+.12*E.rb)+")");sw.addColorStop(1,"#131920");g.beginPath();g.arc(C,C,R*.3,0,7);g.fillStyle=sw;g.fill();g.strokeStyle="rgba(232,229,220,"+(.15+.15*E.r+.3*E.rb)+")";g.lineWidth=2;g.stroke();
   if(rainBox.checked&&!reduce&&t>nextDrip){
     var ra=Math.max(rainArc(),.7*E.rb);nextDrip=t+.06+(-Math.log(Math.random()+.001))/(S[cur].rain*(.12+3.6*ra*ra));
     var an=Math.random()*7,rr=Math.random()*R*.22,vel=(.35+Math.random()*.45)*(.55+.6*ra);
@@ -856,7 +874,7 @@ function frame(ms){
     var tx=ANN[annKey][lang==="zh"?"zh":"en"];
     if(annKey==="origin"){var q7=pt(315,R+8);label(tx,q7[0]+6,q7[1]+70,"left",annA,"rgba(219,168,74,");}
     else if(annKey==="wall"){label(tx,C,C+R*.56,"center",annA);}
-    else if(annKey==="pedal"){label(tx,C,C+R*.58,"center",annA,"rgba(142,199,184,");}
+    else if(annKey==="pedal"){label(tx,C,C+R*.58,"center",annA,"rgba(127,195,232,");}
     else if(annKey==="rain"){label(tx,C,C-R*.42,"center",annA,"rgba(219,168,74,");}
     else if(annKey==="light"){label(tx,C,C+R*.66,"center",annA,"rgba(219,168,74,");}
     else if(annKey==="silence"){label(tx,C,C-R*.5,"center",annA);}
@@ -911,8 +929,8 @@ function Score(id,span,big){
     size();if(!W2||!H2)return;var now=performance.now()/1000,tt=now;x.clearRect(0,0,W2,H2);
     /* pitch grid */
     x.font=(10.5*dpr)+"px 'IBM Plex Mono',monospace";x.textBaseline="middle";
-    [55,110,220,330,440,660,880].forEach(function(f){var y=Y(f);x.strokeStyle=f<=110?"rgba(142,199,184,.16)":"rgba(235,231,221,.06)";x.lineWidth=dpr;x.setLineDash(f<=110?[]:[3*dpr,6*dpr]);x.beginPath();x.moveTo(padL*dpr,y);x.lineTo(W2-padR*dpr,y);x.stroke();x.setLineDash([]);
-      if(big){x.fillStyle=f<=110?"rgba(142,199,184,.75)":"rgba(154,165,174,.7)";x.textAlign="right";x.fillText((f%55===0&&[55,110,220,440,880].indexOf(f)>=0?"A ":"E ")+f,(padL-8)*dpr,y);}});
+    [55,110,220,330,440,660,880].forEach(function(f){var y=Y(f);x.strokeStyle=f<=110?"rgba(127,195,232,.16)":"rgba(235,231,221,.06)";x.lineWidth=dpr;x.setLineDash(f<=110?[]:[3*dpr,6*dpr]);x.beginPath();x.moveTo(padL*dpr,y);x.lineTo(W2-padR*dpr,y);x.stroke();x.setLineDash([]);
+      if(big){x.fillStyle=f<=110?"rgba(127,195,232,.75)":"rgba(154,165,174,.7)";x.textAlign="right";x.fillText((f%55===0&&[55,110,220,440,880].indexOf(f)>=0?"A ":"E ")+f,(padL-8)*dpr,y);}});
     var H=VM.hist;if(H.length<2)return;
     var i0=0;while(i0<H.length-1&&now-H[i0].t>span)i0++;
     /* strings: a band whose width is the level, and a thin vibrating line inside it */
@@ -931,7 +949,7 @@ function Score(id,span,big){
       x.strokeStyle=col+(.35+.6*Math.min(1,last*1.3))+")";x.lineWidth=(big?1.4:1.1)*dpr;if(big&&last>.05){x.shadowColor=col+".8)";x.shadowBlur=8*dpr*last;}x.stroke();x.shadowBlur=0;
       if(big&&last>.03&&k!==undefined&&!sh){var ok=labels.every(function(ly){return Math.abs(ly-y0)>11*dpr;});if(ok){labels.push(y0);x.fillStyle=col+Math.min(1,.4+last)+")";x.textAlign="left";x.fillText(Math.round(f)+"",W2-(padR-8)*dpr,y0);}}
     }
-    VM.ped.forEach(function(p,j){string(p.f,function(h){return h.p[j];},"rgba(142,199,184,",big?9:4,undefined);});
+    VM.ped.forEach(function(p,j){string(p.f,function(h){return h.p[j];},"rgba(127,195,232,",big?9:4,undefined);});
     var labels=[],order=[];VM.col.forEach(function(arr,k){arr.forEach(function(n,j){order.push([k,j,n]);});});
     order.sort(function(a,b){return (b[0]===cur)-(a[0]===cur);});
     order.forEach(function(o){var n=o[2];string(n.f,function(h){return h.c[o[0]][o[1]];},SCOL[o[0]],big?16:4,o[0],n.sh);});
@@ -1000,7 +1018,7 @@ window.addEventListener('scroll',on,{passive:true});window.addEventListener('res
 /* load the 3D model only where it can run: motion allowed and WebGL present */
 var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,gl=false;
 try{var c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){}
-if(!rm&&gl){var go=function(){import('./temple3d.js');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300);}
+if(!rm&&gl){var go=function(){import('./temple3d.js?v=blue1');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300);}
 </script>
 <script>
 (function(){
@@ -1035,5 +1053,6 @@ if(!rm&&gl){var go=function(){import('./temple3d.js');};if('requestIdleCallback'
 (function(){function f(){document.body.classList.toggle('scrolled',window.scrollY>600);}window.addEventListener('scroll',f,{passive:true});f();})();
 document.getElementById('totop').addEventListener('click',function(){var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});
 </script><script src="/lang-ease.js?v=1" defer></script>
+<script src="/room-bar.js?v=1" data-room="site"></script>
 </body>
 </html>

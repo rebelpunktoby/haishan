@@ -16,7 +16,7 @@ if (O && host && okGL && !reduceM) start();
 
 function start() {
   const R = 10, H = 7, SKY = 3;
-  const TEAL = new Color('#8ec7b8'), WARM = new Color('#dba84a'), BONE = new Color('#e8e5dc');
+  const TEAL = new Color('#7fc3e8'), WARM = new Color('#dba84a'), BONE = new Color('#e8e5dc');
   const SEAS = O.SCOL.map(s => { const m = s.match(/(\d+),(\d+),(\d+)/); return new Color(`rgb(${m[1]},${m[2]},${m[3]})`); });
   const mobile = window.innerWidth <= 900;
 

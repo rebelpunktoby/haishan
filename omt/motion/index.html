@@ -220,11 +220,27 @@ body.zh .about p,body.zh .about ul,body.zh .intro .sub{letter-spacing:.03em}
 h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 </style>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:vtOut .45s ease both}::view-transition-new(root){animation:vtIn .7s ease both}}@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}</style>
+<style>
+/* ground only: the room takes the colour of the world being played */
+@property --wg{syntax:'<color>';inherits:true;initial-value:#6b4a2c}
+:root{--wg:#6b4a2c;--mute:#bdb7ae;transition:--wg 1.8s ease}
+:root[style*="--water"]{--wg:#24506e}:root[style*="--fire"]{--wg:#7a3526}:root[style*="--air"]{--wg:#56625c}
+html{background:#17161a!important}
+body{background:transparent!important}
+/* still texture: plaster grain and two soft pools, like a lit studio wall */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(58% 46% at 16% 8%,color-mix(in srgb,var(--wg) 52%,transparent),transparent 72%),
+ radial-gradient(50% 50% at 94% 84%,color-mix(in srgb,var(--wg) 34%,transparent),transparent 72%),
+ linear-gradient(180deg,color-mix(in srgb,var(--wg) 50%,#17161a),color-mix(in srgb,var(--wg) 22%,#17161a) 80%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:url(/noise.png) 0 0/160px 160px}
+.gate{background:color-mix(in srgb,var(--wg) 20%,#121115)!important}
+@media(prefers-reduced-motion:reduce){:root{transition:none}}
+</style>
 </head>
 <body>
 <header class="site"><div class="in">
   <a class="omt-knob" href="/#omt" aria-label="Back" title="Back">←</a><a class="brand" href="/#omt">山海 · 身境 <span>OMT Motion β</span></a>
-  <nav><a href="/#omt" data-t="nav_omt">OMT ↗</a><button class="lang" id="langBtn" type="button">中文</button></nav>
+  <nav><a href="/#omt" data-t="nav_omt">OMT ↗</a><button class="lang" id="langBtn" type="button">中</button></nav>
 </div></header>
 <div class="wrap">
   <section class="intro">
@@ -1585,11 +1601,12 @@ function L(k){return (LANG==='zh'&&ZH[k])||EN[k]||k}
 document.querySelectorAll('[data-t]').forEach(el=>{el.dataset.en=el.innerHTML});
 function applyLang(){document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';document.body.classList.toggle('zh',LANG==='zh');
   document.querySelectorAll('[data-t]').forEach(el=>{const z=ZH[el.dataset.t];el.innerHTML=LANG==='zh'&&z?z:el.dataset.en});
-  $('langBtn').textContent=LANG==='zh'?'EN':'中文'}
+  $('langBtn').textContent=LANG==='zh'?'EN':'中'}
 $('langBtn').addEventListener('click',()=>{LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('omt-lang',LANG)}catch(_){}applyLang()});
 applyLang();
 </script>
 <script src="/omt/knob.js"></script>
 <script src="/lang-ease.js?v=1" defer></script>
+<script src="/room-bar.js?v=1" data-room="motion"></script>
 </body>
 </html>
