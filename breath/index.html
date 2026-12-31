@@ -449,17 +449,17 @@ const READ = [
     f: ["Arrive. Just notice.", "到場，只是覺察。"],
     o: ["Breath awareness in meditation; Buddhist 數息.", "冥想的覺察呼吸；佛教數息。"] },
   { n: "I", name: "Tide 潮", m: ["in 4 · out 6 · about 6 a minute", "吸4 吐6 · 每分鐘約六次"],
-    f: ["Slow enough for heart rate and breath to swing together [1]. The long exhale is there to settle.", "慢到心率與呼吸得以同起同落 [1]。長吐氣，意在安定。"],
+    f: ["Slow enough that heart and breath swing together [1]. Breathe out long.", "慢到心跳跟著呼吸起伏 [1]。吐得長一點。"],
     o: ["Heart-rate biofeedback [1]; slow-breathing studies [2]; the pace of the rosary and of mantras [3]; bhramari, yoga's humming breath.", "心率變異度回饋 [1]；慢呼吸 [2]；玫瑰經與咒語的節奏 [3]；蜂鳴呼吸。"] },
   { n: "II", name: "Square 方", m: ["in · hold · out · rest, 4 each", "吸 · 屏 · 吐 · 歇，各四拍"],
-    f: ["An even count gives attention something to hold.", "均等的拍數，讓注意力有所依。"],
+    f: ["Four equal sides. Somewhere for the mind to rest.", "四邊一樣長，心有個地方放。"],
     o: ["Yoga's even breath (sama vritti), also used in military stress training. The evidence is weaker than for the sigh [5].", "瑜伽的等長呼吸，也用於軍警的壓力訓練。證據比嘆息弱 [5]。"] },
   { n: "III", name: "Still Air 靜氣", m: ["no clock", "無時鐘"],
     f: ["Each body keeps its own pace. Sound follows one heartbeat.", "各自的步調，聲音跟隨一顆心跳。"],
     o: ["Biofeedback turned around: the sound follows the body. Zhuangzi: 真人之息以踵, the true person breathes from the heels.", "反過來的生物回饋：聲音跟著身體。莊子：真人之息以踵。"] },
   { n: "IV", name: "Sigh 嘆", m: ["two inhales, one long exhale", "兩次吸氣，一次長吐"],
-    f: ["A reflex the body already has, used to bring everyone back.", "身體本有的反射，用來把大家帶回來。"],
-    o: ["Sighs reopen the lungs [4]; the largest gain in positive mood of four daily practices in one 2023 trial [5]. One study, not settled.", "嘆息重新撐開肺部 [4]；2023 年一項試驗比較四種每日練習，正向情緒提升最多 [5]。僅一項研究，未成定論。"] }
+    f: ["A sigh you already know how to do. It calls everyone back.", "本來就會的那一口嘆，把大家叫回來。"],
+    o: ["Sighs reopen the lungs [4]. In one 2023 study, of four daily practices it lifted mood the most [5]. It is only one study.", "嘆息把肺重新撐開 [4]。2023 年有個研究比了四種每日練習，它讓心情好得最多 [5]。不過只是一個研究。"] }
 ];
 const SRC = [
   ["Lehrer & Gevirtz 2014 · HRV biofeedback", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929/"],
@@ -469,13 +469,13 @@ const SRC = [
   ["Balban et al. 2023 · cyclic sighing", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"]
 ];
 $("rdlist").innerHTML = READ.map(r => `<div class="rrow"><div><b>${r.n ? r.n + " · " : ""}${r.name}</b><small>${T(r.m[0], r.m[1])}</small></div>
-  <p><span class="lb">${T("What it is for", "用意")}</span>${T(r.f[0], r.f[1])}</p><p><span class="lb">${T("Where it comes from", "出處")}</span>${T(r.o[0], r.o[1])}</p></div>`).join("");
+  <p><span class="lb">${T("Why", "為何")}</span>${T(r.f[0], r.f[1])}</p><p><span class="lb">${T("Where it comes from", "出處")}</span>${T(r.o[0], r.o[1])}</p></div>`).join("");
 // the same four labels as the other rooms: what is measured, inherited, composed, and still a hypothesis
 const LEDGER = [
-  ["Measured", "所量", "Tempo and barlines fix the pace: 6.4, 3.75 and 7.5 breaths a minute. This page senses nothing about the players.", "速度與小節線定下步調：每分鐘 6.4、3.75、7.5 息。本頁不感測演奏者。"],
-  ["Inherited", "所承", "Counted breath, even breath, the sigh. Older than the studies that now describe them.", "數息、等長呼吸、嘆息，都早於如今描述它們的研究。"],
-  ["Composed", "所作", "The four movements, their order, and where the count is let go.", "四個樂章、其次序，以及何處放下拍數。"],
-  ["Hypothesis", "假說", "Players who share a breath start and end phrases closer together than players who share only a click. Not yet tested.", "共用一息的演奏者，樂句起落比只共用節拍器者更齊。尚未檢驗。"]
+  ["Measured", "量", "The count sets the pace: 6.4, 3.75 and 7.5 breaths a minute. This page does not listen to you.", "拍子定快慢：一分鐘 6.4、3.75、7.5 息。這頁不聽你。"],
+  ["Handed down", "傳", "Counting breaths, even breaths, a sigh. People did these long before anyone studied them.", "數息、勻息、嘆一口氣。還沒有研究的時候，人早已這樣做。"],
+  ["Chosen", "擇", "Four movements, their order, and where the counting stops.", "四段、先後，以及在哪裡放下拍子。"],
+  ["Asked", "問", "Do players who breathe together start and stop closer than players who only share a click? Not tried yet.", "一起呼吸的人，起落會不會比只跟節拍器更齊？還沒試。"]
 ];
 $("rdlist").insertAdjacentHTML("beforeend", `<dl class="ledger">${LEDGER.map(l => `<div><dt>${T(l[0], l[1])}</dt><dd>${T(l[2], l[3])}</dd></div>`).join("")}</dl>`);
 $("rdsrc").innerHTML = SRC.map(x => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a></li>`).join("");
