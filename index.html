@@ -1237,6 +1237,70 @@ section.block.other.lit .row .title::before{animation:doorSweep 3.2s var(--ease)
 section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}section.block.other.lit .row:nth-child(3) .title::before{animation-delay:.7s}
 @keyframes doorSweep{to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){section.block.other.lit .row .title::before{animation:none}#contact .links a:first-child::after{transition:none}}
+/* 16 · tonal weight: every room stands on its own ground, not one blue. Night → plum → pine → wine → morning mist → night. */
+:root{--g-night:#121628;--g-plum:#26182E;--g-pine:#0D2A28;--g-umber:#391324;--g-paper:#9F9CB8;}
+section.block#work{background:linear-gradient(180deg,var(--g-night) 0,var(--g-plum) 22rem);--light:rgba(150,92,160,.25);--light2:rgba(226,150,96,.26);--line:#4A3553;--line-2:#5B4465;--haze:#C6B6CC;--faint:#A08CA8;--ink-2:#34223D;--rc:#C9A2E6;}
+.interlude{background:linear-gradient(180deg,var(--g-plum) 0,#1A2430 48%,var(--g-pine) 100%);}
+section.block#omt{background:linear-gradient(180deg,var(--g-pine) 0,var(--g-pine) 76%,var(--g-umber) 100%);--light:rgba(63,168,140,.26);--light2:rgba(196,190,110,.14);--line:#24504A;--line-2:#33635C;--haze:#AECBC2;--faint:#84A79D;--ink-2:#143B37;--rc2:#D9D08A;}
+section.block#stage{background:var(--g-umber);--light:rgba(214,84,96,.27);--light2:rgba(238,150,110,.24);--line:#6B3148;--line-2:#80405A;--haze:#E2BFC8;--faint:#C094A2;--rc:#F4B29A;--rc2:#E0708A;}
+section.block.other{background:var(--g-paper);--mist:#121022;--haze:#262338;--faint:#332F49;--line:#8582A0;--line-2:#77749A;--rc:#4A1530;--rc2:#1F2258;color:var(--mist);}
+section.block.other::before{background:radial-gradient(ellipse 60% 70% at 88% 12%,rgba(244,208,212,.66),transparent 72%),radial-gradient(ellipse 70% 70% at 4% 100%,rgba(116,124,186,.42),transparent 72%);mask-image:none;-webkit-mask-image:none;animation:none;inset:0;}
+section.block.other::after,section.block#contact::after{display:none;}
+section.block#contact{background:var(--g-night);}
+/* the top bar and the rail follow the ground */
+header.nav{transition:background .8s var(--ease),border-color .8s var(--ease);}
+body[data-room="work"] header.nav.scrolled{background:rgba(38,24,46,.95);border-color:#4A3553;}
+body[data-room="omt"] header.nav.scrolled{background:rgba(13,42,40,.95);border-color:#24504A;}
+body[data-room="stage"] header.nav.scrolled{background:rgba(57,19,36,.95);border-color:#6B3148;}
+body[data-room="other"] header.nav.scrolled{background:rgba(159,156,184,.96);border-color:#8582A0;--mist:#17152A;--haze:#262338;--lumen:#4A1530;--line-2:#65628A;}
+body[data-room="other"] header.nav.scrolled :is(.nav-links a,.nav-beta,.nav-beta span){color:var(--haze);}
+.room-index:has(a[href="#other"].cur){--line-2:#65628A;--faint:#332F49;}
+.room-index:has(a[href="#other"].cur) a{--rc:#5A1F3C;}
+
+body[data-room="other"] header.nav.scrolled .brand{color:var(--mist);}
+body[data-room="night"] header.nav.scrolled{background:rgba(30,33,48,.94);}
+body[data-room="contact"] header.nav.scrolled{background:rgba(18,22,40,.95);}
+@media(max-width:350px){.nav-right{gap:.6rem;}.nav-links{gap:.7rem;letter-spacing:.06em;}.brand{letter-spacing:.04em;}}
+
+/* 17 · Work: the page's own serif throughout; only the scale and the staggered covers move */
+#work .wt-xl .wt-t{font-size:clamp(1.35rem,1.15rem + .7vw,1.75rem);line-height:1.15;letter-spacing:-.015em;}
+#work .wt-xl .wt-t .arr{font-size:.4em;vertical-align:.5em;}
+#work .wt-xl .wt-cap{border-left:0;padding-left:0;gap:.5rem;}
+#work .wt-m .wt-t{font-size:1.06rem;}
+#work .press{border-width:1px 0;border-radius:0;padding:1.4rem 0;}
+@media(min-width:760px){
+  #work .wgrid{row-gap:3.2rem;}
+  #work .v-flow{grid-column:9 / span 4;}#work .wt-xl{grid-column:1 / span 8;}
+  #work .v-waves{grid-column:10 / span 3;}
+  #work .wt-album{grid-column:1 / span 5;}
+  #work .v-echoes{grid-column:6 / span 3;margin-top:5.5rem;}
+  #work .v-zekiizo{grid-column:9 / span 4;margin-top:1.5rem;}
+}
+@media(max-width:759px){#work .v-waves,#work .v-echoes{margin-top:2.4rem;}}
+
+/* 18 · Other work: no boxes. Two names in the page's serif, set across the room from each other. */
+section.block.other{min-height:0;}@media(min-width:980px){section.block.other>.wrap{row-gap:4rem;}}
+section.block.other .row,section.block.other .row:first-child{min-height:0;padding:0;border:0;background:none;overflow:visible;display:block;width:fit-content;}
+section.block.other .row::before,section.block.other .row::after,section.block.other .row .title::before{content:none;}
+section.block.other .row:nth-child(1){--dc:#4A1530}section.block.other .row:nth-child(2){--dc:#1F2258}
+section.block.other .row .title{gap:1rem;color:var(--mist);}
+section.block.other .row .title>.nm:first-child{order:0;font-weight:300;font-size:clamp(1.75rem,1.3rem + 1.5vw,2.7rem);line-height:1.1;letter-spacing:-.015em;transition:color .8s var(--ease),transform 1.2s var(--ease);}
+section.block.other .row:is(:hover,:focus-visible) .title>.nm:first-child{color:var(--dc);transform:translateX(.08em);}
+section.block.other .row .title .role{order:1;max-width:none;gap:.35rem;}
+section.block.other .row .title .role .seg:last-child{font-size:.7rem;letter-spacing:.16em;}
+section.block.other .row .meta{display:none;}
+section.block.other .row .title>.nm:first-child::after{content:"↗";font-family:var(--mono);font-size:.95rem;letter-spacing:0;vertical-align:.7em;margin-left:.6rem;color:var(--dc);}
+section.block.other .seclabel .tx{-webkit-text-fill-color:currentColor;background:none;color:#5A1F3C;}
+section.block.other.lit .seclabel .tx{opacity:.13;}
+section.block.other .rows{display:flex;flex-direction:column;gap:clamp(2.8rem,4.5vw,3.8rem);}
+section.block.other .row:nth-child(2){align-self:flex-end;}
+@media(min-width:980px){section.block.other .row:nth-child(2){margin-right:8%;}}
+@media(max-width:979px){section.block.other.lit .seclabel .tx{opacity:.8;}section.block.other .row:nth-child(2){margin-right:1.6rem;}}
+@media(prefers-reduced-motion:reduce){section.block.other .row .title>.nm:first-child,header.nav{transition:none;}}
+/* 19 · a narrower range of sizes: the marks and the open line step down, so the light does the contrast */
+section.block#contact .contact-head{font-size:clamp(1.9rem,1.3rem + 2vw,3rem);line-height:1.2;}
+#contact .links a:first-child > span:first-child{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);}
+@media(min-width:980px){section.block .seclabel .tx,section.block.other .seclabel .tx{white-space:nowrap;font-size:clamp(7rem,11vw,11rem);}}
 </style>
 </head>
 <body>
@@ -1295,7 +1359,7 @@ section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}se
             <span class="wt-y">12.2026</span>
           </div>
         </article>
-        <article class="wt wt-m" data-reveal>
+        <article class="wt wt-m v-flow" data-reveal>
           <a class="wt-img" href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/flow-l.webp" alt="Cover for FLOW / 04032026" width="560" height="560" loading="lazy" decoding="async"></a>
           <div class="wt-cap">
             <h3 class="wt-t"><a href="https://on.soundcloud.com/MSsba2EsOn1txhu1M5" target="_blank" rel="noopener" class="work-link">FLOW / 04032026 <span class="arr">↗</span></a></h3>
@@ -1303,7 +1367,7 @@ section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}se
             <span class="wt-y">04.2026</span>
           </div>
         </article>
-        <article class="wt wt-m" data-reveal>
+        <article class="wt wt-m v-waves" data-reveal>
           <a class="wt-img" href="https://on.soundcloud.com/Z05smzTGNYO48vq8fA" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/waves-l.webp" alt="Cover for Waves" width="560" height="560" loading="lazy" decoding="async"></a>
           <div class="wt-cap">
             <h3 class="wt-t"><a href="https://on.soundcloud.com/Z05smzTGNYO48vq8fA" target="_blank" rel="noopener" class="work-link">Waves <span class="arr">↗</span></a></h3>
@@ -1320,7 +1384,7 @@ section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}se
             <button class="track-toggle" id="trackToggle1" type="button" aria-expanded="false" aria-controls="tracks1"><span data-i18n="track_more">Tracklist · 3</span></button>
           </div>
         </article>
-        <article class="wt wt-s" data-reveal>
+        <article class="wt wt-s v-echoes" data-reveal>
           <a class="wt-img" href="https://untitled.stream/library/project/uAwz0DsY9GpeebN4rsgYS" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/echoes.webp" alt="Cover of Echoes of Ash Valley" width="192" height="192" loading="lazy" decoding="async"></a>
           <div class="wt-cap">
             <h3 class="wt-t"><a href="https://untitled.stream/library/project/uAwz0DsY9GpeebN4rsgYS" target="_blank" rel="noopener" class="work-link">Echoes of Ash Valley <span class="arr">↗</span></a></h3>
@@ -1328,7 +1392,7 @@ section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}se
             <span class="wt-y">09.2024</span>
           </div>
         </article>
-        <article class="wt wt-s" data-reveal>
+        <article class="wt wt-s v-zekiizo" data-reveal>
           <a class="wt-img" href="https://youtube.com/playlist?list=PLFmiDbU5b0L8OmX_6ke0Z8dZPgiact3n3" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="covers/zekiizo.webp" alt="Cover for Zekiizo — Final Fantasy" width="192" height="192" loading="lazy" decoding="async"></a>
           <div class="wt-cap">
             <h3 class="wt-t"><a href="https://youtube.com/playlist?list=PLFmiDbU5b0L8OmX_6ke0Z8dZPgiact3n3" target="_blank" rel="noopener" class="work-link">Zekiizo — Final Fantasy <span class="arr">↗</span></a></h3>
@@ -1563,15 +1627,11 @@ section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}se
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_other">Other work</span><span class="tx" aria-hidden="true">其他</span><span class="rule"></span><span class="idx" data-i18n="idx_other"></span></div>
       <div class="rows">
         <a class="row" href="https://a8recordingnyc.studio/" target="_blank" rel="noopener" data-reveal data-mark="A8">
-          <div class="title"><span>A8 Recording</span><span class="role" data-i18n="ow1_role">Founder, director &amp; producer · Recording studio</span></div>
+          <div class="title"><span class="nm">A8 Recording</span><span class="role" data-i18n="ow1_role">Founder, director &amp; producer · Recording studio</span></div>
           <div class="meta"><span class="yr">↗</span></div>
         </a>
         <a class="row" href="https://project21design.com/" target="_blank" rel="noopener" data-reveal data-mark="21">
-          <div class="title"><span>PROJECT21</span><span class="role" data-i18n="ow2_role">Art Director · Design studio</span></div>
-          <div class="meta"><span class="yr">↗</span></div>
-        </a>
-        <a class="row" href="https://xikanglai.art/" target="_blank" rel="noopener" data-reveal data-mark="賴">
-          <div class="title"><span data-i18n="ow3_title">Xikang Lai 賴錫康</span><span class="role" data-i18n="ow3_role">Creative Director &amp; Collaborator · Sculpture</span></div>
+          <div class="title"><span class="nm">PROJECT21</span><span class="role" data-i18n="ow2_role">Art Director · Design studio</span></div>
           <div class="meta"><span class="yr">↗</span></div>
         </a>
       </div>
@@ -1779,6 +1839,9 @@ section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}se
     (function(){if(matchMedia('(hover: hover)').matches)return;var o=document.getElementById('omt'),rs=[].slice.call(document.querySelectorAll('.orm')),cur=null,q=false;if(!o||!rs.length)return;
       function pick(){q=false;if(!o.classList.contains('live')){if(cur){cur.classList.remove('on');cur=null;}return;}var mid=innerHeight/2,best=null,d=1e9;rs.forEach(function(r){var b=r.querySelector('.orm-win').getBoundingClientRect(),c=Math.abs(b.top+b.height/2-mid);if(c<d&&b.bottom>innerHeight*.2&&b.top<innerHeight*.8){d=c;best=r;}});if(best!==cur){if(cur)cur.classList.remove('on');if(best)best.classList.add('on');cur=best;}}
       addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(pick);}},{passive:true});})();
+    // the top bar takes the ground of the room beneath it
+    (function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)document.body.dataset.room=e.target.id||'night';});},{rootMargin:'-32px 0px -94% 0px'});
+      document.querySelectorAll('main > section').forEach(function(x){io.observe(x);});})();
     // the email copies in one tap; the address stays the same in both languages
     (function(){var b=document.getElementById('copyMail');if(!b)return;b.addEventListener('click',function(){
       var done=function(){var zh=document.body.classList.contains('lang-zh');b.textContent=zh?'已複製':'Copied';b.classList.add('ok');setTimeout(function(){b.classList.remove('ok');b.textContent=document.body.classList.contains('lang-zh')?'複製地址':'Copy address';},1800);};
@@ -1939,7 +2002,7 @@ section.block.other.lit .row:nth-child(2) .title::before{animation-delay:.35s}se
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){
       var i=rooms.indexOf(en.target);
       if(en.isIntersecting){ en.target.classList.add('lit'); links.forEach(function(l){l.classList.remove('cur');}); links[i].classList.add('cur'); }
-    }); },{threshold:[0.35],rootMargin:'-10% 0px -30% 0px'});
+    }); },{threshold:0,rootMargin:'-45% 0px -50% 0px'});
     rooms.forEach(function(s){ io.observe(s); });
   } else { rooms.forEach(function(s){ s.classList.add('lit'); }); }
   // the index appears once the hero is behind you
