@@ -8,6 +8,7 @@
 <meta name="description" content="Private piano lessons with Haishan Lai. Classical, jazz, modern. Any level, in person or online.">
 <meta name="theme-color" content="#EDE7D9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
@@ -92,9 +93,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offse
 <!-- SETTINGS, all in the next line:
      data-open      "yes" = taking students, "no" = shows "my hours are full" and keeps the email
      data-whatsapp  digits only with country code, e.g. 5215512345678. Empty = no WhatsApp line
-     data-email     where lesson mail goes
+     data-u, data-h where lesson mail goes (name and domain, kept apart)
      Words: edit the pairs below, class="en" is English, class="zh" is 繁中. One <span class="l"> is one line. -->
-<main data-open="yes" data-whatsapp="" data-email="Tobycantonese@gmail.com">
+<main data-open="yes" data-whatsapp="" data-u="hello" data-h="oceanmountainlai.art">
 <svg class="scene" viewBox="0 0 1080 1920" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><image href="sea.webp" width="1080" height="1920"/><image class="leaf" href="leaf.webp" x="361.5" y="1197" width="196.5" height="421.5"/></svg>
 <nav aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh-Hant" lang="zh-Hant">中文</button></nav>
 <p class="name" lang="zh-Hant">海山創意音樂工作室</p>
@@ -109,7 +110,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offse
 <div class="label">
   <p class="info taking"><span class="en">Classical, jazz or creative music<br>Any level · in person or online</span><span class="zh">古典、爵士、創意音樂<br>程度不限 · 面授或線上</span></p>
   <a class="lk" id="wa" hidden rel="noopener"><span class="w">WhatsApp →</span></a>
-  <a class="lk" id="em" href="mailto:Tobycantonese@gmail.com"><span class="w"><span class="en">Ask for a lesson →</span><span class="zh">約一堂課 →</span></span><span class="ad" id="addr">Tobycantonese@gmail.com</span></a>
+  <a class="lk" id="em" href="#"><span class="w"><span class="en">Ask for a lesson →</span><span class="zh">約一堂課 →</span></span><span class="ad" id="addr"></span></a>
 </div>
 </main>
 <script>
@@ -117,12 +118,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pine);outline-offse
   var M={en:['Private lessons','Hi Haishan,\n\nI\'d like to ask about lessons.\n\nWhat I play, or want to play:\nIn person (city) or online:\n'],
          'zh-Hant':['私人課','海山你好：\n\n想問問上課的事。\n\n我在彈、或想彈的：\n面授（城市）或線上：\n']};
   var T={en:'Private lessons — Haishan Lai','zh-Hant':'私人課 — 賴海山'};
-  var d=document.querySelector('main').dataset, num=d.whatsapp.replace(/\D/g,''), $=function(i){return document.getElementById(i);}, wa=$('wa'), em=$('em'), ad=$('addr');
-  ad.textContent=d.email;
+  var d=document.querySelector('main').dataset, mail=d.u+String.fromCharCode(64)+d.h, num=d.whatsapp.replace(/\D/g,''), $=function(i){return document.getElementById(i);}, wa=$('wa'), em=$('em'), ad=$('addr');
+  ad.textContent=mail;
   function set(l){
     document.documentElement.lang=l; document.title=T[l];
     document.querySelectorAll('nav button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l===l); });
-    em.href=ad.href='mailto:'+d.email+'?subject='+encodeURIComponent(M[l][0])+'&body='+encodeURIComponent(M[l][1]);
+    em.href=ad.href='mailto:'+mail+'?subject='+encodeURIComponent(M[l][0])+'&body='+encodeURIComponent(M[l][1]);
     if(num){ wa.hidden=false; wa.href='https://wa.me/'+num+'?text='+encodeURIComponent(M[l][1]); }
     (num?wa:em).classList.add('main');
   }

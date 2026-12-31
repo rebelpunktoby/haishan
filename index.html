@@ -1361,6 +1361,17 @@ section.block#contact .seclabel .tx{margin-right:-.42em;}
 .omt-glow .g-eng,.omt-glow .g-breath,.omt-glow .g-site,.omt-glow .g-body{
   background:radial-gradient(ellipse 48% 52% at var(--gx) var(--gy),rgba(var(--gc),.30),transparent 74%),radial-gradient(ellipse 60% 70% at 8% 96%,rgba(var(--gc),.13),transparent 76%),linear-gradient(rgba(var(--gd),.62),rgba(var(--gd),.62));}
 @media(prefers-reduced-motion:reduce){.omt-glow i{transform:none;}}
+/* 27: contact spacing: the copy button sits by the address, one even rhythm, no stray lines */
+section.block#contact .links a:nth-last-child(n){border-bottom:0;}
+#contact .links{max-width:38rem;}
+#contact .mail-row{grid-column:1 / -1;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:1.4rem;row-gap:.2rem;padding-bottom:1.5rem;margin-bottom:1.4rem;position:relative;}
+#contact .mail-row a:first-child{flex:0 1 auto;padding:0;margin:0;}
+#contact .mail-row a:first-child::after{display:none;}
+#contact .mail-row a:first-child .arr{display:none;}
+#contact .mail-row .copy-mail{position:static;margin-bottom:.15rem;}
+#contact .mail-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--rc2,#E8D47A),color-mix(in srgb,var(--rc) 40%,transparent) 60%,transparent);}
+#contact .mentor{line-height:1.5;}
+@media (max-width:600px){section.block#contact .contact-head{margin-top:0;}#contact .mail-row{row-gap:.9rem;}}
 </style>
 <script src="/scene.js?v=1"></script>
 </head>
@@ -1721,9 +1732,9 @@ section.block#contact .seclabel .tx{margin-right:-.42em;}
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_contact">Contact</span><span class="tx" aria-hidden="true">聯絡</span><span class="rule"></span><span class="idx" data-i18n="idx_contact"></span></div>
       <h2 class="contact-head" data-reveal data-i18n="contact_head"><span class="ln">Open to <em>scoring</em></span> <span class="ln">and <em>collaboration.</em></span></h2>
-      <p class="mentor" data-reveal><span class="lbl" data-i18n="lbl_based">Based</span><b data-i18n="based_cities">Mexico City · New York</b><span class="ls-line"><span class="lbl" data-i18n="link_ls_k">Lessons</span><b><button class="ls-t" id="lsT" type="button" aria-expanded="false" aria-controls="lsFold"><span data-i18n="link_ls_v">A few private students, any level</span><i aria-hidden="true">+</i></button></b></span><span class="ls-fold" id="lsFold"><span class="ls-in"><span class="ls-a" data-i18n="ls_a">Anyone can press a key.<br>What you hear in it<br>keeps changing<br>for as long as you play.</span><span data-i18n="ls_b">Come with nothing,<br>or with years of playing.</span><span class="ls-go"><a href="mailto:Tobycantonese@gmail.com" data-i18n="ls_w">Write to me →</a><a href="/lessons/" data-i18n="ls_p">Open the page ↗</a></span></span></span></p>
+      <p class="mentor" data-reveal><span class="lbl" data-i18n="lbl_based">Based</span><b data-i18n="based_cities">Mexico City · New York</b><span class="ls-line"><span class="lbl" data-i18n="link_ls_k">Lessons</span><b><button class="ls-t" id="lsT" type="button" aria-expanded="false" aria-controls="lsFold"><span data-i18n="link_ls_v">A few private students, any level</span><i aria-hidden="true">+</i></button></b></span><span class="ls-fold" id="lsFold"><span class="ls-in"><span class="ls-a" data-i18n="ls_a">Anyone can press a key.<br>What you hear in it<br>keeps changing<br>for as long as you play.</span><span data-i18n="ls_b">Come with nothing,<br>or with years of playing.</span><span class="ls-go"><a href="#contact" data-mail data-i18n="ls_w">Write to me →</a><a href="/lessons/" data-i18n="ls_p">Open the page ↗</a></span></span></span></p>
       <div class="links" data-reveal>
-        <a href="mailto:Tobycantonese@gmail.com"><span><span class="k" data-i18n="link_email_k">Email</span><br>Tobycantonese@gmail.com</span><span class="arr">→</span></a><button class="copy-mail" id="copyMail" type="button" data-i18n="copy_mail">Copy address</button>
+        <div class="mail-row"><a href="#contact" data-mail><span><span class="k" data-i18n="link_email_k">Email</span><br><span data-mail-text></span></span><span class="arr">→</span></a><button class="copy-mail" id="copyMail" type="button" data-i18n="copy_mail">Copy address</button></div>
         <a href="https://soundcloud.com/tobyhysan" target="_blank" rel="noopener"><span><span class="k" data-i18n="link_sc_k">SoundCloud</span><br>soundcloud.com/tobyhysan</span><span class="arr">↗</span></a>
         <a href="https://oceanmountain.bandcamp.com/music" target="_blank" rel="noopener"><span><span class="k" data-i18n="link_bc_k">Bandcamp</span><br>oceanmountain.bandcamp.com</span><span class="arr">↗</span></a>
         <a href="https://linktr.ee/TobyHysan" target="_blank" rel="noopener"><span><span class="k" data-i18n="link_links_k">Links</span><br>linktr.ee/TobyHysan</span><span class="arr">↗</span></a>
@@ -1731,6 +1742,9 @@ section.block#contact .seclabel .tx{margin-right:-.42em;}
     </div>
   </section>
 </main>
+
+<script>/* the address is put together here, so it is not written out in the page */
+window.MAIL=['hello','oceanmountainlai.art'].join(String.fromCharCode(64));document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+window.MAIL;});document.querySelectorAll('[data-mail-text]').forEach(function(e){e.textContent=window.MAIL;});</script>
 
 <div class="modal-overlay" id="contactModal">
   <div class="modal-window">
@@ -1919,7 +1933,7 @@ section.block#contact .seclabel .tx{margin-right:-.42em;}
     // the email copies in one tap; the address stays the same in both languages
     (function(){var b=document.getElementById('copyMail');if(!b)return;b.addEventListener('click',function(){
       var done=function(){var zh=document.body.classList.contains('lang-zh');b.textContent=zh?'已複製':'Copied';b.classList.add('ok');setTimeout(function(){b.classList.remove('ok');b.textContent=document.body.classList.contains('lang-zh')?'複製地址':'Copy address';},1800);};
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('Tobycantonese@gmail.com').then(done,function(){});});})();
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(window.MAIL).then(done,function(){});});})();
     // Initial State: English
     setYear(); segDots();
     document.getElementById('langToggle').addEventListener('click', function(){ applyLang(lang==='en'?'zh':'en'); });

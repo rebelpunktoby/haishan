@@ -10,6 +10,8 @@
 <meta property="og:description" content="Four records, four rooms. Vinyl &amp; CD, Summer 2027. Reserve now, no payment yet.">
 <meta property="og:image" content="https://oceanmountainlai.art/covers/untouched.webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -107,7 +109,7 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
     </div>
     <p class="note"><span class="en"><b>No payment now.</b> Reserve the full set of four. When it's ready, you'll get an email with the payment page.</span><span class="zh"><b>現在無需付款。</b>預訂四張一套。準備好時，會以電郵寄上付款頁面。</span></p>
 
-    <form id="f" action="https://formsubmit.co/Tobycantonese@gmail.com" method="POST">
+    <form id="f" method="POST">
       <input type="hidden" name="_subject" value="untouched. — new reservation">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -136,6 +138,7 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
   </div>
 </main>
 <script>
+var BOX=['Tobycantonese','gmail.com'].join(String.fromCharCode(64)), MAIL=['hello','oceanmountainlai.art'].join(String.fromCharCode(64));document.getElementById('f').action='https://formsubmit.co/'+BOX;
 (function(){
   var b=document.body,l=document.getElementById('lang');
   function set(z){b.classList.toggle('zh',z);document.documentElement.lang=z?'zh-Hant':'en';l.textContent=z?'EN':'中';try{localStorage.setItem('lang',z?'zh':'en')}catch(e){}}
@@ -145,10 +148,10 @@ h1,h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
   var f=document.getElementById('f'),m=document.getElementById('msg'),zh=function(){return b.classList.contains('zh')};
   f.addEventListener('submit',function(e){
     e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;m.className='msg';m.textContent='';
-    fetch('https://formsubmit.co/ajax/Tobycantonese@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+    fetch('https://formsubmit.co/ajax/'+BOX,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw 0})})
       .then(function(){f.reset();m.textContent=zh()?'已預訂，謝謝。準備好時會以電郵寄上付款頁面。':'Reserved — thank you. You’ll get an email with the payment page when it’s ready.'})
-      .catch(function(){m.className='msg err';m.textContent=zh()?'未能送出，請稍後再試，或電郵 Tobycantonese@gmail.com。':'That didn’t go through. Try again, or email Tobycantonese@gmail.com.'})
+      .catch(function(){m.className='msg err';m.textContent=zh()?'未能送出，請稍後再試，或電郵 '+MAIL+'。':'That didn’t go through. Try again, or email '+MAIL+'.'})
       .then(function(){btn.disabled=false});
   });
 })();
