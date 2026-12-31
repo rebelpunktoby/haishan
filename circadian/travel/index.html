@@ -205,6 +205,11 @@
   #beginBtn:hover,#beginBtn:focus-visible{background:var(--hit);color:var(--ink);box-shadow:0 0 42px rgba(227,190,122,.16),0 0 12px rgba(227,190,122,.4)}
   #beginBtn .init-ring{border-color:rgba(227,190,122,.35)}
   .pick input:focus,.pick select:focus,.pick input:hover,.pick select:hover{border-color:var(--hit)}
+  /* buttons answer in the lettering, no underline on hover or press */
+  .quiet,.quiet:hover,.quiet:focus-visible,.link,.link:hover,.link:focus-visible,.about-in a,.about-in a:hover{border-bottom-color:transparent;-webkit-tap-highlight-color:transparent;transition:color .35s,text-shadow .35s}
+  .quiet:active,.quiet:focus-visible,.link:active,.link:focus-visible,.about-in a:active{color:var(--lumen);text-shadow:0 0 12px rgba(143,227,210,.45)}
+  @media(hover:hover){.quiet:hover,.link:hover,.about-in a:hover{color:var(--lumen);text-shadow:0 0 12px rgba(143,227,210,.45)}}
+  @media(hover:none){.quiet:hover:not(:active),.link:hover:not(:active){color:var(--haze);text-shadow:none}}
 </style>
 </head>
 <body>

@@ -243,6 +243,7 @@ const I18N = {
   veil2:{en:"No score is written in advance.",zh:"無預先寫定之樂譜。"},
   begin:{en:"Begin",zh:"開始"},
   r_k:{en:"The sky, now",zh:"此刻之天"},
+  r_rings:{en:"The rings",zh:"讀盤"},
   g1:{en:"The outer ring is the year: twenty-four solar terms, the sun walking them. The term sets the ground — low in winter, high in summer.",zh:"外圈是一年。二十四節氣，日行其上。節氣定地——冬沉，夏揚。"},
   g2:{en:"The inner ring is the day: twelve double-hours. Each one leans the pitch and the light — rising toward 午, sinking toward 子.",zh:"內圈是一日。十二時辰，各有所傾——向午而升，向子而沉。"},
   g3:{en:"Between them, the band of daylight from real sunrise to sunset; the room opens with it and closes after dark.",zh:"兩圈之間是晝。自日出至日落，室隨之開，入夜漸閉。"},
@@ -768,35 +769,6 @@ function mirrorGhost(svg) {
 }
 try { drawClock(); } catch (e) { console.warn(e); }
 const ghostTimer = setInterval(() => { if (document.body.classList.contains("on")) { clearInterval(ghostTimer); return; } try { drawClock(); } catch (e) {} }, 60000);
-
-// ---------- the reading rises with the scroll: each part eases in over the lower part of the screen, a little behind the finger ----------
-(() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const SEL = ".about-inner > p, .about-inner > .ab-rule, #wheel, .key p, .concept > p, .concept > figure:not(.map), .rel li, details.how > summary, .how-in section, .detail, .ab-close";
-  let items = [], raf = 0;
-  const collect = () => { items = [...aboutBox.querySelectorAll(SEL)].map(el => { el.classList.add("rise"); return { el, shown: el.__shown ?? 0 }; }); };
-  const ease = t => t * t * (3 - 2 * t);
-  function frame() {
-    raf = 0; if (!aboutBox.classList.contains("open")) return;
-    const vh = aboutBox.clientHeight, zone = vh * 0.5; let moving = false;
-    for (const it of items) {
-      const r = it.el.getBoundingClientRect(); if (!r.height) continue;
-      const target = ease(Math.max(0, Math.min(1, (vh - r.top) / zone)));
-      it.shown += (target - it.shown) * 0.075;                    // the lag that stretches the motion
-      if (Math.abs(target - it.shown) > 0.002) moving = true; else it.shown = target;
-      it.el.__shown = it.shown;
-      it.el.style.opacity = (0.04 + 0.96 * it.shown).toFixed(3);
-      it.el.style.transform = `translateY(${((1 - it.shown) * 34).toFixed(1)}px)`;
-    }
-    if (moving) raf = requestAnimationFrame(frame);
-  }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  aboutBox.addEventListener("scroll", kick, { passive: true });
-  addEventListener("resize", kick);
-  aboutBox.addEventListener("toggle", () => { collect(); kick(); }, true);   // a fold opened or closed
-  new MutationObserver(() => { if (aboutBox.classList.contains("open")) { collect(); kick(); } }).observe(aboutBox, { attributes: true, attributeFilter: ["class"] });
-  collect();
-})();
 
 // ---------- tap the hour or the term: what it is doing to the sound right now (values read from the engine's own tables) ----------
 (() => {
