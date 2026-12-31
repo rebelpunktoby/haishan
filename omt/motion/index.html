@@ -166,6 +166,7 @@ body.full .cam .inkgl{bottom:84px}
 @media (max-width:560px){.site nav a[href="#play"]{display:none}.brand span{display:none}}
 .cam .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity 1.5s}
 .sys{display:none!important}
+.how.mode{margin-top:2px;opacity:.6;font-size:.86em}
 .intro{padding-top:22px}
 .intro .han{font-size:clamp(52px,6vw,76px)}
 .piece{display:grid;gap:12px}
@@ -239,17 +240,17 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </head>
 <body>
 <header class="site"><div class="in">
-  <a class="omt-knob" href="/#omt" aria-label="Back" title="Back">←</a><a class="brand" href="/#omt">山海 · 身境 <span>OMT Motion β</span></a>
-  <nav><a href="/#omt" data-t="nav_omt">OMT ↗</a><button class="lang" id="langBtn" type="button">中</button></nav>
+  <a class="omt-knob" href="/#omt" aria-label="Back" title="Back">←</a><a class="brand" href="/#omt">山海 · 身境 <span>OMT Motion</span></a>
+  <nav><a href="/#omt" data-t="nav_omt">OMT ↗</a><button class="lang" id="langBtn" type="button" aria-label="Language: English / 中文">中</button></nav>
 </div></header>
 <div class="wrap">
   <section class="intro">
     <div class="han" aria-hidden="true">身</div>
-    <h1>Motion<i>β 0.20</i></h1>
+    <h1>Motion<i>1.0</i></h1>
     <p class="sub" data-t="intro">The body, as a room.</p>
   </section>
   <p class="err" id="err" hidden></p>
-  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <section class="piece" id="play">
       <div class="cam" id="cam">
@@ -275,6 +276,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       <div class="ctl"><button id="relBtn" title="A long musical let-go"><span data-t="b_rel">Release</span> <kbd>Space</kbd></button><button id="stopBtn" class="stop">Stop <kbd>Esc</kbd></button></div>
     </div>
     <p class="how" data-t="how">Slow, it opens · sudden, it strikes · wild with two or more worlds, it breaks · still, it rests.</p>
+    <p class="how mode" id="modeNow" aria-live="polite" hidden></p>
   </section>
 
   <details class="read" id="about">
@@ -312,11 +314,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
     <div>
       <h2 data-t="a_h6">Status</h2>
-      <p data-t="a_st">Beta 0.20, made in November 2026 for a live piano and contemporary dance improvisation in Mexico City. Next: a shared generator with the Engine, and a sound engine in Max/RNBO. Touch mode is the gentlest start; camera mode is the real instrument.</p>
+      <p data-t="a_st">Version 1.0, December 2026. Made in November 2026 for a live piano and contemporary dance improvisation in Mexico City. With a camera it follows the body: how fast each arm and leg moves, how high and how open you are, where a foot lands, which way you turn. The hand that moves most leads the melody. If it cannot find a body, it follows any movement in the picture. This version has not been tried with a dancer yet. Next: a shared generator with the Engine, and a sound engine in Max/RNBO.</p>
     </div>
     </div>
   </details>
-  <footer class="foot"><span>山海 OceanMountain · 身境 OMT Motion β 0.20</span><span>© 2026 Haishan Lai</span><a href="/">oceanmountainlai.art</a></footer>
+  <footer class="foot"><span>山海 OceanMountain · 身境 OMT Motion 1.0</span><span>© 2026 Haishan Lai</span><a href="/">oceanmountainlai.art</a></footer>
 
   <!-- system and rules: kept for the code, shown only in the Mac rehearsal version -->
   <div class="sys" hidden>
@@ -497,7 +499,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 
 /* ---- UI ---- */
-WORLDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=`${i+1} ${w.name}`;b.title='Click to layer, Shift‑click to play alone';b.addEventListener('click',e=>e.shiftKey?setWorld(i):toggleWorld(i));$('wBtns').appendChild(b)});
+WORLDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=`${i+1} ${w.name}`;b.title='Click to layer, Shift‑click to play alone';b.setAttribute('aria-label',`${w.name} ${w.glyph}, world ${i+1}. Click to layer, Shift-click to play alone`);b.addEventListener('click',e=>e.shiftKey?setWorld(i):toggleWorld(i));$('wBtns').appendChild(b)});
 MODES.forEach(m=>{const b=document.createElement('button');b.id='mode-'+m.id;b.innerHTML=`${m.name} <kbd>${m.key}</kbd>`;b.addEventListener('click',()=>setMode(m.id));$('mBtns').appendChild(b)});
 LAYERS.forEach(l=>{const d=document.createElement('div');d.className='knob';d.style.setProperty('--c',`var(${l.c})`);
   d.innerHTML=`<div class="row"><label class="label" for="k-${l.id}">${l.name}</label><span class="num" id="kv-${l.id}">${fmt(l)}</span></div><input id="k-${l.id}" type="range" min="0" max="1" step="0.01" value="${l.v}">`;
@@ -606,8 +608,9 @@ function weird(dt){
   if(!glitch.busy()&&Math.random()<rate*dt){
     // the grid gets finer as she gives more: beats, then eighths, then sixteenths
     const bt=beat(),bd=S.body||0,q=bt*(bd>.75?.25:bd>.4?.5:1),at=Math.ceil((t+.03)/q)*q;
-    if(bd>.55&&Math.random()<.5){const len=q*(bd>.85&&Math.random()<.5?.5:1);glitch.trigger('rep',{len,reps:Math.max(2,Math.round(bt/len)),rate:1},at)}   // a roll that fills the beat
-    else if(S.sud>.35&&Math.random()<.5)glitch.trigger(Math.random()<.5?'rev':'tape',{len:bt*pickOne([1/4,1/2,1]),dur:bt*pickOne([1/2,1]),reps:1},at);
+    const cut=S.sud>.45;                                                  // a sudden limb asks for one cut; sustained energy asks for a roll
+    if(!cut&&bd>.55&&Math.random()<.5){const len=q*(bd>.85&&Math.random()<.5?.5:1);glitch.trigger('rep',{len,reps:Math.max(2,Math.round(bt/len)),rate:1},at)}   // a roll that fills the beat
+    else if(S.sud>.35&&Math.random()<(cut?.75:.5))glitch.trigger(Math.random()<.5?'rev':'tape',{len:bt*pickOne([1/4,1/2,1]),dur:bt*pickOne([1/2,1]),reps:1},at);
     else if(S.sud>.5&&Math.random()<.3)glitch.trigger('drop',{dur:q*.5},at);                                     // an off-beat breath, never a hole
     else glitch.trigger('rep',{len:bt*pickOne([1/16,1/8,1/8,1/4,3/16,1/2]),reps:2+(Math.random()*6|0),rate:Math.random()<E*.6?pickOne([.5,2,1.5,.75]):1},at);
   }
@@ -835,12 +838,12 @@ function setMemMode(m){S.memMode=m;clearMem();$('follow').setAttribute('aria-pre
   if(m==='partials')$('mem').innerHTML='<span class="chip none">Play: the strongest partials will appear here</span>'}
 
 /* ---- Strikes: one pure tone, never a burst ---- */
-function strike(amount=.6){
+function strike(amount=.6,panAt){
   if(!ctx||S.fade)return;const now=ctx.currentTime,w=WORLDS[S.w];
   if(RN.dev){RN.hit++;rnSet('hitamt',clamp(amount));rnSet('hit',RN.hit)}
   let f;if(S.mem.length&&Math.random()<.5){f=memFreq(S.mem[Math.random()*S.mem.length|0]);while(f<400)f*=2}else if(roomOn()){f=S.room[Math.random()*S.room.length|0];while(f<400)f*=2;while(f>4000)f/=2}else{const b=banks[S.w];const opn=b?b.parts.filter(p=>(p.avail||0)>.5&&p.f):[];f=opn.length?pickOne(opn.slice(-3)).f:S.A4/8*pickOne(w.strike);while(f<400)f*=2;while(f>3500)f/=2}
   f=qz(f);
-  const g=G(0),p=ctx.createStereoPanner();p.pan.value=clamp(S.pan*.7+(Math.random()-.5)*.4,-1,1);g.connect(p).connect(strikeG);
+  const g=G(0),p=ctx.createStereoPanner();p.pan.value=panAt!=null?panAt:clamp(S.pan*.7+(Math.random()-.5)*.4,-1,1);g.connect(p).connect(strikeG);
   const lv=S.lv.strike*.16*clamp(amount,.25,1),dec=w.id==='air'?7:w.id==='fire'?3:5;
   [[1,1],[2.003,.18],[3.01,.06]].forEach(([r,a])=>{const o=ctx.createOscillator();o.frequency.value=f*r;const og=G(0);og.gain.setValueAtTime(0,now);og.gain.linearRampToValueAtTime(lv*a,now+.03);og.gain.exponentialRampToValueAtTime(.0001,now+dec/r);o.connect(og).connect(g);g.gain.value=1;o.start(now);o.stop(now+dec+.1)});
   S.lastStrike=now;noteOut(2,toMidi(f),50+amount*60,dec*400);
@@ -902,7 +905,7 @@ function frame(ts){
   const net=Math.max(0,raw-S.base);S.peak=Math.max(net,S.peak*Math.exp(-dt/90));
   runPose(dt);
   let m=Math.min(1,net/(S.autoRange?Math.max(.02,S.peak*.85):.12));
-  if(poseOn())m=P.pm;
+  if(P.mix>0)m=m*(1-P.mix)+P.pm*P.mix;                    // pose fades in over the camera's changed-pixel reading
   if(tm>=0)m=tm;                                            // skeleton speed in body units: same at any distance
   const settle=1+S.lv.settle*4;
   const mS=(m+S.mRaw1)/2;S.mRaw1=m;const k=mS>S.mot?1-Math.exp(-dt/1.5):1-Math.exp(-dt/settle);S.mot+=(mS-S.mot)*k;
@@ -920,14 +923,16 @@ function frame(ts){
   if(!S.freeze&&!S.rel&&m-S.fmin>.3&&m>S.fol-.05&&ctx&&ctx.currentTime-S.lastStrike>w.cool/Math.max(.3,S.st.strike)&&(S.still>2||Math.random()<S.hab*Math.min(1,S.st.strike+.2)))strike(m);
   if(cnt>10){const pxr=-((sx/cnt)/CW*2-1);S.vx+=((pxr-S.pxRaw)/dt-S.vx)*(1-Math.exp(-dt/.15));S.pxRaw=pxr}else S.vx*=Math.exp(-dt/.3);
   if(cnt>10){const mx=sx/cnt,my=sy/cnt,sd=Math.sqrt(Math.max(0,sx2/cnt-mx*mx)+Math.max(0,sy2/cnt-my*my));S.spread+=(clamp(sd/26)-S.spread)*(1-Math.exp(-dt/1.2))}else S.spread*=Math.exp(-dt/3);
-  if(poseOn()){const ex2=k=>1-Math.exp(-dt/k);const oO=S.hi>.68?2:S.hi<.3?.5:1;S.hi+=(P.ph-S.hi)*ex2(.8);S.pan+=(P.pp-S.pan)*ex2(1);S.spread+=(P.ps-S.spread)*ex2(.6);S.vx=P.vx;S.pxRaw=P.pp;const nO=S.hi>.68?2:S.hi<.3?.5:1;if(oO!==nO)retuneMem()}
+  if(poseOn()){const ex2=k=>1-Math.exp(-dt/k);const oO=S.hi>.68?2:S.hi<.3?.5:1;S.hi+=(P.ph-S.hi)*ex2(.8);S.pan+=(clamp(P.pp+P.turn*.35,-1,1)-S.pan)*ex2(.6);S.spread+=(P.ps-S.spread)*ex2(.6);S.vx=P.vx;S.pxRaw=P.pp;const nO=S.hi>.68?2:S.hi<.3?.5:1;if(oO!==nO)retuneMem()}
   else if(cnt>10){const hy=1-(sy/cnt)/CH,px=-((sx/cnt)/CW*2-1);const oldOct=S.hi>.68?2:S.hi<.3?.5:1;S.hi+=(hy-S.hi)*(1-Math.exp(-dt/2));S.pan+=(px-S.pan)*(1-Math.exp(-dt/2.5));const newOct=S.hi>.68?2:S.hi<.3?.5:1;if(oldOct!==newOct)retuneMem()}
   if(S.fol<.04)S.still+=dt;else S.still=Math.max(0,S.still-dt*3);
   // Movement quality (Laban-style efforts, estimated from a flat camera picture)
   const ex=k=>1-Math.exp(-dt/k);
   S.jerk+=(Math.abs(m-S.mPrev)/dt-S.jerk)*ex(.5);S.mPrev=m;S.bound+=(clamp(S.jerk/3)-S.bound)*ex(.6);          // flow: bound (jerky) vs free
   S.sud+=(clamp(Math.max(0,S.fast-S.mot)/.3)-S.sud)*ex(.4);                                                     // time: sudden vs sustained
-  if(cnt>10){S.path.push([S.tx0=sx/cnt,S.ty0=sy/cnt]);if(S.path.length>30)S.path.shift()}
+  if(poseOn())S.sud=Math.max(S.sud,P.sud);
+  S.exp=(S.exp||0)+((poseOn()?P.ex:S.spread)-(S.exp||0))*ex(.4);                                                  // gathered in or opened out
+  if(cnt>10){const pxy=poseOn()?[S.tx0,S.ty0]:[S.tx0=sx/cnt,S.ty0=sy/cnt];S.path.push(pxy);if(S.path.length>30)S.path.shift()}
   if(S.path.length>8){let L=0;for(let q=1;q<S.path.length;q++)L+=Math.hypot(S.path[q][0]-S.path[q-1][0],S.path[q][1]-S.path[q-1][1]);
     const a=S.path[0],b=S.path[S.path.length-1],net=Math.hypot(b[0]-a[0],b[1]-a[1]);S.dir+=((L>3?clamp(net/L):S.dir)-S.dir)*ex(.8)}   // space: direct vs indirect
   S.wgt+=((poseOn()?P.pw:clamp(.6*m+.4*(1-S.hi)))-S.wgt)*ex(.6);                                                                // weight: strong vs light
@@ -964,9 +969,12 @@ const MP_VER='0.10.35',MP_CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vis
   MP_MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 const SKEL=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[0,11],[0,12]];
 let poseLM=null,poseLoading=false,lastPoseTs=0,poseFresh=0,prevLm=null;
-const P={pm:0,ph:.5,pp:0,ps:0,pw:0,handR:.5,handL:.5,vx:0,cx:.5,cy:.5,lastStep:0,ankY:[0,0],ankV:[0,0]};
+const P={pm:0,ph:.5,pp:0,ps:0,pw:0,handR:.5,handL:.5,vx:0,vy:0,cx:.5,cy:.5,lastStep:0,ankY:[0,0],ankV:[0,0],
+  mix:0,t0:0,q:0,qMin:9,vs:0,pk:1.4,Ls:0,swMax:0,level:.8,ex:.4,turn:0,sud:0,wr:0,wrS:.5,wOn:0,found:false,cost:0,costN:0,feed:null,
+  lv:[0,0,0,0],lsud:[0,0,0,0],lat:[0,0,0,0],lxy:[[.5,.5],[.5,.5],[.5,.5],[.5,.5]],head:[.5,.3]};
+const LIMB=[15,16,27,28];   // left wrist, right wrist, left ankle, right ankle
 async function exists(u){try{const r=await fetch(u,{method:'HEAD'});return r.ok}catch(_){return false}}
-async function initPose(){
+async function initPose(quiet){
   if(poseLM||poseLoading)return;poseLoading=true;$('poseBtn').textContent='Loading pose…';
   try{
     const served=location.protocol.startsWith('http'),local=served&&await exists('mediapipe/vision_bundle.mjs');
@@ -976,41 +984,94 @@ async function initPose(){
     const fs=await vision.FilesetResolver.forVisionTasks(base+'/wasm');
     const opts=d=>({baseOptions:{modelAssetPath:model,delegate:d},runningMode:'VIDEO',numPoses:3,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
     try{poseLM=await vision.PoseLandmarker.createFromOptions(fs,opts('GPU'))}catch(_){poseLM=await vision.PoseLandmarker.createFromOptions(fs,opts('CPU'))}
-    S.pose=true;$('poseBtn').setAttribute('aria-pressed',true);$('poseBtn').textContent='Pose: on';toast(local?'Pose tracking (offline)':'Pose tracking');
-  }catch(e){showErr('Pose tracking could not load. Online: check the internet connection. Offline: start the page with the included start script so it runs from localhost. Motion tracking still works.');$('poseBtn').textContent='Pose tracking'}
+    S.pose=true;$('poseBtn').setAttribute('aria-pressed',true);$('poseBtn').textContent='Pose: on';if(!quiet)toast(local?'Pose tracking (offline)':'Pose tracking');
+  }catch(e){if(quiet){poseLoading=false;return}showErr('Pose tracking could not load. Online: check the internet connection. Offline: start the page with the included start script so it runs from localhost. Motion tracking still works.');$('poseBtn').textContent='Pose tracking'}
   poseLoading=false;
 }
 function setPose(on){if(on&&!poseLM){initPose();return}S.pose=on&&!!poseLM;$('poseBtn').setAttribute('aria-pressed',S.pose);$('poseBtn').textContent=S.pose?'Pose: on':'Pose tracking';if(!S.pose)skCtx.clearRect(0,0,sk.width,sk.height);toast(S.pose?'Pose on':'Pose off')}
-const poseOn=()=>S.pose&&poseLM&&performance.now()-poseFresh<400;
+const poseOn=()=>P.mix>.5;
 function pickPose(list){
   if(list.length===1)return list[0];let best=list[0],bd=1e9;
   list.forEach(lm=>{const cx=(lm[23].x+lm[24].x)/2,cy=(lm[23].y+lm[24].y)/2;
     const d=S.track?Math.hypot(cx-P.cx,cy-P.cy):-Math.abs((lm[11].y+lm[12].y)/2-(lm[27].y+lm[28].y)/2);   // locked: nearest to her; else the biggest body
     if(d<bd){bd=d;best=lm}});return best;
 }
-function runPose(dt){
-  if(!S.pose||!poseLM||vid.readyState<2)return;
-  let ts=performance.now();if(ts<=lastPoseTs)ts=lastPoseTs+1;lastPoseTs=ts;
-  let res;try{res=poseLM.detectForVideo(vid,ts)}catch(_){return}
-  const list=res&&res.landmarks||[];if(!list.length){drawSkel(null,list);return}
-  const lm=pickPose(list);poseFresh=performance.now();
-  const mid=(a,b)=>({x:(lm[a].x+lm[b].x)/2,y:(lm[a].y+lm[b].y)/2});
-  const sh=mid(11,12),hp=mid(23,24),L=Math.max(.05,Math.hypot(sh.x-hp.x,sh.y-hp.y));   // torso length: everything is measured in body units
-  P.cx+=(hp.x-P.cx)*.5;P.cy+=(hp.y-P.cy)*.5;
-  if(prevLm&&dt>0){const ks=[0,13,14,15,16,25,26,27,28];let v=0;ks.forEach(k=>{v+=Math.hypot(lm[k].x-prevLm[k].x,lm[k].y-prevLm[k].y)});
-    P.pm=clamp(v/ks.length/L/dt/1.4);P.vx+=(-(hp.x-(prevLm[23].x+prevLm[24].x)/2)/dt/L/2-P.vx)*.4}
-  const topY=Math.min(lm[0].y,lm[15].y,lm[16].y),stand=clamp((hp.y-lm[0].y)/(1.9*L));
-  P.ph=clamp(.45*stand+.55*clamp((sh.y-topY)/(1.6*L)+.35));                                   // standing tall and arms up = high
+/* ---- What the body tells the sound (pose). Everything is measured in torso lengths, so it reads the same near or far.
+   reading          settles in    drives
+   speed            (follow)      energy and follow
+   level            0.5 s         height, together with the arms: floor is low and dark, standing with arms up is high and bright
+   expansion        0.4 s         the room, and how many partials the bed holds
+   active wrist     0.15 s        the line: its register, and a wrist that starts moving starts a phrase
+   limb suddenness  0.4 s out     a strike on that limb's side; single cuts instead of rolls in the glitch
+   ankle landing    at once       a strike on that side
+   turning          0.3 s         the sound moves across
+   travel           0.4 s         position and direction
+   The first 3 s of a body learns her quiet; each range follows her own recent peak (about 90 s). ---- */
+function poseUpdate(lm,dt,now){
+  const k=tau=>1-Math.exp(-dt/tau),mid=(a,b)=>({x:(lm[a].x+lm[b].x)/2,y:(lm[a].y+lm[b].y)/2});
+  const sh=mid(11,12),hp=mid(23,24),Lr=Math.max(.05,Math.hypot(sh.x-hp.x,sh.y-hp.y));
+  P.Ls=P.Ls?P.Ls+(Lr-P.Ls)*k(Lr>P.Ls?.3:3):Lr;const L=Math.max(.05,P.Ls);       // torso length: quick to grow, slow to shrink (bending is not shrinking)
+  poseFresh=now;P.t0+=dt;P.cx+=(hp.x-P.cx)*.5;P.cy+=(hp.y-P.cy)*.5;
+  if(prevLm&&dt>0){
+    const ks=[0,13,14,15,16,25,26,27,28];let v=0;ks.forEach(j=>{v+=Math.hypot(lm[j].x-prevLm[j].x,lm[j].y-prevLm[j].y)});v=v/ks.length/L/dt*.6+Math.max(...LIMB.map(j=>Math.hypot(lm[j].x-prevLm[j].x,lm[j].y-prevLm[j].y)))/L/dt*.2;   // one arm moving alone still counts
+    P.vs+=(v-P.vs)*k(.4);if(P.t0>.5&&P.t0<3){P.qMin=Math.min(P.qMin,P.vs);P.q=Math.min(.25,P.qMin)}        // her quiet, learned in the first 3 s
+    const net=Math.max(0,v-P.q*1.2);P.pk=Math.max(net,P.pk*Math.exp(-dt/90));
+    P.pm=clamp(net/clamp(P.pk*.85,.9,2.4));
+    P.vx+=(-(hp.x-(prevLm[23].x+prevLm[24].x)/2)/dt/L/2-P.vx)*k(.4);P.vy+=((hp.y-(prevLm[23].y+prevLm[24].y)/2)/dt/L/2-P.vy)*k(.4);
+    // each limb: speed, and a sudden start (a jump in speed) which rings on that limb's side
+    LIMB.forEach((j,i)=>{const lv=Math.hypot(lm[j].x-prevLm[j].x,lm[j].y-prevLm[j].y)/L/dt,was=P.lv[i];
+      if(lv>1.6&&lv-was>1&&now-P.lat[i]>300){P.lat[i]=now;P.lsud[i]=1;if(i<2)limbStrike(i,clamp(.45+lv/8),lm[j])}
+      P.lv[i]+=(lv-was)*k(.1)});
+    // the active wrist: the one that moves more; when it starts to move, the line starts a phrase
+    const a=P.lv[P.wr]<P.lv[1-P.wr]*.7?1-P.wr:P.wr;if(a!==P.wr)P.wr=a;
+    if(P.lv[P.wr]>1&&!P.wMov){P.wMov=true;P.wOn=now}else if(P.lv[P.wr]<.5)P.wMov=false;
+  }
+  P.lsud=P.lsud.map(v=>v*Math.exp(-dt/.4));P.sud=Math.max(...P.lsud);
+  const topY=Math.min(lm[0].y,lm[15].y,lm[16].y),stand=clamp((hp.y-lm[0].y)/(1.9*L)),leg=clamp(((lm[27].y+lm[28].y)/2-hp.y)/(1.7*L));
+  P.level+=(clamp(.5*stand+.5*leg)-P.level)*k(.5);                                                      // floor, middle, standing
+  P.ph=clamp(.45*P.level+.55*clamp((sh.y-topY)/(1.6*L)+.35));
   P.handR=clamp((sh.y-lm[16].y)/(1.4*L)+.5);P.handL=clamp((sh.y-lm[15].y)/(1.4*L)+.5);       // camera image is mirrored on screen: 16 appears on her right
+  P.wrS+=((P.wr?P.handR:P.handL)-P.wrS)*k(.15);
+  const cx=(sh.x+hp.x)/2,cy=(sh.y+hp.y)/2;let ext=0;[0,15,16,27,28].forEach(j=>{ext+=Math.hypot(lm[j].x-cx,lm[j].y-cy)});
+  P.ex+=(clamp((ext/5/L-.7)/1)-P.ex)*k(.4);                                                             // gathered in, or opened out
   P.ps=clamp(Math.hypot(lm[15].x-lm[16].x,lm[15].y-lm[16].y)/L/3.2*.7+Math.abs(lm[27].x-lm[28].x)/L/1.6*.3);
+  const sw=Math.abs(lm[11].x-lm[12].x)/L;P.swMax=Math.max(sw,P.swMax*Math.exp(-dt/90));
+  P.turn+=(-Math.sign(lm[0].x-sh.x)*clamp(1-sw/Math.max(.2,P.swMax))-P.turn)*k(.3);                    // shoulders narrow as she turns; the nose says which way
   P.pw=clamp(.55*(1-stand)+.45*P.pm);P.pp=clamp(-(hp.x*2-1),-1,1);
   // footsteps: an ankle moving down fast, then stopping
-  [27,28].forEach((k,i)=>{const v=(lm[k].y-P.ankY[i])/Math.max(dt,.02)/L;if(P.ankV[i]>1.2&&v<.3&&performance.now()-P.lastStep>220&&S.lv.edge>.15){P.lastStep=performance.now();footStep(lm[k].x)}P.ankV[i]=v;P.ankY[i]=lm[k].y});
-  prevLm=lm.map(o=>({x:o.x,y:o.y}));drawSkel(lm,list);
+  [27,28].forEach((j,i)=>{const v=(lm[j].y-P.ankY[i])/Math.max(dt,.02)/L;if(P.ankV[i]>1.2&&v<.3&&now-P.lastStep>220&&S.lv.edge>.15){P.lastStep=now;P.lsud[2+i]=1;footStep(lm[j])}P.ankV[i]=v;P.ankY[i]=lm[j].y});
+  LIMB.forEach((j,i)=>{P.lxy[i][0]=lm[j].x;P.lxy[i][1]=lm[j].y});P.head[0]=lm[0].x;P.head[1]=lm[0].y;
+  // the ink is drawn from the body: joints, not changed pixels
+  const src=INK.src;let n=0;[0,13,14,15,16,23,24,25,26,27,28].forEach(j=>{src[n++]=lm[j].x*CW;src[n++]=lm[j].y*CH});INK.n=n>>1;
+  S.tx0=hp.x*CW;S.ty0=((sh.y+hp.y)/2)*CH;
+  prevLm=lm.map(o=>({x:o.x,y:o.y}));
 }
-function footStep(x){if(!ctx||S.fade||S.rel||S.st.strike<.25||Math.random()>S.hab)return;strike(.55+P.pw*.4)}
+function runPose(dt){
+  const now=performance.now(),fresh=S.pose&&now-poseFresh<400;
+  P.mix=clamp(P.mix+(fresh?dt:-dt));                                       // about 1 s in once a body is found, and back out when it is lost
+  if(P.mix>.5&&!P.found){P.found=true;toast(L('t_pose'))}
+  const mn=PT.on?S.modeNow:P.mix>.5?'pose':'camera';if(mn!==S.modeNow&&S.modeNow){S.modeNow=mn;setMode1()}
+  if(!fresh){prevLm=null;P.lsud=P.lsud.map(v=>v*Math.exp(-dt/.4));P.sud=Math.max(...P.lsud)}   // no speed is measured across a gap
+  if(!S.pose||(!poseLM&&!P.feed)||(!P.feed&&vid.readyState<2))return;
+  if(now<(P.due||0))return;
+  const pdt=Math.min(.3,P.last?(now-P.last)/1000:dt);
+  let list;
+  if(P.feed){const lm=P.feed(now);list=lm?[lm]:[]}
+  else{let ts=now;if(ts<=lastPoseTs)ts=lastPoseTs+1;lastPoseTs=ts;
+    let res;try{res=poseLM.detectForVideo(vid,ts)}catch(_){return}
+    // if this device cannot keep up (20 frames a second on a phone), go back to plain camera motion, quietly
+    const c=performance.now()-now;if(++P.costN>3)P.cost=P.costN===4?c:P.cost+(c-P.cost)*.15;      // the first few readings are warm-up
+    P.due=performance.now()+Math.min(150,P.cost);if((P.costN>8&&P.cost>250)||(P.costN>40&&P.cost>(isTouchDev?40:110))){S.pose=false;S.poseSlow=true;return}
+    list=res&&res.landmarks||[]}
+  if(!list.length){drawSkel(null,list);return}
+  const lm=pickPose(list);P.last=now;poseUpdate(lm,Math.max(.01,pdt),now);drawSkel(lm,list);
+}
+function limbStrike(i,amount,pt){if(!ctx||S.fade||S.rel||S.freeze||S.st.strike<.25||ctx.currentTime-S.lastStrike<.18||Math.random()>S.hab+.2)return;
+  S.strikeXY=[pt.x,pt.y];strike(amount,clamp(-(pt.x*2-1)*.9,-1,1))}
+function footStep(pt){if(!ctx||S.fade||S.rel||S.st.strike<.25||Math.random()>S.hab)return;S.strikeXY=[pt.x,pt.y];strike(.55+P.pw*.4,clamp(-(pt.x*2-1)*.9,-1,1))}
 const sk=document.createElement('canvas'),skCtx=sk.getContext('2d');
 function drawSkel(lm,list){
+  if(!S.skel)return;                                                        // the skeleton is a rig tool; the site shows ink only
   if(!sk.parentNode){sk.className='skel';$('cam').appendChild(sk)}
   const VW=vid.videoWidth||640,VH=vid.videoHeight||480;if(sk.width!==VW||sk.height!==VH){sk.width=VW;sk.height=VH}skCtx.clearRect(0,0,VW,VH);if(!S.pose)return;
   const col=getComputedStyle(document.documentElement).getPropertyValue('--'+WORLDS[S.w].id).trim()||'#fff';
@@ -1029,7 +1090,7 @@ function buildLine(){
   const out=G(0);out.connect(bus);
   const v=[-.45,0,.45].map(pn=>{const o=ctx.createOscillator(),m=ctx.createOscillator(),mi=G(0),g=G(0),p=ctx.createStereoPanner();
     m.connect(mi).connect(o.frequency);o.connect(g).connect(p).connect(out);p.pan.value=pn;o.start();m.start();o.frequency.value=220;m.frequency.value=440;return{o,m,mi,g,f:220,amp:0}});
-  line={out,v,step:0,t:0,ph:0,rest:0,hist:[],replay:-1};
+  line={out,v,step:0,t:0,ph:0,rest:0,hist:[],replay:-1,left:0,dur:0,gest:0,n:0,pi:2,oct:0,c1:2,c2:-1,m0:2,m1:0,m2:0,wSeen:0};
 }
 function linePool(){
   const b=banks[S.w];let fr=b?b.parts.filter((p,i)=>i<5||(p.avail||0)>.5).map(p=>p.f).filter(Boolean):[];
@@ -1044,27 +1105,51 @@ function lineMove(cur,dir,lo,hi,hold,pool){
   const st=Math.random()<.75?1:2,j=Math.max(0,Math.min(band.length-1,i+dir*st));return band[j];   // mostly steps, sometimes a skip
 }
 function lineTick(dt){
-  if(!line)return;const t=ctx.currentTime,still=S.stillIn,e=clamp((.6*(S.fol||0)+.4*S.mot)*S.lv.depth*1.6),h=(1-S.hushAmt)*(S.fade?0:1)*(S.rel?S.relAmt:1);
-  const lvl=S.lv.line*S.st.line*h*(.35+.65*clamp((S.fol||0)*2.5));line.out.gain.setTargetAtTime(lvl*.2,t,.5);
+  if(!line)return;const t=ctx.currentTime,still=S.stillIn,fol=clamp(S.fol||0),e=clamp((.6*fol+.4*S.mot)*S.lv.depth*1.6),h=(1-S.hushAmt)*(S.fade?0:1)*(S.rel?S.relAmt:1);
+  const lvl=S.lv.line*S.st.line*h*(.35+.65*clamp(fol*2.5));line.out.gain.setTargetAtTime(lvl*.2,t,.5);
+  // with the body read by pose, a wrist that starts to move starts a phrase at once, without waiting for the grid
+  const wOn=poseOn()&&P.wOn>line.wSeen&&!still&&line.left<1&&line.dur<=1;if(wOn){line.wSeen=P.wOn;line.t=9;line.rest=0}
+  line.t+=dt;const bt=beat()/2;if(line.t<bt)return;line.t=0;line.step++;                       // the grid is eighth notes
   const pool=linePool(),chord=pool.filter(f=>{const r=f/(S.A4/8);let o=r;while(o>=2)o/=2;return Math.abs(o-1)<.02||Math.abs(o-1.5)<.02});
-  line.t+=dt;const bt=beat()*(still?2:1);if(line.t<bt)return;line.t=0;line.step++;
   const V=line.v,bands=[[100,330],[200,700],[300,1500]];
   const setV=(k,f,amp,glide)=>{const vo=V[k];vo.f=f;vo.o.frequency.setTargetAtTime(f,t,glide);vo.m.frequency.setTargetAtTime(f*2,t,glide);
     vo.mi.gain.setTargetAtTime(f*(.15+.6*S.ten+.4*S.bound)*Math.max(amp,.2),t,.3);vo.g.gain.setTargetAtTime(amp,t,amp>vo.amp?.08:.6);vo.amp=amp};
-  if(still){                                                               // settle onto a chord and hold, or speak
+  if(still){if(line.step%4)return;line.left=0;line.dur=0;                  // settle onto a chord and hold, or speak
     if(S.state==='speaks'&&line.hist.length>2){line.replay=(line.replay+1)%line.hist.length;setV(2,line.hist[line.replay]/(Math.random()<.5?2:1),.3,.4)}
     else{const c=chord.length?chord:pool;[0,1,2].forEach(k=>{const cand=c.filter(f=>f>=bands[k][0]&&f<=bands[k][1]);if(cand.length){let best=cand[0];cand.forEach(f=>{if(Math.abs(Math.log2(f/V[k].f))<Math.abs(Math.log2(best/V[k].f)))best=f});setV(k,best,k===2?.22:.32,1.5)}})}
     return}
   line.replay=-1;
   const regUp=S.hi>.6?1.25:S.hi<.35?.8:1;
-  if(line.rest>0){line.rest--;setV(2,V[2].f,0,.1);if(line.step%4===0)setV(0,lineMove(V[0].f,-1,100,330,.7,pool),.55,.4);return}
-  line.ph=(line.ph+1)%8;const dir=line.ph<4?1:-1,cad=line.ph===7;
-  if(line.step%4===0)setV(0,lineMove(V[0].f,pickOne([-1,1]),100*regUp,330*regUp,.6,pool),.55,.35);
-  if(line.step%2===0)setV(1,lineMove(V[1].f,-dir,200*regUp,700*regUp,.5-e*.25,pool),.5,.25);
-  const topEvery=e>.45?1:2;
-  if(line.step%topEvery===0){let f=cad&&chord.length?lineMove(V[2].f,-1,300,1500,0,chord):lineMove(V[2].f,dir,300*regUp,1500,.35-e*.3,pool);
-    setV(2,f,.35+e*.4,e>.6?.06:.15);line.hist.push(f);if(line.hist.length>8)line.hist.shift()}
-  if(cad)line.rest=e>.6?0:2;                                               // a phrase ends, the line breathes
+  // the two lower voices move slowly and mostly keep common tones
+  if(line.step%8===0)setV(0,lineMove(V[0].f,pickOne([-1,1]),100*regUp,330*regUp,.6,pool),.55,.35);
+  if(line.step%4===2)setV(1,lineMove(V[1].f,pickOne([-1,1]),200*regUp,700*regUp,.55-e*.25,pool),.5,.25);
+  /* The top voice speaks in phrases, not scales. A phrase has a gesture (an interval cell, a leap that falls back, a repeated
+     note that breaks away, or an answer: the last cell upside down), 2 to 8 notes of uneven length, a longer softer last note,
+     then a rest. Pitches jump through the leading world's partials (ladder order, so a step is a harmonic leap), folded into
+     about two octaves around where height points, or the active wrist when pose is on. */
+  if(line.dur>0)line.dur--;if(line.dur>0)return;
+  if(line.left<1){
+    if(line.rest>0&&!wOn){line.rest--;setV(2,V[2].f,0,.25);return}
+    if(e<.03||(!wOn&&Math.random()>.5+.5*fol)){setV(2,V[2].f,0,.3);return}
+    let g=Math.random()*4|0;if(g===2&&Math.random()<.6)g=1;if(g===3&&!line.m1)g=0;
+    line.gest=g;line.left=2+(Math.random()*(2+fol*5)|0);line.n=0;
+    if(g===3){line.pi=line.m0;line.c1=-line.m1;line.c2=-line.m2}
+    else{line.pi=Math.random()*7|0;line.c1=(2+(Math.random()*3|0))*(Math.random()<.5?-1:1);let c2=1+(Math.random()*4|0);if(c2===Math.abs(line.c1))c2++;line.c2=line.c1>0?-c2:c2}
+    line.m0=line.pi;line.m1=line.c1;line.m2=line.c2}
+  const b=banks[S.w];let fr=b?b.parts.map(q=>q.f).filter(Boolean):[];if(fr.length<4)fr=[2,3,4,6,5,7].map(x=>S.A4/8*x);
+  let st=0;
+  if(line.n>0){const g=line.gest;
+    if(g===0||g===3)st=line.n%2?line.c1:line.c2;
+    else if(g===1)st=line.n===1?3+(Math.random()*3|0):-1-(Math.random()*2|0);
+    else st=line.left===1?line.c1*2:0;
+    if(Math.random()<.1+.25*S.lv.edge*e)line.oct=clamp(line.oct+(Math.random()<.5?1:-1),-1,1);else if(Math.random()<.2)line.oct=0}
+  const np=fr.length-1;let pi=line.pi+st;if(pi>np)pi=2*np-pi;if(pi<0)pi=-pi;line.pi=pi=clamp(pi,0,np);
+  const cR=260*Math.exp((poseOn()?P.wrS:S.hi)*.9)*(WORLDS[S.w].id==='air'?1.6:1);
+  let f=qz(fr[pi])*Math.pow(2,line.oct);while(f<cR*.5)f*=2;while(f>cR*2.3)f/=2;
+  const rd=(Math.random()+Math.random())/2;let d=rd>.94?5:rd>.7+.2*fol?3:rd>.3+.4*fol?2:1,vel=line.n===0?1:.62+.25*Math.random();
+  line.left--;if(line.left<1){d+=2;vel=.55;line.rest=Math.random()*(6-5.5*fol)|0}                 // the phrase ends: longer, softer, then it breathes
+  line.dur=d;line.n++;
+  setV(2,f,(.35+e*.4)*vel,e>.6?.04:.1);line.hist.push(f);if(line.hist.length>8)line.hist.shift();
 }
 
 /* ---- State engine ----
@@ -1180,11 +1265,20 @@ function drive(){
   activeIdx().forEach(bi=>{const b=banks[bi],w=WORLDS[bi],n=b.parts.length;
   const c=2+clamp(S.ten*1.6)*(n-2);if(bi===S.w)S.ceil=c;           // ladder ceiling set by the arc
   const top=Math.max(1,Math.min(n-1,Math.floor(c-.001)));
-  const tiltAmt=(S.hi-.5)*1.6-(S.wgt-.5)*.8,free=1-S.bound;
+  /* The voicing: which partials sound is redrawn every few beats (longer in stillness), in no fixed order.
+     Form and energy set how many; the arc only says how far up the ladder the choice may reach. */
+  const nC=Math.max(4,Math.min(n-1,Math.ceil(c)+1)),want=Math.max(1,Math.min(nC,Math.round(clamp(e.bed*1.15+(S.exp||0)*.2+smooth(1.5,6,S.still)*.2)*nC)));
+  let vs=b.vSet||(b.vSet=[1]);vs=b.vSet=vs.filter(i=>i<=nC);
+  const free=()=>{const o=[];for(let i=1;i<=nC;i++)if(!vs.includes(i))o.push(i);return o};
+  if(t>=(b.vNext||0)){b.vNext=t+beat()*(2+(Math.random()*4|0))*(S.stillIn?2:1);const sw=Math.ceil(vs.length/2);for(let q=0;q<sw&&vs.length;q++)vs.splice(Math.random()*vs.length|0,1)}
+  while(vs.length<want){const o=free();if(!o.length)break;vs.push(pickOne(o))}
+  while(vs.length>want)vs.splice(Math.random()*vs.length|0,1);
+  const amt=clamp(.04+e.bed*1.7);
+  const tiltAmt=(S.hi-.5)*1.6-(S.wgt-.5)*.8,freeF=1-S.bound;
   b.parts.forEach((p,i)=>{
-    const pos=n>1?i/(n-1):0,avail=clamp(c-i);
+    const inV=i===0||vs.includes(i)?1:0;p.vs=(p.vs??inV)+(inV-(p.vs??inV))*(inV>(p.vs??0)?.14:.04);const pos=n>1?i/(n-1):0,avail=p.vs;
     const tilt=1+tiltAmt*(pos-.5)*2;
-    const open=i===0?1:clamp((e.bed*1.3-(i/Math.max(1,c))*.5)*2);
+    const open=i===0?1:amt;
     let lv=(i===0?Math.max(floor*.3,.08+e.bed*.92):(floor*.1+open*(1-floor*.1))*avail)*w.w[i]*Math.max(.2,tilt);
     if(i>0&&i!==top)lv*=1-.5*S.dir;else if(i===top)lv*=1+.6*S.dir;       // direct movement focuses on the newest rung
     if(p.f&&near(p.f))lv*=1.6;                                           // lean toward what the piano is sounding
@@ -1193,7 +1287,7 @@ function drive(){
     p.g.gain.setTargetAtTime(lv*S.lv.bed*.22,t,S.fade?3:lv>(p.lv0||0)?.12:.5);p.lv0=lv;
     p.pan.pan.setTargetAtTime(clamp(p.spread*(.35+S.spread*1.2+e.bed*.3)+S.pan*.45,-1,1),t,1.2);
     if(p.f){const fj=p.f*Math.pow(p.jit||1,clamp(S.sh*1.4)),tc=S.sh>.15?.03:1.5;p.o1.frequency.setTargetAtTime(fj,t,tc);
-      p.o2.frequency.setTargetAtTime(fj+p.bt*(1+(1-S.dir)*2+free)*(1+S.sh*4),t,tc)}   // shatter detunes; indirect, free movement widens beating
+      p.o2.frequency.setTargetAtTime(fj+p.bt*(1+(1-S.dir)*2+freeF)*(1+S.sh*4),t,tc)}   // shatter detunes; indirect, free movement widens beating
   });});
   // memory: her energy opens the resonators; newer notes ring a little louder
   memRes.forEach((r,k)=>{const age=S.mem.length?(k+1)/S.mem.length:0;const v=r.midi==null||S.fade?0:(.25+.75*age)*e.mem;r.on=v;r.g.gain.setTargetAtTime(v*7,t,v>(r.v0||0)?.15:.6);r.v0=v});
@@ -1202,7 +1296,7 @@ function drive(){
   // the room holds her stillness: the tail swells after 2 s still
   const en=clamp((S.fol||0)*1.1+S.mot*.25+S.ten*.4+S.storm*.6+S.sh*.6+S.wildAmp*.5);
   const fTar=Math.min(18000,1500*Math.pow(2,en*3.4)*(1+(S.stillIn?S.breathD*.3:0)*(S.breathV-.5)));dynLP.frequency.setTargetAtTime(fTar,t,fTar>dynLP.frequency.value?.12:.7);   // opens quickly, closes slowly
-  const thr=smooth(1.5,6,S.still)*.18+(S.rel?(1-S.relAmt)*.6:0)+(S.state==='aftermath'?.12:0);verbG.gain.setTargetAtTime(S.lv.space*(.6+thr+S.spread*.15),t,.8);
+  const thr=smooth(1.5,6,S.still)*.18+(S.rel?(1-S.relAmt)*.6:0)+(S.state==='aftermath'?.12:0);verbG.gain.setTargetAtTime(S.lv.space*(.6+thr+S.spread*.15+(poseOn()?(S.exp-.4)*.3:0)),t,.8);
 }
 let rungKey='';
 function renderRungs(){
@@ -1339,18 +1433,23 @@ function rnboTick(dt){if(!RN.dev)return;RN.t+=dt;if(RN.t<.033)return;RN.t=0;
   rnSet('storm',S.storm);rnSet('edge',S.lv.edge);rnSet('room',S.lv.space);rnSet('pulse',40+S.lv.pulse*100);rnSet('root',S.A4/8);
   const sc=1/Math.sqrt(activeIdx().length||1);['ground','water','fire','wind'].forEach((n,i)=>rnSet(n,S.on[i]?sc:0));
   rnSet('level',S.fade?0:S.rel?S.relAmt:1)}
+const MODE_EN={pose:'Following: your body',camera:'Following: movement in the picture',tilt:'Following: the phone',touch:'Following: your hand'},
+  MODE_ZH={pose:'跟著：你的身體',camera:'跟著：畫面裡的動靜',tilt:'跟著：手機',touch:'跟著：你的手'};
+function setMode1(){const el=$('modeNow'),m=S.modeNow;if(!m){el.hidden=true;return}el.textContent=(LANG==='zh'?MODE_ZH:MODE_EN)[m];el.hidden=false}
 function setHint(t){const h=$('hint');if(!t){h.hidden=true;return}h.textContent=t;h.hidden=false;h.style.opacity=1}
 async function startTouch(){
   $('startTouch').disabled=true;if(!await boot()){$('startTouch').disabled=false;return}
   PT.on=true;$('gate').hidden=true;$('cam').classList.add('touch');$('camEmpty').hidden=true;
-  afterStart();setHint(L('h_touch'));toast(L('t_touch'));
+  afterStart();setHint(L('h_touch'));toast(L('t_touch'));S.modeNow='touch';setMode1();
 }
 async function startCam(){
   $('start').disabled=true;$('camBtn').disabled=true;
   if(!await boot()){$('start').disabled=false;$('camBtn').disabled=false;return}
   try{await initCam();PT.on=false;$('cam').classList.remove('touch');setHint('');$('gate').hidden=true;$('camBtn').textContent='Camera on'}
   catch(e){showErr('Camera blocked or unavailable. Allow the camera for this site in Chrome, or keep playing with touch.');$('start').disabled=false;$('camBtn').disabled=false;if(!PT.on)startTouch();return}
-  afterStart();await initMic();
+  afterStart();S.modeNow='camera';setMode1();
+  S.pose=true;initPose(true).then(()=>{if(!poseLM)S.pose=false});   // body tracking loads in the background; the camera's own motion plays meanwhile
+  await initMic();
 }
 $('startTouch').addEventListener('click',startTouch);
 $('start').addEventListener('click',startCam);
@@ -1379,7 +1478,7 @@ async function startTilt(){
     else{const g=e.accelerationIncludingGravity;if(!g)return;const m=Math.hypot(g.x,g.y,g.z);SN.g=(SN.g??m)+(m-(SN.g??m))*.05;v=Math.abs(m-SN.g)}
     SN.a=Math.max(SN.a,v)});
   addEventListener('deviceorientation',e=>{if(e.beta!=null){SN.beta=e.beta;SN.gamma=e.gamma||0}});
-  SN.on=true;PT.on=true;PT.seen=true;$('gate').hidden=true;$('camEmpty').hidden=true;afterStart();setHint(L('h_tilt'));toast(L('t_tilt'));
+  SN.on=true;PT.on=true;PT.seen=true;$('gate').hidden=true;$('camEmpty').hidden=true;afterStart();setHint(L('h_tilt'));toast(L('t_tilt'));S.modeNow='tilt';setMode1();
 }
 /* the phone stands in for the body: shaking is speed, tilting left/right is position, tilting up is height */
 function tiltFrame(dt){
@@ -1486,13 +1585,13 @@ setWorld(0,true);setMode('mirror');renderRungs();
    Motion becomes mist in the colours of the active worlds. Stillness breathes. A strike is one ring.
    Storm with two or more worlds tears the picture, in the same palette, without flashing. */
 const INK={c:$('ink'),g:null,W:0,H:0,parts:[],src:[],n:0,home:[.5,.5],debt:0,last:0,lastStrike:-1,lastGl:'',
-  rm:matchMedia('(prefers-reduced-motion: reduce)').matches,small:matchMedia('(max-width:620px),(pointer:coarse)').matches,spr:[],rgb:[],tmp:document.createElement('canvas')};
+  limb:[[],[],[],[]],ft:16,ftN:0,lite:false,rm:matchMedia('(prefers-reduced-motion: reduce)').matches,small:matchMedia('(max-width:620px),(pointer:coarse)').matches,spr:[],rgb:[],tmp:document.createElement('canvas')};
 INK.g=INK.c.getContext('2d');
 (function(){const cs=getComputedStyle(document.documentElement);
   WORLDS.forEach((w,i)=>{const rgb=hex(cs.getPropertyValue('--'+w.id).trim());INK.rgb[i]=rgb;
     const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),gr=g.createRadialGradient(48,48,0,48,48,48);
     gr.addColorStop(0,`rgba(${rgb},.7)`);gr.addColorStop(.3,`rgba(${rgb},.3)`);gr.addColorStop(.65,`rgba(${rgb},.08)`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(0,0,96,96);INK.spr[i]=c})})();
-function inkSize(){const r=$('cam').getBoundingClientRect();if(!r.width)return;const d=Math.min(window.devicePixelRatio||1,INK.small?1.25:1.5),k=Math.min(1,1400/(r.width*d));
+function inkSize(){const r=$('cam').getBoundingClientRect();if(!r.width)return;const d=Math.min(window.devicePixelRatio||1,INK.small?1.25:1.5)*(INK.lite?.5:1),k=Math.min(1,1400/(r.width*d));
   const W=Math.round(r.width*d*k),H=Math.round(r.height*d*k);if(W!==INK.W||H!==INK.H){INK.W=INK.c.width=W;INK.H=INK.c.height=H;INK.cssW=r.width;INK.cssH=r.height}}
 try{new ResizeObserver(inkSize).observe($('cam'))}catch(_){addEventListener('resize',inkSize)}
 /* camera pixels (80×60, cropped like the video) and touch points (the whole box) to ink-canvas pixels */
@@ -1500,14 +1599,16 @@ function inkXY(x,y,touch){const W=INK.W,H=INK.H;if(touch)return[x/CW*W,y/CH*H];c
 function inkFeed(np,keep){const a=INK.src;let n=0;const step=Math.max(1,(np/36)|0);
   for(let q=(Math.random()*step)|0;q<np&&n<36;q+=step){if(keep&&!keep[q])continue;const i=PX[q];a[n++]=i%CW;a[n++]=(i/CW)|0}INK.n=n>>1}
 function inkWorld(){const on=[];for(let i=0;i<4;i++)if(S.on[i]){on.push(i);if(i===S.w)on.push(i)}return on.length?on[(Math.random()*on.length)|0]:S.w}
-function inkEmit(x,y,vx,vy,r,life,a){if(INK.parts.length>=(INK.rm?110:INK.small?170:280))INK.parts.shift();INK.parts.push({x,y,vx,vy,r,life,age:0,a,w:inkWorld()})}
-function inkBell(x,y,w){const el=document.createElement('span');el.className='bell';el.style.left=(100-x/INK.W*100)+'%';el.style.top=(y/INK.H*100)+'%';
+function inkEmit(x,y,vx,vy,r,life,a){if(INK.parts.length>=(INK.rm?110:INK.small?170:280)*(INK.lite?.5:1))INK.parts.shift();INK.parts.push({x,y,vx,vy,r,life,age:0,a,w:inkWorld()})}
+function inkBell(x,y,w){const old=$('cam').querySelectorAll('.bell');if(old.length>2)old[0].remove();const el=document.createElement('span');el.className='bell';el.style.left=(100-x/INK.W*100)+'%';el.style.top=(y/INK.H*100)+'%';
   el.style.setProperty('--bc',INK.rgb[w].join(' '));el.style.setProperty('--bs',String(Math.max(6,Math.min(INK.cssW,INK.cssH)/40*.8)));
   el.addEventListener('animationend',()=>el.remove());$('cam').appendChild(el)}
 function inkFrame(ts){
   requestAnimationFrame(inkFrame);
   if(!S.running||!S.inView||document.hidden){INK.last=ts;return}
   if(!INK.W)inkSize();if(!INK.W)return;
+  // a slow device draws lighter by itself: half the canvas scale, half the ink
+  if(!INK.lite){INK.ft+=((ts-INK.last)-INK.ft)*.05;if(++INK.ftN>150&&INK.ft>26){INK.lite=true;inkSize()}}
   const dt=Math.min(.05,(ts-INK.last)/1000||.016);INK.last=ts;const g=INK.g,W=INK.W,H=INK.H,U=Math.min(W,H),t=ts/1000,rm=INK.rm;
   const nW=S.on.filter(Boolean).length,rel=S.rel?S.relAmt:1,mot=clamp(S.fol||0),fast=clamp(S.fast),storm=clamp(S.storm);
   const wild=!rm&&nW>=2?clamp(Math.max(storm,(S.state==='shatter'||S.state==='impact')?.75:0)):0;
@@ -1527,7 +1628,7 @@ function inkFrame(ts){
     const pvx=touch&&INK.px!=null?(pts[0]-INK.px)/dt:0,pvy=touch&&INK.py!=null?(pts[1]-INK.py)/dt:0;
     while(n-->0){let x,y;if(touch){const j=U*(.012+fast*.05);x=pts[0]+(Math.random()-.5)*j;y=pts[1]+(Math.random()-.5)*j}
       else{const q=((Math.random()*np)|0)*2,p=inkXY(pts[q]+Math.random(),pts[q+1]+Math.random(),false);x=p[0];y=p[1]}
-      const sp=U*(.01+fast*.06)*(rm?.4:1),an=Math.random()*6.283;
+      const sp=U*(.01+fast*.06)*(rm?.4:1)*(poseOn()?.6+S.exp*1.2:1),an=Math.random()*6.283;
       inkEmit(x,y,pvx*.12+Math.cos(an)*sp,pvy*.12+Math.sin(an)*sp-U*.008,U*(.018+Math.random()*.03+mot*.02),(rm?3.4:2.2)+Math.random()*2.2-fast*.8,.1+mot*.14)}
     // sparks: a few small quick points
     if(!rm&&S.state==='sparks'&&Math.random()<.35){const q=touch?0:((Math.random()*np)|0)*2,p=touch?[pts[0],pts[1]]:inkXY(pts[q],pts[q+1],false),an=Math.random()*6.283,sp=U*(.12+Math.random()*.2);
@@ -1536,12 +1637,26 @@ function inkFrame(ts){
   else{INK.px=INK.py=null}
   if(!touch)INK.n=0;
   // move and draw
-  g.globalCompositeOperation='source-over';const P=INK.parts,kf=6.283/(U*.9),drag=Math.exp(-dt*(1.1+storm));
-  for(let i=P.length-1;i>=0;i--){const p=P[i];p.age+=dt/p.life;if(p.age>=1){P.splice(i,1);continue}
+  g.globalCompositeOperation='source-over';const Q=INK.parts,kf=6.283/(U*.9),drag=Math.exp(-dt*(1.1+storm));
+  for(let i=Q.length-1;i>=0;i--){const p=Q[i];p.age+=dt/p.life;if(p.age>=1){Q.splice(i,1);continue}
     const f=U*(.05+storm*.22)*(rm?.3:1);p.vx=(p.vx+Math.sin(p.y*kf+t*.31+p.w)*f*dt)*drag;p.vy=(p.vy+(Math.cos(p.x*kf-t*.27+p.w*1.7)*f-U*.012)*dt)*drag;
     p.x+=p.vx*dt;p.y+=p.vy*dt;const r=p.r*(1+p.age*1.8),a=Math.min(1,p.a*1.7)*Math.pow(1-p.age,1.3)*Math.min(1,p.age*10);
     g.globalAlpha=a;g.drawImage(INK.spr[p.w],p.x-r,p.y-r,r*2,r*2)}
   g.globalAlpha=1;
+  /* With pose, each wrist and ankle leaves a brush stroke: thick and wet when slow, thin, split and dry when sudden. */
+  if(poseOn()&&!touch&&!S.stopped&&!S.fade){const maxN=(INK.lite||INK.small||rm?22:48),life=rm?.6:.95,ease=1-Math.exp(-dt/.07),E=INK.ease||(INK.ease=[]);g.lineCap='butt';g.lineJoin='round';
+    for(let i=0;i<4;i++){const T=INK.limb[i],to=inkXY(P.lxy[i][0]*CW,P.lxy[i][1]*CH,false),last=T[T.length-1];
+      let q=E[i];if(!q||!T.length)q=E[i]=[to[0],to[1],to[0],to[1]];                       // the brush follows the hand a little late, so its path curves
+      q[2]+=(to[0]-q[2])*ease;q[3]+=(to[1]-q[3])*ease;q[0]+=(q[2]-q[0])*ease;q[1]+=(q[3]-q[1])*ease;
+      if(!last||Math.hypot(q[0]-last.x,q[1]-last.y)>U*.006)T.push({x:q[0],y:q[1],t,v:P.lv[i],s:P.lsud[i],w:inkWorld()});
+      while(T.length>maxN||(T.length&&t-T[0].t>life))T.shift();
+      for(let j=2;j<T.length;j++){const z=T[j-2],c=T[j-1],e=T[j],b=c,a={x:(z.x+c.x)/2,y:(z.y+c.y)/2},d={x:(c.x+e.x)/2,y:(c.y+e.y)/2},age=(t-b.t)/life,dry=b.s>.3;if(Math.hypot(d.x-a.x,d.y-a.y)>U*.35)continue;
+        const wd=U*(.007+.03*(1-clamp(b.v/6)))*(1-age*.6)*(i<2?1:.8),al=(dry?.5:.34)*Math.pow(1-age,1.4)*rel*clamp(.25+b.v*.5);
+        g.strokeStyle=`rgba(${INK.rgb[b.w]},${al.toFixed(3)})`;
+        if(dry){const nx=-(d.y-a.y),ny=d.x-a.x,nl=Math.hypot(nx,ny)||1,o=wd*.9;g.lineWidth=Math.max(1,wd*.28);
+          for(const sgn of[-1,0,1]){if((j+sgn*2)%7<2)continue;const ox=nx/nl*o*sgn,oy=ny/nl*o*sgn;g.beginPath();g.moveTo(a.x+ox,a.y+oy);g.quadraticCurveTo(c.x+ox,c.y+oy,d.x+ox,d.y+oy);g.stroke()}}
+        else{g.lineWidth=Math.max(1,wd);g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(c.x,c.y,d.x,d.y);g.stroke()}}}}
+  else if(INK.limb[0].length||INK.limb[1].length||INK.limb[2].length||INK.limb[3].length)INK.limb.forEach(T=>T.length=0);
   // storm with layered worlds: offset slices, tears and grain. Small moves only, no brightness jumps.
   if(wild>.25){const T=INK.tmp,L=INK.cuts||(INK.cuts=[]);
     if(L.length<10&&Math.random()<wild*dt*14)L.push({y:Math.random(),h:.012+Math.random()*.06,dx:(Math.random()-.5)*.09*wild,t:.25+Math.random()*.6,v:0});
@@ -1553,7 +1668,10 @@ function inkFrame(ts){
       if(c.v){g.clearRect((c.x*W)|0,(c.y*H)|0,1+(c.h*8|0),c.h*H)}
       else{const h=Math.max(2,Math.min(T.height,(c.h*H)|0)),y=(c.y*(H-h))|0,dx=(c.dx*W*Math.min(1,c.t*5))|0;tg.clearRect(0,0,W,h);tg.drawImage(INK.c,0,y,W,h,0,0,W,h);g.clearRect(0,y,W,h);g.drawImage(T,0,0,W,h,dx,y,W,h)}}}
   // a strike is one ring
-  if(S.lastStrike!==INK.lastStrike){if(INK.lastStrike>=0&&!S.stopped)inkBell(INK.home[0]*W,INK.home[1]*H,S.w);INK.lastStrike=S.lastStrike}
+  if(S.lastStrike!==INK.lastStrike){if(INK.lastStrike>=0&&!S.stopped){const at=S.strikeXY&&poseOn()?inkXY(S.strikeXY[0]*CW,S.strikeXY[1]*CH,false):[INK.home[0]*W,INK.home[1]*H];
+      inkBell(at[0],at[1],S.w);                                              // the ring opens where the limb landed
+      if(S.strikeXY&&poseOn()&&!rm)for(let q=0;q<8;q++){const an=q/8*6.283+Math.random(),sp=U*(.1+Math.random()*.12);inkEmit(at[0],at[1],Math.cos(an)*sp,Math.sin(an)*sp,U*.014,.7+Math.random()*.5,.4)}}
+    S.strikeXY=null;INK.lastStrike=S.lastStrike}
   // stillness breathes
   const gl=$('glow'),st=smooth(.5,6,S.still),quiet=clamp(1-mot*5),b=S.breathV,mix=[0,0,0];let wn=0;
   for(let i=0;i<4;i++)if(S.on[i]){const k=i===S.w?2:1;wn+=k;for(let c=0;c<3;c++)mix[c]+=INK.rgb[i][c]*k}
@@ -1570,7 +1688,7 @@ S.inView=true;try{new IntersectionObserver(es=>{S.inView=es[0].isIntersecting},{
 /* ---- bilingual reading text (EN / 繁中) ---- */
 const ZH={
  nav_play:'演奏',nav_about:'關於',nav_omt:'山海 ↗',
- band:'測試版 0.20 · 進行中 · 建議在筆電上用 Chrome，外放或戴耳機',
+ band:'1.0 · 建議在筆電上用 Chrome，外放或戴耳機',
  intro:'以身為境。',
  notes:'音集',b_rel:'放開',read_sub:'關於 · 規則 · 隱私',g_touch:'觸控演奏',g_cam:'鏡頭＋麥克風',
  g_note:'在這裡移動滑鼠或手指。不錄音。',how:'慢，便展開 · 突然，便敲響 · 疊上兩個以上的世界後狂動，便碎裂 · 靜，便休止。',read:'閱讀',
@@ -1592,22 +1710,22 @@ const ZH={
  r4:'問<small>Asked</small>',r4d:'從平面影像讀出的動作質感（流動、時間、重量、空間），能塑造音樂的形式，而不只是音量。尚未驗證。',
  a_nc:'本作不作任何健康或療效主張。呼吸速度是一個音樂決定。',
  a_h5:'隱私',a_pv:'鏡頭與麥克風都在你的瀏覽器內處理，不錄音、不傳送。若你設定了舞台範圍與房間調音，只會存在這個瀏覽器。開啟姿態追蹤時，會從 Google 的伺服器下載模型。',
- a_h6:'狀態',a_st:'測試版 0.20，2026 年 11 月為墨西哥城一場鋼琴與當代舞即興而做。下一步：與聲境共用的生成器，以及 Max/RNBO 的聲音引擎。觸控模式是最溫和的開始；鏡頭模式才是真正的樂器。',
- h_touch:'在這裡移動',t_touch:'觸控模式',g_tilt:'移動手機',g_note2:'移動手機，或在這裡移動手指。不錄音。',h_tilt:'揮動、傾斜、靜止',t_tilt:'手機即身體',e_tilt:'無法讀取動作感應，改用觸控。',t_ios:'沒有聲音？關掉靜音模式',fs_on:'全螢幕',fs_off:'離開全螢幕'
+ a_h6:'狀態',a_st:'1.0 版，2026 年 12 月。原本是 2026 年 11 月為墨西哥城一場鋼琴與當代舞即興做的。開了鏡頭，它跟著身體走：手腳各自多快、人多高多開、腳落在哪裡、往哪邊轉。動得最多的那隻手帶旋律。找不到人，就跟著畫面裡的動靜。這一版還沒有跟舞者試過。下一步：和聲境共用一個生成器，再用 Max/RNBO 做聲音引擎。',
+ h_touch:'在這裡移動',t_touch:'觸控模式',g_tilt:'移動手機',g_note2:'移動手機，或在這裡移動手指。不錄音。',h_tilt:'揮動、傾斜、靜止',t_tilt:'手機即身體',e_tilt:'無法讀取動作感應，改用觸控。',t_ios:'沒有聲音？關掉靜音模式',fs_on:'全螢幕',fs_off:'離開全螢幕',t_pose:'看到你了'
 };
-const EN={h_touch:'move here',t_touch:'Touch mode',h_tilt:'swing · tilt · hold still',t_tilt:'The phone is the body',e_tilt:'Motion sensors are off, so touch it is.',t_ios:'No sound? Turn off silent mode',fs_on:'Full screen',fs_off:'Exit full screen'};
+const EN={t_pose:'Body found',h_touch:'move here',t_touch:'Touch mode',h_tilt:'swing · tilt · hold still',t_tilt:'The phone is the body',e_tilt:'Motion sensors are off, so touch it is.',t_ios:'No sound? Turn off silent mode',fs_on:'Full screen',fs_off:'Exit full screen'};
 let LANG='en';try{LANG=localStorage.getItem('omt-lang')==='zh'?'zh':'en'}catch(_){}
 function L(k){return (LANG==='zh'&&ZH[k])||EN[k]||k}
 document.querySelectorAll('[data-t]').forEach(el=>{el.dataset.en=el.innerHTML});
 function applyLang(){document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';document.body.classList.toggle('zh',LANG==='zh');
   document.querySelectorAll('[data-t]').forEach(el=>{const z=ZH[el.dataset.t];el.innerHTML=LANG==='zh'&&z?z:el.dataset.en});
-  $('langBtn').textContent=LANG==='zh'?'EN':'中';
+  $('langBtn').textContent=LANG==='zh'?'EN':'中';setMode1();
   const sb=$('stopBtn'),on=sb.getAttribute('aria-pressed')==='true';sb.innerHTML=(LANG==='zh'?(on?'繼續':'停止'):(on?'Resume':'Stop'))+' <kbd>Esc</kbd>'}
 $('langBtn').addEventListener('click',()=>{LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('omt-lang',LANG)}catch(_){}applyLang()});
 applyLang();
 </script>
 <script src="/omt/knob.js"></script>
 <script src="/lang-ease.js?v=1" defer></script>
-<script src="/room-bar.js?v=1" data-room="motion"></script>
+<script src="/room-bar.js?v=2" data-room="motion"></script>
 </body>
 </html>

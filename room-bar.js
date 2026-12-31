@@ -19,7 +19,7 @@
     bar=$('header > .wrap').parentNode; var b=$('.back',bar); b.classList.add('rb-back'); b.innerHTML='←';
     left.append(b,mark()); right.append(beta,$('#totop',bar),$('#lang',bar));
   }else if(id==='motion'){
-    bar=$('header.site'); var k=$('.omt-knob',bar); k.classList.add('rb-back'); left.append(k,mark()); right.append(beta,$('#langBtn',bar));
+    bar=$('header.site'); var k=$('.omt-knob',bar); k.classList.add('rb-back'); left.append(k,mark()); right.append($('#langBtn',bar));
   }else{
     bar=$('body > header'); left.append(back(),mark()); right.append($('#lang',bar));
   }
