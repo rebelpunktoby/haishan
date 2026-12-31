@@ -292,21 +292,68 @@ html{background:#0b1119}body{background:transparent!important}
 @media(max-width:900px){.temple{background:color-mix(in srgb,var(--sea) 44%,#0b1119)!important}}
 @media(prefers-reduced-motion:reduce){:root{transition:none}}
 </style>
+<style>
+/* first screen: the model on the left, the title beside it; on a phone the title comes first */
+@media (min-width:901px){
+ .stage{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:60px;row-gap:0;padding-top:20px}
+ .temple{grid-column:1;grid-row:1/3;width:100%}
+ body:not(.full) .cvwrap{height:min(var(--th,60vh),100vw);display:flex;justify-content:center;transition:none}
+ body:not(.full) canvas#cv{width:auto;height:100%}
+ body.reading:not(.full) .cvwrap{width:100%;height:calc(var(--th,60vh)*.9)}
+ .stage>.hero{grid-column:2;grid-row:1;padding:0 0 0 30px;min-height:min(74vh,660px);display:flex;flex-direction:column;justify-content:center}
+ .story{grid-column:2;grid-row:2}
+ .stage>.hero .han{font-size:clamp(60px,7.4vw,112px);margin:16px 0 10px}
+}
+@media (max-width:900px){.stage>.hero{padding:26px 0 8px}.stage{padding-top:0}}
+.cvwrap{padding:0;overflow:hidden;background:#131920;border-color:rgba(232,229,220,.14)}
+#cv3{left:0;top:0;width:100%;height:100%;border-radius:0}
+.dim,.view,.fullb,.ftools{background:rgba(10,15,21,.62)}
+.fullhint{opacity:1;color:rgba(235,231,221,.82);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* the name, set as the building: 風 passes through slots, 雨 lets its drops fall, 殿 stands on lit ground */
+.stage>.hero{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(34px,4vw,64px);align-content:center}
+.stage>.hero>*{grid-column:2}
+.stage>.hero>.hanv{grid-column:1;grid-row:1/6;margin:0;align-self:end}
+
+.hanz{display:block;width:auto;overflow:visible}
+@media (min-width:901px){.stage>.hero{min-height:calc(var(--th,60vh) + 4px)}.hanz{height:min(calc(var(--th,60vh)*.9),540px)}}
+.stage>.hero>.eyebrow{align-self:end}
+.stage>.hero{grid-template-rows:1fr auto auto auto auto}
+.stage>.hero h1{margin-top:10px}
+.wb{animation:wb 7s ease-in-out infinite;animation-delay:calc(var(--i)*-.42s)}
+@keyframes wb{0%,100%{transform:translateX(-7px)}50%{transform:translateX(17px)}}
+.wt{stroke-dasharray:260 700;animation:wt 7s linear infinite;animation-delay:calc(var(--i)*-1.9s)}
+@keyframes wt{from{stroke-dashoffset:260}to{stroke-dashoffset:-520}}
+.yd{animation:yd 5.2s cubic-bezier(.5,0,.8,.6) infinite;animation-delay:calc(var(--i)*-1.45s)}
+@keyframes yd{0%,52%{transform:none;opacity:1}74%{transform:translate(18px,120px);opacity:0}75%{transform:translate(-8px,-56px);opacity:0}100%{transform:none;opacity:1}}
+@media (max-width:900px){.hanz{height:264px}.stage>.hero{column-gap:26px}.stage>.hero .thesis{font-size:16px;margin-top:12px}}
+@media (max-width:360px){.hanz{height:220px}.stage>.hero{column-gap:18px}}
+@media (prefers-reduced-motion:reduce){.wb,.wt,.yd{animation:none}}
+/* the page grain sits under the model, not over it */
+body::after{z-index:5!important}.temple{z-index:6}
+</style>
 </head>
 <body class="min">
 <div class="band"><div class="wrap" data-i="band">Concept stage. Nothing is built. All sound on this page is modelled.</div></div>
 <header><div class="wrap"><a class="back" href="/#omt" aria-label="Back to OMT">←<span data-i="vback">OMT</span></a><a class="brand" href="#top">風雨殿 <span>OMT Site</span></a><button class="totop" id="totop" type="button" aria-label="Back to top">↑</button><button class="lang" id="lang" type="button" aria-label="Switch language">中</button></div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
+<div class="wrap stage">
+<section class="hero">
   <p class="eyebrow" data-i="eyebrow">A study for a building</p>
-  <div class="han" aria-hidden="true">風雨殿</div>
+  <div class="hanv" aria-hidden="true"><svg class="hanz" viewBox="0 0 1000 3130" focusable="false"><defs><clipPath id="wb0"><rect x="-60" y="0" width="1120" height="54"/></clipPath><clipPath id="wb1"><rect x="-60" y="67" width="1120" height="54"/></clipPath><clipPath id="wb2"><rect x="-60" y="133" width="1120" height="54"/></clipPath><clipPath id="wb3"><rect x="-60" y="200" width="1120" height="54"/></clipPath><clipPath id="wb4"><rect x="-60" y="267" width="1120" height="54"/></clipPath><clipPath id="wb5"><rect x="-60" y="333" width="1120" height="54"/></clipPath><clipPath id="wb6"><rect x="-60" y="400" width="1120" height="54"/></clipPath><clipPath id="wb7"><rect x="-60" y="467" width="1120" height="54"/></clipPath><clipPath id="wb8"><rect x="-60" y="533" width="1120" height="54"/></clipPath><clipPath id="wb9"><rect x="-60" y="600" width="1120" height="54"/></clipPath><clipPath id="wb10"><rect x="-60" y="667" width="1120" height="54"/></clipPath><clipPath id="wb11"><rect x="-60" y="733" width="1120" height="54"/></clipPath><clipPath id="wb12"><rect x="-60" y="800" width="1120" height="54"/></clipPath><clipPath id="wb13"><rect x="-60" y="867" width="1120" height="54"/></clipPath><clipPath id="wb14"><rect x="-60" y="933" width="1120" height="54"/></clipPath><path id="gf" d="M605 605V609H600L510 614H505V609L506 491V486H511L612 480H618L617 486ZM370 621H365V616L356 500V495H361L454 489H459V494L458 611V616H453ZM358 457Q310 441 303 441Q296 441 293 442Q294 446 300 458Q307 469 311 508Q315 568 320 608Q321 620 321 633L319 663V668Q319 684 333 690Q347 697 358 697Q370 697 370 684V681L369 665V660H374L452 656H457V661L455 817V821Q439 825 298 840H297L279 841L250 839H246Q252 862 268 878Q279 888 292 888Q306 888 321 885Q469 862 642 823L645 822Q655 838 685 894Q693 909 702 909Q711 909 724 900Q738 890 738 880Q738 869 690 802Q643 734 614 700Q604 689 596 689Q587 689 578 698Q569 706 569 710Q569 715 589 740Q609 765 626 794L619 795L502 814V808L504 658V653H509L651 647Q667 646 673 645Q676 644 676 638Q676 632 652 605L651 604V601L668 483Q669 478 672 474Q674 469 674 463Q674 457 664 448Q654 439 637 439H626L511 447H506V442L508 340V335H513L674 320Q692 317 692 308Q691 301 672 286Q654 270 648 270Q642 271 632 275Q621 279 598 283H597L314 309L272 305H271Q270 310 278 324Q295 353 316 353H321Q338 353 348 351H349L456 341H461V346L460 446V451H455L360 457ZM240 161Q182 135 172 135Q163 135 163 138Q163 142 171 164Q179 186 179 216Q179 417 169 537Q160 657 132 752Q104 846 46 945Q37 960 37 967V970Q49 968 90 921Q130 874 170 778Q209 681 221 550Q233 418 235 213V208H240L747 174H752V179L746 485V507Q746 628 772 734Q799 841 842 904Q884 966 928 966Q957 966 962 923Q973 839 973 731Q973 700 966 700Q959 700 950 760Q942 806 936 828Q930 851 927 864Q924 877 920 886Q916 896 909 896Q905 896 900 892V891Q853 835 826 734Q799 632 799 510V486L807 176V175L812 156Q812 146 798 136Q784 125 771 125H761L242 161Z"/>
+<linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#ebe7dd"/><stop offset=".62" stop-color="#ebe7dd"/><stop offset="1" stop-color="#7fc3e8" stop-opacity=".72"/></linearGradient>
+<linearGradient id="gy" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="960"><stop offset="0" stop-color="#ebe7dd"/><stop offset="1" stop-color="#9fcbe2" stop-opacity=".7"/></linearGradient>
+<linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="960"><stop offset="0" stop-color="#ebe7dd"/><stop offset=".45" stop-color="#ebe7dd"/><stop offset="1" stop-color="#dba84a"/></linearGradient>
+<linearGradient id="gt" gradientUnits="userSpaceOnUse" x1="780" y1="0" x2="1260" y2="0"><stop offset="0" stop-color="#7fc3e8" stop-opacity="0"/><stop offset=".3" stop-color="#7fc3e8" stop-opacity=".7"/><stop offset="1" stop-color="#7fc3e8" stop-opacity="0"/></linearGradient>
+<linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="1160" y2="0"><stop offset="0" stop-color="#dba84a" stop-opacity="0"/><stop offset=".4" stop-color="#dba84a" stop-opacity=".75"/><stop offset="1" stop-color="#dba84a" stop-opacity="0"/></linearGradient></defs>
+<g fill="url(#gw)"><g clip-path="url(#wb0)"><use href="#gf" class="wb" style="--i:0"/></g><g clip-path="url(#wb1)"><use href="#gf" class="wb" style="--i:1"/></g><g clip-path="url(#wb2)"><use href="#gf" class="wb" style="--i:2"/></g><g clip-path="url(#wb3)"><use href="#gf" class="wb" style="--i:3"/></g><g clip-path="url(#wb4)"><use href="#gf" class="wb" style="--i:4"/></g><g clip-path="url(#wb5)"><use href="#gf" class="wb" style="--i:5"/></g><g clip-path="url(#wb6)"><use href="#gf" class="wb" style="--i:6"/></g><g clip-path="url(#wb7)"><use href="#gf" class="wb" style="--i:7"/></g><g clip-path="url(#wb8)"><use href="#gf" class="wb" style="--i:8"/></g><g clip-path="url(#wb9)"><use href="#gf" class="wb" style="--i:9"/></g><g clip-path="url(#wb10)"><use href="#gf" class="wb" style="--i:10"/></g><g clip-path="url(#wb11)"><use href="#gf" class="wb" style="--i:11"/></g><g clip-path="url(#wb12)"><use href="#gf" class="wb" style="--i:12"/></g><g clip-path="url(#wb13)"><use href="#gf" class="wb" style="--i:13"/></g><g clip-path="url(#wb14)"><use href="#gf" class="wb" style="--i:14"/></g></g><g fill="none" stroke="url(#gt)" stroke-width="7" stroke-linecap="round"><path class="wt" style="--i:0" d="M770 172C900 146 1000 194 1190 164"/><path class="wt" style="--i:1" d="M800 330C930 304 1030 352 1130 322"/><path class="wt" style="--i:2" d="M800 520C930 494 1030 542 1260 512"/><path class="wt" style="--i:3" d="M850 700C980 674 1080 722 1150 692"/></g>
+<g transform="translate(0 1030)" fill="url(#gy)"><path d="M144 190H145V191Q155 225 172 232Q188 240 198 240H214Q219 240 224 239H225L462 224H467V355H462L196 370H194Q141 346 132 346Q124 346 124 348Q124 350 125 354Q140 398 140 435L142 831Q142 866 138 884Q134 903 134 912Q134 920 145 928Q156 936 168 940Q180 944 183 944Q200 944 200 917L194 420V415H199L461 401H466V406L465 811Q465 844 459 874Q459 885 476 898Q494 911 508 911Q519 911 519 895L518 403V398H523L808 382H813V387L807 889V896Q700 860 684 854Q646 838 641 838Q636 838 635 839Q635 844 659 866Q672 877 712 906Q753 936 788 952Q809 962 821 962Q833 962 848 948Q863 935 863 909L862 873L867 399V398L873 369Q873 359 860 346Q848 334 826 334H819L522 351H517V220H522L830 201Q850 199 850 189Q850 183 842 173Q835 163 823 155Q811 147 804 147Q796 147 786 150Q775 153 749 156L204 191H195Q175 191 145 185H144Z"/><path class="yd" style="--i:0" d="M421 564Q421 560 410 552Q282 477 262 477Q256 477 249 486Q242 495 242 503Q242 511 252 517Q316 547 354 574Q391 602 396 602Q401 602 411 590Q421 578 421 564Z"/><path class="yd" style="--i:1" d="M752 556Q752 552 741 544Q614 469 592 469Q587 469 580 478Q573 487 573 495Q573 503 583 509Q647 539 684 566Q722 594 727 594Q732 594 742 582Q752 570 752 556Z"/><path class="yd" style="--i:2" d="M412 758Q422 743 422 738Q422 732 408 720Q393 709 369 694Q345 679 321 666Q297 652 279 644Q261 636 256 636Q252 636 246 648Q239 659 239 664Q239 670 247 675Q321 715 382 767Q390 773 396 773Q402 773 412 758Z"/><path class="yd" style="--i:3" d="M716 754Q723 759 729 759Q735 759 746 744Q756 729 756 723Q756 711 655 652Q604 623 592 623Q587 623 580 634Q573 644 573 650Q573 657 581 662Q656 702 716 754Z"/></g>
+<g transform="translate(0 2060)"><path fill="url(#gd)" d="M472 296 471 294V292L488 197Q489 191 492 186Q494 181 494 173Q494 165 480 156Q467 147 457 147H452L187 166H186L185 165Q138 142 128 142Q117 142 117 146Q117 150 126 174Q134 197 134 219V267Q134 374 127 483Q111 729 27 909Q20 923 20 928Q20 934 21 936Q27 934 45 912Q63 891 86 845Q176 667 182 357V352H187L471 337Q481 336 490 335Q494 334 494 328Q494 321 472 296ZM641 160Q588 142 580 142Q573 142 572 143Q572 148 580 162Q587 175 590 214V229Q590 372 528 454Q516 470 516 474Q516 477 516 478Q520 478 536 468Q579 439 610 384Q640 330 640 209V204H645L738 197H743V202L740 381V384Q740 436 791 443Q813 446 848 446Q918 446 927 394Q932 367 932 304Q932 240 922 240Q915 242 908 284Q894 381 870 390Q857 396 830 396Q803 396 796 391Q788 386 788 371L793 199V198L798 178Q798 167 786 159Q773 151 760 151H752Q747 151 742 152H741L643 160ZM429 193H435L434 199L421 298H417L188 311H183V306Q184 280 184 257V209H189ZM265 540V546L269 657V662H264L220 664H210Q190 664 182 662Q173 659 168 659V660Q168 665 177 680Q186 696 192 702Q199 708 214 708L239 707L523 692Q540 690 540 683Q540 669 523 657Q506 645 501 645Q496 645 488 648Q480 651 470 652Q461 652 453 653H452L419 655H414V650L420 535V530H425L491 526Q508 524 508 518Q508 503 480 487Q471 482 466 481L423 491V485L428 395V392Q428 379 398 369Q386 365 378 365Q370 365 370 368Q370 372 375 382Q380 392 380 420L378 489V494H373L310 498H305V493L304 407Q304 400 301 396Q298 391 280 386Q262 380 254 380Q246 380 246 382Q246 388 252 399Q258 410 260 435L263 497V502H258L246 503H236Q216 503 208 500Q199 498 194 498Q194 514 212 532Q222 542 237 542H248Q253 542 265 540ZM521 932Q616 882 698 797L702 793L706 796Q800 891 896 947Q925 964 931 966Q946 965 960 950Q975 934 977 931Q976 927 965 922Q828 853 735 761L732 757L735 754Q808 665 852 549H853V548L859 539Q862 534 862 524Q862 514 848 507Q833 500 823 500H812L589 512H578Q556 512 546 509Q535 506 534 506H533V508Q533 510 535 515Q548 546 561 552Q574 557 583 557H595Q602 557 608 556H609L788 545H795L793 552Q757 652 699 724L695 719Q644 660 624 626Q604 591 596 591Q587 591 578 598Q568 606 568 612Q568 619 591 656Q614 692 668 756L671 759L668 762Q576 870 450 940Q426 954 426 964Q426 968 438 968Q449 968 521 932ZM371 534H376V539L373 652V657H368L312 660H307V655L305 543V538H310ZM472 881Q479 881 492 871Q505 861 505 852Q505 842 470 799Q434 756 409 735Q396 724 390 724Q383 724 374 734Q365 745 365 748Q365 751 374 762Q431 826 448 854Q465 881 472 881ZM139 943Q151 940 213 890Q268 836 294 794Q308 774 308 765Q308 756 297 747Q276 732 255 725Q251 725 251 735V744Q251 780 216 832Q181 885 148 922Q137 935 137 940V943Z"/><path d="M-80 1034.5L1160 1035" fill="none" stroke="url(#gg)" stroke-width="7"/></g></svg></div>
   <h1 data-i="h1">Temple of Wind and Rain</h1>
   <p class="thesis" data-i="thesis">A building played by weather. Wind through the walls, rain on glass, sun in the pitch. <b>The building only tunes and listens.</b></p>
   <p class="cue" data-i="cue">The model follows the text.</p>
-</div></section>
-<div class="wrap stage">
+</section>
   <div class="temple">
-    <div class="cvwrap"><canvas id="cv3" role="img" aria-label="The temple as an instrument in space: wind enters the active face, the chord hangs in the air as rings, rain lights the glass in the skywell, a blade of sun crosses the floor. Drag to turn."></canvas><canvas id="cv" width="900" height="900" role="img" aria-label="Plan of an eight-faced temple. Wind streams toward one face, sunlight crosses the floor from the south, rain falls in the centre."></canvas><div class="ftools" role="group" aria-label="Time and section"><span class="ft-t" id="ftTime">06:30</span><input type="range" id="ftHour" min="0" max="24" step="0.25" value="6.5" aria-label="Hour of day"><button type="button" id="ftLive" class="ft-b" aria-pressed="true">Live</button><button type="button" id="ftSec" class="ft-b" aria-pressed="false">Section</button></div><span class="fullhint" data-i="vhint">Drag to turn · scroll or pinch to zoom · Esc to close</span><button type="button" class="fullb" aria-pressed="false">Full view</button><div class="dim" role="group" aria-label="Model"><button type="button" data-d="3d" aria-pressed="true">3D</button><button type="button" data-d="plan" aria-pressed="false" data-i="vplan">Plan</button></div><div class="view" role="group" aria-label="View"><button type="button" data-v="min" aria-pressed="true" data-i="vmin">Minimal</button><button type="button" data-v="open" aria-pressed="false" data-i="vopen">Open</button></div></div>
+    <div class="cvwrap"><canvas id="cv3" role="img" aria-label="The temple as an instrument in space: wind enters the active face, the chord hangs in the air as bands of light, rain wakes the glass in the skywell, sun falls through the south slits onto the floor. Hills behind, the sea in front. Drag to turn."></canvas><canvas id="cv" width="900" height="900" role="img" aria-label="Plan of an eight-faced temple. Wind streams toward one face, sunlight crosses the floor from the south, rain falls in the centre."></canvas><div class="ftools" role="group" aria-label="Time and section"><span class="ft-t" id="ftTime">06:30</span><input type="range" id="ftHour" min="0" max="24" step="0.25" value="6.5" aria-label="Hour of day"><button type="button" id="ftLive" class="ft-b" aria-pressed="true">Live</button><button type="button" id="ftSec" class="ft-b" aria-pressed="false">Section</button></div><span class="fullhint" data-i="vhint">Drag to turn · scroll or pinch to zoom · Esc to close</span><button type="button" class="fullb" aria-pressed="false">Full view</button><div class="dim" role="group" aria-label="Model"><button type="button" data-d="3d" aria-pressed="true">3D</button><button type="button" data-d="plan" aria-pressed="false" data-i="vplan">Plan</button></div><div class="view" role="group" aria-label="View"><button type="button" data-v="min" aria-pressed="true" data-i="vmin">Minimal</button><button type="button" data-v="open" aria-pressed="false" data-i="vopen">Open</button></div></div>
     <canvas class="scoreS" id="scoreS" aria-hidden="true"></canvas>
     <div class="arcm" aria-hidden="true"><i id="arcw"></i><i id="arcr"></i></div>
     <p class="readout" id="readout"></p>
@@ -328,7 +375,7 @@ html{background:#0b1119}body{background:transparent!important}
   </div>
   <div class="story">
     <article class="pass" data-focus="origin" id="f-origin">
-      <p class="kick" data-i="p1k">i · Origin</p>
+      <p class="kick" data-i="p1k">Origin</p>
       <h2 data-i="p1t">A door in winter</h2>
       <p class="short" data-i="p1s">Where it began: a gap that sang in the wind.</p>
       <p class="body" data-i="p1b">New York. A northwest door, a narrow gap, a hard wind. The gap sang. From across the room, it was almost music.</p>
@@ -336,7 +383,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="wall" id="f-wall">
-      <p class="kick" data-i="p2k">ii · Wall</p>
+      <p class="kick" data-i="p2k">Wall</p>
       <h2 data-i="p2t">The wall as instrument</h2>
       <p class="short" data-i="p2s">A slot lets the wind speak. A chamber sets the pitch.</p>
       <p class="body" data-i="p2b">Wind brings little pressure, so the voices are large and low. Air passes through a slot and breaks on an edge; a tuned chamber behind it holds the pitch. Shutters close in a storm.</p>
@@ -354,7 +401,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="pedal" id="f-pedal">
-      <p class="kick" data-i="p3k">iii · Pedal</p>
+      <p class="kick" data-i="p3k">Pedal</p>
       <h2 data-i="p3t">One held note</h2>
       <p class="short" data-i="p3s">One low A beneath everything.</p>
       <p class="body" data-i="p3b">Every wind face shares a low A, at 55 and 110 Hz. It never moves. Everything else is colour above it.</p>
@@ -362,7 +409,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="seasons" id="f-seasons">
-      <p class="kick" data-i="p4k">iv · Faces</p>
+      <p class="kick" data-i="p4k">Faces</p>
       <h2 data-i="p4t">Eight faces</h2>
       <p class="short" data-i="p4s">Each season's wind opens a different face.</p>
       <p class="body" data-i="p4b">One face for each trigram. The old wind compass turns with the year: 震 in spring, 巽 in summer, 兌 in autumn, 乾 in winter. Over the same A, each face sounds its own chord: summer cool and open, winter warm.</p>
@@ -385,7 +432,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="rain" id="f-rain">
-      <p class="kick" data-i="p5k">v · Rain</p>
+      <p class="kick" data-i="p5k">Rain</p>
       <h2 data-i="p5t">Rain, gathered</h2>
       <p class="short" data-i="p5s">Rain gathered into drops, falling on tuned glass.</p>
       <p class="body" data-i="p5b">Rain alone on glass is noise. Gathered, then released from a height, each drop strikes tuned glass in the open skywell. Light rain touches the octave and fifth. Heavier rain reaches the ninth, third and seventh, then the eleventh and thirteenth.</p>
@@ -402,7 +449,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="light" id="f-light">
-      <p class="kick" data-i="p6k">vi · Light</p>
+      <p class="kick" data-i="p6k">Light</p>
       <h2 data-i="p6t">Light</h2>
       <p class="short" data-i="p6s">A blade of sun marks the hour and bends the pitch.</p>
       <p class="body" data-i="p6b">Sealed slits on the south face. A blade of sun moves across the wall with the hour, and at noon its reach marks the season. Its heat bends the pedal, so the sun is also heard.</p>
@@ -410,7 +457,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="silence" id="f-silence">
-      <p class="kick" data-i="p7k">vii · Stillness</p>
+      <p class="kick" data-i="p7k">Stillness</p>
       <h2 data-i="p7t">Stillness</h2>
       <p class="short" data-i="p7s">Windless days are silent.</p>
       <p class="body" data-i="p7b">On windless, dry days the building is silent. Silence belongs to the weather.</p>
@@ -418,7 +465,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="listen" id="f-listen">
-      <p class="kick" data-i="p8k">viii · Listen</p>
+      <p class="kick" data-i="p8k">Listen</p>
       <h2 data-i="p8t">Listen</h2>
       <p class="short" data-i="p8s">Four models to hear.</p>
       <p class="body" data-i="p8b">Four models. The door where it began, and one weather in three tunings.</p>
@@ -426,7 +473,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="method" id="f-method">
-      <p class="kick" data-i="p9k">ix · Method</p>
+      <p class="kick" data-i="p9k">Method</p>
       <h2 data-i="p9t">Measured, handed down, chosen, asked</h2>
       <p class="short" data-i="p9s">Every line says which it is.</p>
       <p class="body" data-i="p9b">Every line here is one of four: measured, handed down, chosen, or still being asked. Nothing is built yet, so the numbers are worked out on paper, not taken on site. The trigrams give the building its order; they prove nothing about nature.</p>
@@ -434,7 +481,7 @@ html{background:#0b1119}body{background:transparent!important}
       <button class="opn" type="button" aria-expanded="false" data-i="opn">Open</button>
     </article>
     <article class="pass" data-focus="next" id="f-next">
-      <p class="kick" data-i="p10k">x · Next</p>
+      <p class="kick" data-i="p10k">Next</p>
       <h2 data-i="p10t">In progress</h2>
       <p class="short" data-i="p10s">A test wall comes next.</p>
       <p class="body" data-i="p10b">Next: a door-sized test wall, built with the architects, then first recordings of real wind and rain, and a site. This page changes with the work.</p>
@@ -453,7 +500,7 @@ function onScr(el){if(!el||!visIO)return true;if(!el.__vis){el.__vis=1;visIO.obs
 <script>
 (function(){
 "use strict";
-var ZH={"p1k": "i · 緣起", "p1t": "冬日之門", "p1b": "紐約。西北向的門，一道窄縫，強風。門縫鳴響；從房間另一頭聽，幾近音樂。", "p2k": "ii · 牆", "p2t": "牆即樂器", "p2b": "風的壓力很小，所以聲部大而低。氣流穿過縫隙、在刃口碎開，縫後調好音的腔體穩住音高。風暴時，擋板關上。", "p3k": "iii · 持續音", "p3t": "一個持續音", "p3b": "每個風面共用一個低音 A，55 與 110 Hz。它不變。其餘音高，都是其上的色彩。", "p4k": "iv · 八面", "p4t": "八面", "p4b": "八面，各對一卦。老的風位跟著年走：春震、夏巽、秋兌、冬乾。同一個 A 之上，每一面奏出各自的和弦：夏清涼開闊，冬溫暖。", "p5k": "v · 雨", "p5t": "聚雨", "p5b": "雨直接打在玻璃上，只是雜音。先收集，再從高處落下，每一滴敲在天井中調好音的玻璃上。細雨只觸及八度與五度；雨勢漸大，便觸及九度、三度與七度，再到十一與十三度。", "p6k": "vi · 光", "p6t": "光", "p6b": "南面開有密封光縫。一道日光隨時辰移過牆面；正午時，它的深度標出節氣。日光的熱也牽動持續音的音高，太陽因此可聞。", "p7k": "vii · 靜", "p7t": "靜", "p7b": "無風無雨之日，建築無聲。靜默也屬於天氣。", "p8k": "viii · 聆聽", "p8t": "聆聽", "p8b": "四段模擬：起點的那扇門，以及同一場天氣的三種調律。", "p9k": "ix · 方法", "p9t": "量、傳、擇、問", "p9b": "這裡每一句都屬四者之一：量過的、傳下的、選定的、還在問的。房子還沒蓋，數字是紙上算的，不是現場量的。八卦幫建築排次序，不證明自然如何。", "p10k": "x · 進行中", "p10t": "進行中", "p10b": "下一步：與建築師共築一面門板大小的測試牆，錄下真實的風雨，再尋找基地。此頁隨作品更新。", "dcap": "風入。音出。", "m2s": "細看", "m2p": "風速每小時 15–40 公里，壓力約 10–74 帕。長度與容積決定音高。色彩聲部用開管，超吹至八度，強陣風因此仍在和弦之內。風漸強，聲部依次加入。", "m3s": "日光與共鳴", "m3p": "高音 A 由兩個相同的腔體發出，一個向陽，一個背陰。溫度每升 1°C，音高約升 3 音分；白天兩者產生緩慢拍音，黃昏歸於一致。聆聽環廊沿牆設有依 A 泛音列調音的弦，隨周圍一切聲響微微共鳴。", "m4a": "其餘四面", "m4ap": "離（南）：光。坤（西南）：入口。坎（北）：排水。艮（東北）：靜。春秋採鋼琴調律，偏離 A，奏得較輕；夏冬採泛音列，安於 A。配置為暫定。", "m4b": "四季的音（赫茲）", "m4c": "為何和諧", "m4cp": "粗糙感取決於兩音之間的赫茲距離，音越高，要留的距離只多一點：低音約 70 Hz，高處仍不到 200 Hz。密集音程放高或短促；低音保持寬距。守此原則，持續音之上任何音階皆可，包括微分音。唯秋面 A 與 C 相近，是刻意保留的例外，奏得輕。", "m5s": "細看", "m5p": "每片玻璃懸在不同高度。同時被搖落的雨滴，依落差先後抵達，低音先至，音程在一瞬間展開。一滴匯集的水約有十二顆雨滴的能量。排水使玻璃保持音準。", "m6s": "數據", "m6p": "5 毫米的縫投出的光，在 5 米外的牆上每小時移動約 1.3 米。北緯 35 度，縫高 3 米，正午光線夏至入室 0.6 米，冬至 4.9 米。", "l2h": "門 · 0:44", "m9a": "待解的問題", "m2": "粗糙度採用 Plomp–Levelt 模型，僅衡量聽覺的一個面向，不涉音樂意義。", "a1": "<b>靜默是共享的天氣。</b>", "ab1": "賴海山（Toby Hysan）作品。風雨殿（OMT Site 殿境）是 OMT Engine（山海 · 聲境）的建築對應；聲境是一部以十二時辰與二十四節氣為本的聲音作品。", "l3a": "A · 以 A 為基音的泛音列", "l3b": "B · 五聲音階", "l3c": "C · 鋼琴平均律 A13(♯11)", "q1": "<b>H1.</b> 經調音的風聲，是否比未調音者更悅耳？", "q2": "<b>H2.</b> 間距法則能否預測聽者對粗糙度的判斷？", "q3": "<b>H3.</b> 日照造成的緩慢拍音，聽來是平靜，還是走音？", "w_h": "原則", "a2": "<b>不作健康或療效宣稱。</b>不感測聽者。", "a3": "<b>自然演奏。</b>建築調音。", "a4": "<b>一個持續音，多種色彩。</b>", "a5": "<b>間距先於音階。</b>", "a6": "<b>開口盡可能兼顧聲與光。</b>", "x1": "測試牆", "x1s": "一個風聲部，五根玻璃條", "x2": "錄音", "x2s": "實測的風與雨", "x3": "基地與形體", "x3s": "依天氣擇地", "th1": "面", "th2": "風向", "th3": "色彩音", "th4": "A 成為", "f1": "東", "w1": "春", "r1": "D 的五度 · 鋼琴調律", "f2": "東南", "w2": "夏", "r2": "根音，清涼", "f3": "西", "w3": "秋", "r3": "F 的三度 · 鋼琴調律", "f4": "西北", "w4": "冬", "r4": "根音，溫暖", "b1": "超過八度", "b2": "大六度", "b3": "寬四度", "b4": "中立三度", "b5": "寬全音", "b5b": "全音", "d1a": "風", "d1b": "縫與刃", "d1c": "調音腔體", "d1d": "長度決定音高", "d2a": "集水面：速度", "d2b": "落差 1 至 3 米：力度", "d2c": "調音玻璃：音高", "d2d": "排水：音高不變", "s0": "春", "s1": "夏", "s2": "秋", "s3": "冬", "t1": "四季輪轉", "t2": "日照暖持續音", "t3": "雨", "band": "概念階段。尚未建造。本頁聲音皆為模擬。", "eyebrow": "一座建築的習作", "h1": "Temple of Wind and Rain", "thesis": "一座由天氣演奏的建築。風穿牆而過，雨落玻璃上，日光在音高裡。<b>建築只調音，只聆聽。</b>", "cue": "模型隨文字轉動。", "hint": "建議使用耳機。瀏覽器草圖，非錄音。", "play": "播放聲音草圖", "stop": "停止", "p1s": "緣起：一道在風中歌唱的門縫。", "p2s": "縫讓風發聲，腔定下音高。", "p3s": "一個低音 A，貫穿一切。", "p4s": "每季的風，打開不同的一面。", "p5s": "雨聚成滴，落在調音的玻璃上。", "p6s": "一道日光，標出時辰，牽動音高。", "p7s": "無風之日，無聲。", "p8s": "四段可聽的模擬。", "p9s": "每一句，都說是哪一種。", "p10s": "下一步：測試牆。", "vmin": "簡", "vopen": "全", "vplan": "平面", "vclose": "關閉", "vback": "山海", "vhint": "拖曳旋轉 · 滾動或雙指縮放 · Esc 關閉", "opn": "展開", "cls": "收起", "scap": "即時。每條線是一根正在發聲的弦，每一點是落在玻璃上的雨。圖中，時間向左流去。", "sw0": "持續音", "sw1": "春", "sw2": "夏", "sw3": "秋", "sw4": "冬", "sw5": "雨"};
+var ZH={"p1k": "緣起", "p1t": "冬日之門", "p1b": "紐約。西北向的門，一道窄縫，強風。門縫鳴響；從房間另一頭聽，幾近音樂。", "p2k": "牆", "p2t": "牆即樂器", "p2b": "風的壓力很小，所以聲部大而低。氣流穿過縫隙、在刃口碎開，縫後調好音的腔體穩住音高。風暴時，擋板關上。", "p3k": "持續音", "p3t": "一個持續音", "p3b": "每個風面共用一個低音 A，55 與 110 Hz。它不變。其餘音高，都是其上的色彩。", "p4k": "八面", "p4t": "八面", "p4b": "八面，各對一卦。老的風位跟著年走：春震、夏巽、秋兌、冬乾。同一個 A 之上，每一面奏出各自的和弦：夏清涼開闊，冬溫暖。", "p5k": "雨", "p5t": "聚雨", "p5b": "雨直接打在玻璃上，只是雜音。先收集，再從高處落下，每一滴敲在天井中調好音的玻璃上。細雨只觸及八度與五度；雨勢漸大，便觸及九度、三度與七度，再到十一與十三度。", "p6k": "光", "p6t": "光", "p6b": "南面開有密封光縫。一道日光隨時辰移過牆面；正午時，它的深度標出節氣。日光的熱也牽動持續音的音高，太陽因此可聞。", "p7k": "靜", "p7t": "靜", "p7b": "無風無雨之日，建築無聲。靜默也屬於天氣。", "p8k": "聆聽", "p8t": "聆聽", "p8b": "四段模擬：起點的那扇門，以及同一場天氣的三種調律。", "p9k": "方法", "p9t": "量、傳、擇、問", "p9b": "這裡每一句都屬四者之一：量過的、傳下的、選定的、還在問的。房子還沒蓋，數字是紙上算的，不是現場量的。八卦幫建築排次序，不證明自然如何。", "p10k": "進行中", "p10t": "進行中", "p10b": "下一步：與建築師共築一面門板大小的測試牆，錄下真實的風雨，再尋找基地。此頁隨作品更新。", "dcap": "風入。音出。", "m2s": "細看", "m2p": "風速每小時 15–40 公里，壓力約 10–74 帕。長度與容積決定音高。色彩聲部用開管，超吹至八度，強陣風因此仍在和弦之內。風漸強，聲部依次加入。", "m3s": "日光與共鳴", "m3p": "高音 A 由兩個相同的腔體發出，一個向陽，一個背陰。溫度每升 1°C，音高約升 3 音分；白天兩者產生緩慢拍音，黃昏歸於一致。聆聽環廊沿牆設有依 A 泛音列調音的弦，隨周圍一切聲響微微共鳴。", "m4a": "其餘四面", "m4ap": "離（南）：光。坤（西南）：入口。坎（北）：排水。艮（東北）：靜。春秋採鋼琴調律，偏離 A，奏得較輕；夏冬採泛音列，安於 A。配置為暫定。", "m4b": "四季的音（赫茲）", "m4c": "為何和諧", "m4cp": "粗糙感取決於兩音之間的赫茲距離，音越高，要留的距離只多一點：低音約 70 Hz，高處仍不到 200 Hz。密集音程放高或短促；低音保持寬距。守此原則，持續音之上任何音階皆可，包括微分音。唯秋面 A 與 C 相近，是刻意保留的例外，奏得輕。", "m5s": "細看", "m5p": "每片玻璃懸在不同高度。同時被搖落的雨滴，依落差先後抵達，低音先至，音程在一瞬間展開。一滴匯集的水約有十二顆雨滴的能量。排水使玻璃保持音準。", "m6s": "數據", "m6p": "5 毫米的縫投出的光，在 5 米外的牆上每小時移動約 1.3 米。北緯 35 度，縫高 3 米，正午光線夏至入室 0.6 米，冬至 4.9 米。", "l2h": "門 · 0:44", "m9a": "待解的問題", "m2": "粗糙度採用 Plomp–Levelt 模型，僅衡量聽覺的一個面向，不涉音樂意義。", "a1": "<b>靜默是共享的天氣。</b>", "ab1": "賴海山（Toby Hysan）作品。風雨殿（OMT Site 殿境）是 OMT Engine（山海 · 聲境）的建築對應；聲境是一部以十二時辰與二十四節氣為本的聲音作品。", "l3a": "A · 以 A 為基音的泛音列", "l3b": "B · 五聲音階", "l3c": "C · 鋼琴平均律 A13(♯11)", "q1": "<b>H1.</b> 經調音的風聲，是否比未調音者更悅耳？", "q2": "<b>H2.</b> 間距法則能否預測聽者對粗糙度的判斷？", "q3": "<b>H3.</b> 日照造成的緩慢拍音，聽來是平靜，還是走音？", "w_h": "原則", "a2": "<b>不作健康或療效宣稱。</b>不感測聽者。", "a3": "<b>自然演奏。</b>建築調音。", "a4": "<b>一個持續音，多種色彩。</b>", "a5": "<b>間距先於音階。</b>", "a6": "<b>開口盡可能兼顧聲與光。</b>", "x1": "測試牆", "x1s": "一個風聲部，五根玻璃條", "x2": "錄音", "x2s": "實測的風與雨", "x3": "基地與形體", "x3s": "依天氣擇地", "th1": "面", "th2": "風向", "th3": "色彩音", "th4": "A 成為", "f1": "東", "w1": "春", "r1": "D 的五度 · 鋼琴調律", "f2": "東南", "w2": "夏", "r2": "根音，清涼", "f3": "西", "w3": "秋", "r3": "F 的三度 · 鋼琴調律", "f4": "西北", "w4": "冬", "r4": "根音，溫暖", "b1": "超過八度", "b2": "大六度", "b3": "寬四度", "b4": "中立三度", "b5": "寬全音", "b5b": "全音", "d1a": "風", "d1b": "縫與刃", "d1c": "調音腔體", "d1d": "長度決定音高", "d2a": "集水面：速度", "d2b": "落差 1 至 3 米：力度", "d2c": "調音玻璃：音高", "d2d": "排水：音高不變", "s0": "春", "s1": "夏", "s2": "秋", "s3": "冬", "t1": "四季輪轉", "t2": "日照暖持續音", "t3": "雨", "band": "概念階段。尚未建造。本頁聲音皆為模擬。", "eyebrow": "一座建築的習作", "h1": "Temple of Wind and Rain", "thesis": "一座由天氣演奏的建築。風穿牆而過，雨落玻璃上，日光在音高裡。<b>建築只調音，只聆聽。</b>", "cue": "模型隨文字轉動。", "hint": "建議使用耳機。瀏覽器草圖，非錄音。", "play": "播放聲音草圖", "stop": "停止", "p1s": "緣起：一道在風中歌唱的門縫。", "p2s": "縫讓風發聲，腔定下音高。", "p3s": "一個低音 A，貫穿一切。", "p4s": "每季的風，打開不同的一面。", "p5s": "雨聚成滴，落在調音的玻璃上。", "p6s": "一道日光，標出時辰，牽動音高。", "p7s": "無風之日，無聲。", "p8s": "四段可聽的模擬。", "p9s": "每一句，都說是哪一種。", "p10s": "下一步：測試牆。", "vmin": "簡", "vopen": "全", "vplan": "平面", "vclose": "關閉", "vback": "山海", "vhint": "拖曳旋轉 · 滾動或雙指縮放 · Esc 關閉", "opn": "展開", "cls": "收起", "scap": "即時。每條線是一根正在發聲的弦，每一點是落在玻璃上的雨。圖中，時間向左流去。", "sw0": "持續音", "sw1": "春", "sw2": "夏", "sw3": "秋", "sw4": "冬", "sw5": "雨"};
 var EN={},lang="en",els=document.querySelectorAll("[data-i]");
 els.forEach(function(e){EN[e.dataset.i]=e.innerHTML;});
 EN.stop="Stop";EN.cls="Close";EN.play="Play the sketch";
@@ -986,13 +1033,13 @@ window.OMT={lat:35,playing:function(){return !!audio;},VM:VM,S:S,SCOL:SCOL,cur:f
   var t=document.querySelector('.temple'),w=t&&t.querySelector('.cvwrap'),de=document.documentElement;
   if(!t||!w)return;
   function fit(){
-    if(window.innerWidth<=900){de.style.removeProperty('--tw');t.classList.remove('narrow');return;}
+    if(window.innerWidth<=900){de.style.removeProperty('--th');t.classList.remove('narrow');return;}
     for(var i=0;i<5;i++){
-      var rest=t.offsetHeight-w.offsetHeight,extra=w.offsetHeight-w.offsetWidth;
-      var avail=window.innerHeight-62-26-rest-extra;
-      var tw=Math.max(340,Math.floor(avail));
-      de.style.setProperty('--tw',tw+'px');
-      t.classList.toggle('narrow',Math.min(tw,t.parentNode.clientWidth)<540);
+      if(document.body.classList.contains('full'))return;
+      var rest=t.offsetHeight-w.offsetHeight;
+      var avail=window.innerHeight-62-26-rest;
+      de.style.setProperty('--th',Math.max(320,Math.floor(avail))+'px');
+      t.classList.toggle('narrow',t.offsetWidth<540);
     }
   }
   window.addEventListener('resize',fit);
@@ -1018,7 +1065,7 @@ window.addEventListener('scroll',on,{passive:true});window.addEventListener('res
 /* load the 3D model only where it can run: motion allowed and WebGL present */
 var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,gl=false;
 try{var c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){}
-if(!rm&&gl){var go=function(){import('./temple3d.js?v=blue1');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300);}
+if(!rm&&gl){var go=function(){import('./temple3d.js?v=ink2');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300);}
 </script>
 <script>
 (function(){
