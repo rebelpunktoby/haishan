@@ -292,21 +292,41 @@ html{background:#0b1119}body{background:transparent!important}
 @media(max-width:900px){.temple{background:color-mix(in srgb,var(--sea) 44%,#0b1119)!important}}
 @media(prefers-reduced-motion:reduce){:root{transition:none}}
 </style>
+<style>
+/* first screen: the model on the left, the title beside it; on a phone the title comes first */
+@media (min-width:901px){
+ .stage{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:60px;row-gap:0;padding-top:20px}
+ .temple{grid-column:1;grid-row:1/3;width:100%}
+ body:not(.full) .cvwrap{height:min(var(--th,60vh),100vw);display:flex;justify-content:center;transition:none}
+ body:not(.full) canvas#cv{width:auto;height:100%}
+ body.reading:not(.full) .cvwrap{width:100%;height:calc(var(--th,60vh)*.9)}
+ .stage>.hero{grid-column:2;grid-row:1;padding:0 0 0 30px;min-height:min(74vh,660px);display:flex;flex-direction:column;justify-content:center}
+ .story{grid-column:2;grid-row:2}
+ .stage>.hero .han{font-size:clamp(60px,7.4vw,112px);margin:16px 0 10px}
+}
+@media (max-width:900px){.stage>.hero{padding:26px 0 8px}.stage{padding-top:0}}
+.cvwrap{padding:0;overflow:hidden;background:#131920;border-color:rgba(232,229,220,.14)}
+#cv3{left:0;top:0;width:100%;height:100%;border-radius:0}
+.dim,.view,.fullb,.ftools{background:rgba(10,15,21,.62)}
+.fullhint{opacity:1;color:rgba(235,231,221,.82);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* the page grain sits under the model, not over it */
+body::after{z-index:5!important}.temple{z-index:6}
+</style>
 </head>
 <body class="min">
 <div class="band"><div class="wrap" data-i="band">Concept stage. Nothing is built. All sound on this page is modelled.</div></div>
 <header><div class="wrap"><a class="back" href="/#omt" aria-label="Back to OMT">←<span data-i="vback">OMT</span></a><a class="brand" href="#top">風雨殿 <span>OMT Site</span></a><button class="totop" id="totop" type="button" aria-label="Back to top">↑</button><button class="lang" id="lang" type="button" aria-label="Switch language">中</button></div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
+<div class="wrap stage">
+<section class="hero">
   <p class="eyebrow" data-i="eyebrow">A study for a building</p>
   <div class="han" aria-hidden="true">風雨殿</div>
   <h1 data-i="h1">Temple of Wind and Rain</h1>
   <p class="thesis" data-i="thesis">A building played by weather. Wind through the walls, rain on glass, sun in the pitch. <b>The building only tunes and listens.</b></p>
   <p class="cue" data-i="cue">The model follows the text.</p>
-</div></section>
-<div class="wrap stage">
+</section>
   <div class="temple">
-    <div class="cvwrap"><canvas id="cv3" role="img" aria-label="The temple as an instrument in space: wind enters the active face, the chord hangs in the air as rings, rain lights the glass in the skywell, a blade of sun crosses the floor. Drag to turn."></canvas><canvas id="cv" width="900" height="900" role="img" aria-label="Plan of an eight-faced temple. Wind streams toward one face, sunlight crosses the floor from the south, rain falls in the centre."></canvas><div class="ftools" role="group" aria-label="Time and section"><span class="ft-t" id="ftTime">06:30</span><input type="range" id="ftHour" min="0" max="24" step="0.25" value="6.5" aria-label="Hour of day"><button type="button" id="ftLive" class="ft-b" aria-pressed="true">Live</button><button type="button" id="ftSec" class="ft-b" aria-pressed="false">Section</button></div><span class="fullhint" data-i="vhint">Drag to turn · scroll or pinch to zoom · Esc to close</span><button type="button" class="fullb" aria-pressed="false">Full view</button><div class="dim" role="group" aria-label="Model"><button type="button" data-d="3d" aria-pressed="true">3D</button><button type="button" data-d="plan" aria-pressed="false" data-i="vplan">Plan</button></div><div class="view" role="group" aria-label="View"><button type="button" data-v="min" aria-pressed="true" data-i="vmin">Minimal</button><button type="button" data-v="open" aria-pressed="false" data-i="vopen">Open</button></div></div>
+    <div class="cvwrap"><canvas id="cv3" role="img" aria-label="The temple as an instrument in space: wind enters the active face, the chord hangs in the air as bands of light, rain wakes the glass in the skywell, sun falls through the south slits onto the floor. Hills behind, the sea in front. Drag to turn."></canvas><canvas id="cv" width="900" height="900" role="img" aria-label="Plan of an eight-faced temple. Wind streams toward one face, sunlight crosses the floor from the south, rain falls in the centre."></canvas><div class="ftools" role="group" aria-label="Time and section"><span class="ft-t" id="ftTime">06:30</span><input type="range" id="ftHour" min="0" max="24" step="0.25" value="6.5" aria-label="Hour of day"><button type="button" id="ftLive" class="ft-b" aria-pressed="true">Live</button><button type="button" id="ftSec" class="ft-b" aria-pressed="false">Section</button></div><span class="fullhint" data-i="vhint">Drag to turn · scroll or pinch to zoom · Esc to close</span><button type="button" class="fullb" aria-pressed="false">Full view</button><div class="dim" role="group" aria-label="Model"><button type="button" data-d="3d" aria-pressed="true">3D</button><button type="button" data-d="plan" aria-pressed="false" data-i="vplan">Plan</button></div><div class="view" role="group" aria-label="View"><button type="button" data-v="min" aria-pressed="true" data-i="vmin">Minimal</button><button type="button" data-v="open" aria-pressed="false" data-i="vopen">Open</button></div></div>
     <canvas class="scoreS" id="scoreS" aria-hidden="true"></canvas>
     <div class="arcm" aria-hidden="true"><i id="arcw"></i><i id="arcr"></i></div>
     <p class="readout" id="readout"></p>
@@ -986,13 +1006,13 @@ window.OMT={lat:35,playing:function(){return !!audio;},VM:VM,S:S,SCOL:SCOL,cur:f
   var t=document.querySelector('.temple'),w=t&&t.querySelector('.cvwrap'),de=document.documentElement;
   if(!t||!w)return;
   function fit(){
-    if(window.innerWidth<=900){de.style.removeProperty('--tw');t.classList.remove('narrow');return;}
+    if(window.innerWidth<=900){de.style.removeProperty('--th');t.classList.remove('narrow');return;}
     for(var i=0;i<5;i++){
-      var rest=t.offsetHeight-w.offsetHeight,extra=w.offsetHeight-w.offsetWidth;
-      var avail=window.innerHeight-62-26-rest-extra;
-      var tw=Math.max(340,Math.floor(avail));
-      de.style.setProperty('--tw',tw+'px');
-      t.classList.toggle('narrow',Math.min(tw,t.parentNode.clientWidth)<540);
+      if(document.body.classList.contains('full'))return;
+      var rest=t.offsetHeight-w.offsetHeight;
+      var avail=window.innerHeight-62-26-rest;
+      de.style.setProperty('--th',Math.max(320,Math.floor(avail))+'px');
+      t.classList.toggle('narrow',t.offsetWidth<540);
     }
   }
   window.addEventListener('resize',fit);
@@ -1018,7 +1038,7 @@ window.addEventListener('scroll',on,{passive:true});window.addEventListener('res
 /* load the 3D model only where it can run: motion allowed and WebGL present */
 var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,gl=false;
 try{var c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){}
-if(!rm&&gl){var go=function(){import('./temple3d.js?v=blue1');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300);}
+if(!rm&&gl){var go=function(){import('./temple3d.js?v=land4');};if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1200});else setTimeout(go,300);}
 </script>
 <script>
 (function(){
