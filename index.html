@@ -1308,6 +1308,13 @@ section.block#omt .seclabel .tx{font-size:1.9rem;}
 /* 22 · phones: the tracklist opens under Hoboken's own row, not after the last cover */
 @media(max-width:759px){#work .wt-tracks{order:1;}#work .v-zekiizo{order:2;}}
 #work{overflow-anchor:none;}
+/* 23 · On Stage: one open line for what is coming */
+#stage .perf .p.up .v{color:var(--mist);font-family:var(--serif);font-style:italic;font-size:1rem;}
+body.lang-zh #stage .perf .p.up .v{font-style:normal;}
+#stage .perf .p.up .y{align-self:center;}
+#stage .perf .p.up .y i{display:block;width:7px;height:7px;margin-left:2px;border-radius:50%;background:var(--sun,#E8D47A);animation:upDot 3.6s ease-in-out infinite;}
+@keyframes upDot{0%,100%{opacity:.35;box-shadow:0 0 0 0 rgba(232,212,122,0)}50%{opacity:1;box-shadow:0 0 0 5px rgba(232,212,122,.16)}}
+@media(prefers-reduced-motion:reduce){#stage .perf .p.up .y i{animation:none;}}
 </style>
 </head>
 <body>
@@ -1595,9 +1602,9 @@ section.block#omt .seclabel .tx{font-size:1.9rem;}
   <section class="block" id="stage">
     <div class="wrap">
       <div class="seclabel" data-reveal><span class="tag" data-i18n="lbl_stage">On Stage</span><span class="tx" aria-hidden="true">演出</span><span class="rule"></span><span class="idx" data-i18n="idx_stage"></span></div>
-      <!-- Upcoming: while nothing is announced, the quiet line shows. To announce, replace the <p class="up-v"> with
-           <p class="up-v">12.2026 · Venue, City<small>with …</small></p> (one per show). -->
+      <!-- Upcoming: to announce a show, drop class "up" from the first row, then put the date in .y and "Venue, City" in .v (and remove its data-i18n). -->
       <div class="perf">
+        <div class="p up" data-reveal><span class="v" data-i18n="perf_next">Next show, to be announced</span><span class="y"><i aria-hidden="true"></i></span></div>
         <div class="p" data-reveal><span class="v" data-i18n="perf12">The Green Room, Hoboken<small>Contemporary Jazz Trio</small></span><span class="y">04.2026</span></div>
         <div class="p" data-reveal><span class="v" data-i18n="perf11">The Green Room, Hoboken<small>with Eric Leo</small></span><span class="y">11.2025</span></div>
         <div class="p" data-reveal><span class="v" data-i18n="perf7">Carnegie Hall<small>Guest Artist · Fang Tao Jiang, Soprano</small></span><span class="y">10.2025</span></div>
@@ -1776,6 +1783,7 @@ section.block#omt .seclabel .tx{font-size:1.9rem;}
       idx_stage:{en:'',zh:''},
       perf_more:{en:"Earlier",zh:"往昔"},
       perf_less:{en:"Close",zh:"收起"},
+      perf_next:{en:"Next show, to be announced",zh:"下一場，敬請期待"},
       perf1:{en:"Carnegie Hall<small>Elite International Competition</small>",zh:"Carnegie Hall<small>Elite International Competition</small>"},
       perf2:{en:"Merkin Hall<small>Elite International Competition</small>",zh:"Merkin Hall<small>Elite International Competition</small>"},
       perf3:{en:"NYPL for the Performing Arts<small>Lincoln Center · Shelf Life</small>",zh:"NYPL for the Performing Arts<small>Lincoln Center · Shelf Life</small>"},
