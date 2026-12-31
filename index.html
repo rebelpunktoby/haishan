@@ -1305,6 +1305,9 @@ section.block#contact .contact-head{font-size:clamp(1.9rem,1.3rem + 2vw,3rem);li
 section.block#omt .seclabel .tx{font-size:1.9rem;}
 @media(min-width:980px){section.block#omt .seclabel .tx{position:static;font-size:clamp(2.4rem,3.2vw,3.2rem);letter-spacing:.08em;line-height:1.2;}section.block#omt.lit .seclabel .tx{opacity:.7;}}
 @media(max-width:979px){section.block#omt.lit .seclabel .tx{opacity:.7;}}
+/* 22 · phones: the tracklist opens under Hoboken's own row, not after the last cover */
+@media(max-width:759px){#work .wt-tracks{order:1;}#work .v-zekiizo{order:2;}}
+#work{overflow-anchor:none;}
 </style>
 </head>
 <body>
