@@ -7,7 +7,7 @@ import {
   LineBasicMaterial, LineSegments, MeshBasicMaterial, MeshStandardMaterial, ShaderMaterial, Mesh, InstancedMesh,
   CylinderGeometry, Plane, BoxGeometry, RingGeometry, CircleGeometry, SphereGeometry, LatheGeometry, IcosahedronGeometry, AdditiveBlending,
   DoubleSide, BackSide, Sprite, SpriteMaterial, CanvasTexture, Vector2, Vector3, MathUtils, SRGBColorSpace, ACESFilmicToneMapping,
-  DirectionalLight, HemisphereLight, PointLight, PCFShadowMap
+  WebGLRenderTarget, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, DepthTexture, OrthographicCamera, PlaneGeometry, DirectionalLight, HemisphereLight, PointLight, PCFShadowMap
 } from 'three';
 
 const O = window.OMT;
@@ -30,6 +30,38 @@ function start() {
   const scene = new Scene();
   scene.fog = new Fog('#131920', 60, 230);
   const camera = new PerspectiveCamera(32, 1, .5, 420);
+
+  /* the picture is finished like an ink wash: small patches of tone settle together, far things soften into the air,
+     light spreads a little, and the colour stays inside the page's own range */
+  const rt = new WebGLRenderTarget(8, 8, { type: HalfFloatType, samples: 4, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter });
+  rt.depthTexture = new DepthTexture(8, 8);
+  const inkM = new ShaderMaterial({ depthTest: false, depthWrite: false, fog: false, uniforms: { t: { value: rt.texture }, dp: { value: rt.depthTexture }, px: { value: new Vector2(1, 1) }, foc: { value: 52 }, k: { value: 1 }, nt: { value: 0 } },
+    vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader: `varying vec2 u;uniform sampler2D t,dp;uniform vec2 px;uniform float foc,k,nt;
+      float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      vec3 c1(vec3 c){c=min(c,vec3(12.));return c/(1.+c);} vec3 c2(vec3 c){return c/max(1.-c,vec3(.02));}
+      void main(){
+        float z=texture2D(dp,u).r,d=.5*420./(420.-z*419.5);
+        float far=smoothstep(foc+8.,foc+95.,d),near=smoothstep(foc-14.,foc-34.,d);
+        /* four overlapping patches; keep the calmest */
+        float R=${mobile ? '2' : '3'}.;vec2 st=px*k*(1.+.9*far+.6*near);vec3 best=vec3(0.),sum=vec3(0.);float bv=1e9,ws=0.;
+        for(int q=0;q<4;q++){vec2 o=vec2(q==0||q==2?-1.:0.,q<2?-1.:0.);vec3 m=vec3(0.),s=vec3(0.);float c=0.;
+          for(float y=0.;y<=${mobile ? '2' : '3'}.;y++)for(float x=0.;x<=${mobile ? '2' : '3'}.;x++){vec3 a=c1(texture2D(t,u+(vec2(x,y)+o*R)*st).rgb);m+=a;s+=a*a;c++;}
+          m/=c;s=abs(s/c-m*m);float v=s.r+s.g+s.b,w=1./(1e-4+v*v*9e3+v*3.);sum+=m*w;ws+=w;}
+        vec3 c=sum/ws,src=c1(texture2D(t,u).rgb);c=mix(c,src,.22);
+        vec3 b2=c1(textureLod(t,u,2.5).rgb),b4=c1(textureLod(t,u,4.6).rgb),b5=c1(textureLod(t,u,5.6).rgb);
+        c=mix(c,b2,.5*far+.25*near);c+=max(b4*.6+b5*.5-c*.55,0.)*.26;
+        /* wash: tone down the colour, tint the darks blue and the lights like paper */
+        float l=dot(c,vec3(.3,.55,.15));c=mix(vec3(l),c,.84);c=mix(c*vec3(.86,1.,1.13)+vec3(.0025,.007,.012),c*vec3(1.03,1.,.95),smoothstep(.02,.45,l));
+        /* fibre and pooled pigment */
+        vec2 p=u/px/k;float g=n2(p*vec2(.012,.016))*.6+n2(p*.05)*.25+n2(p*vec2(.5,.09))*.15;c*=.9+.2*g;
+        vec2 e=u*2.-1.;float vg=smoothstep(.55,1.5,length(e*vec2(.95,1.)));c=mix(c,vec3(.0052,.0115,.019)+c*.18,vg*.75);
+        gl_FragColor=vec4(c2(c),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+  const inkS = new Scene(), inkC = new OrthographicCamera(-1, 1, 1, -1, 0, 1); { const q = new Mesh(new PlaneGeometry(2, 2), inkM); q.frustumCulled = false; inkS.add(q); }
 
   const add = o => { scene.add(o); return o; };
   const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
@@ -81,7 +113,7 @@ function start() {
     m.onBeforeCompile = s => {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW;${NOISE}`).replace('#include <color_fragment>', `#include <color_fragment>
-        float gr=fbm(vW.xz*.9)*.6+vn(vW.xz*5.)*.4;diffuseColor.rgb*=.62+.6*gr;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.115,.12),smoothstep(-2.,-5.5,vW.y)*.8);`)
+        float gr=fbm(vW.xz*.9)*.6+vn(vW.xz*5.)*.4;diffuseColor.rgb*=.8+.3*gr;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.115,.12),smoothstep(-2.,-5.5,vW.y)*.8);`)
         .replace('#include <opaque_fragment>', `float cy=vW.y/.6,fw=fwidth(cy);float ln=(1.-smoothstep(0.,1.4,abs(fract(cy-.5)-.5)/max(fw,1e-4)))*smoothstep(.5,.12,fw);
         outgoingLight+=vec3(.42,.6,.7)*ln*.13;\n#include <opaque_fragment>`); };
     add(shade(new Mesh(g, m), false, true)); }
@@ -95,7 +127,7 @@ function start() {
       ${basin ? `for(int i=0;i<10;i++){float a=now-rp[i].z;if(a<0.||a>2.6)continue;vec2 q=w.xz-rp[i].xy;float l=length(q)+1e-3,f=l-a*1.25;g+=q/l*cos(f*11.)*exp(-f*f*9.)*(1.-a/2.6)*.42;}`
         : `vec2 p=w.xz;float e=.35;vec2 o1=vec2(time*.35,time*.2),o2=vec2(-time*.22,time*.3);
            float a=vn(p*.55+o1)+.5*vn(p*1.5+o2),bx=vn((p+vec2(e,0.))*.55+o1)+.5*vn((p+vec2(e,0.))*1.5+o2),bz=vn((p+vec2(0.,e))*.55+o1)+.5*vn((p+vec2(0.,e))*1.5+o2);
-           g=vec2(bx-a,bz-a)/e*.32*smoothstep(260.,40.,dist)*.7;`}
+           g=vec2(bx-a,bz-a)/e*.32*smoothstep(220.,40.,dist)*.42;`}
       vec3 n=normalize(vec3(-g.x,1.,-g.y));vec3 r=reflect(-v,n);float fr=.03+.97*pow(1.-max(dot(n,v),0.),5.);
       vec3 sky=mix(hor,zen,pow(smoothstep(-.02,.27,max(r.y,0.)),.6));float s=max(dot(r,sunDir),0.);
       sky+=sunCol*sunOn*(pow(s,10.)*.25+pow(s,${basin ? '220.' : '420.'})*${basin ? '6.' : '9.'});
@@ -110,7 +142,7 @@ function start() {
   /* boulders and the path up from the southwest */
   const D = new Object3D();
   const inst = (geo, mat, list, parent = scene) => { const m = new InstancedMesh(geo, mat, list.length); list.forEach((q, i) => { D.position.set(q[0], q[1], q[2]); D.scale.set(q[3], q[4], q[5]); D.rotation.set(q[6] || 0, q[7] || 0, q[8] || 0, 'YXZ'); D.updateMatrix(); m.setMatrixAt(i, D.matrix); }); parent.add(shade(m)); return m; };
-  const stone = std('#8b8a86', .9), floorM = std('#6d7073', .8), timber = std('#8a6d51', .75), bronze = std('#7c6440', .42, { metalness: .55 });
+  const stone = std('#8b8a86', .9), floorM = std('#6d7073', .8), timber = std('#84705c', .85), bronze = std('#7c6440', .42, { metalness: .55 });
   { const L = []; for (let i = 0; i < 26; i++) { const a = h2(i, 3) * 6.28, r = 17 + h2(i, 9) * 26; if (Math.abs(Math.atan2(Math.sin(a - az(5)), Math.cos(a - az(5)))) < .3) continue; const x = r * Math.sin(a), z = -r * Math.cos(a), s = .4 + 1.5 * h2(i, 5) ** 2; L.push([x, landY(x, z) + s * .12, z, s * 1.3, s * .7, s, h2(i, 1), h2(i, 2) * 6, 0]); }
     inst(new IcosahedronGeometry(1, 1), std('#5d6260', 1, { flatShading: true }), L);
     const W = []; for (let i = 0; i < 15; i++) { const r = 12.4 + i * 1.75, a = az(5) + Math.sin(i * .35) * .05, q = P(a, r, 0); W.push([q.x, landY(q.x, q.z) + .1, q.z, 2.5 - h2(i, 4) * .5, .22, 1.25, 0, -a, 0]); }
@@ -211,14 +243,14 @@ function start() {
   /* light: sun with shadows, a cool sky, the room's own glow */
   const hemi = add(new HemisphereLight('#8fb0c4', '#2a2824', .6)), sun = add(new DirectionalLight('#fff', 2)); add(sun.target);
   const moon = add(new DirectionalLight('#7f9fc4', .25)); moon.position.set(-30, 40, -20);
-  sun.castShadow = true; sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048); { const c = sun.shadow.camera; c.left = c.bottom = -19; c.right = c.top = 19; c.near = 5; c.far = 110; } sun.shadow.bias = -.0006; sun.shadow.normalBias = .04;
+  sun.castShadow = true; sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048); { const c = sun.shadow.camera; c.left = c.bottom = -19; c.right = c.top = 19; c.near = 5; c.far = 110; } sun.shadow.radius = 5; sun.shadow.intensity = .8; sun.shadow.bias = -.0006; sun.shadow.normalBias = .04;
   const inA = add(new PointLight(TEAL, 0, 26, 1.3)), inB = add(new PointLight(WARM, 0, 24, 1.3)); inA.position.set(0, 3.2, 0); inB.position.set(0, 8.4, 0);
 
   /* trigram labels */
   const TRI = ['坎', '艮', '震', '巽', '離', '坤', '兌', '乾'];
   const draw = (x, t) => { x.clearRect(0, 0, 128, 128); x.font = "500 78px 'Noto Serif TC', serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#e8e5dc'; x.fillText(t, 64, 70); };
-  const labels = TRI.map((t, k) => { const c = document.createElement('canvas'); c.width = c.height = 128; draw(c.getContext('2d'), t); const tex = new CanvasTexture(c); tex.colorSpace = SRGBColorSpace;
-    const s = new Sprite(new SpriteMaterial({ map: tex, transparent: true, opacity: .5, depthWrite: false, fog: false, toneMapped: false })); s.position.copy(P(az(k), R + 3.6, .7)); s.scale.setScalar(mobile ? 2.1 : 1.6); add(s); return { s, k, c, tex }; });
+  const labelS = new Scene(), labels = TRI.map((t, k) => { const c = document.createElement('canvas'); c.width = c.height = 128; draw(c.getContext('2d'), t); const tex = new CanvasTexture(c); tex.colorSpace = SRGBColorSpace;
+    const s = new Sprite(new SpriteMaterial({ map: tex, transparent: true, opacity: .5, depthWrite: false, fog: false, toneMapped: false })); s.position.copy(P(az(k), R + 3.6, .7)); s.scale.setScalar(mobile ? 2.1 : 1.6); labelS.add(s); return { s, k, c, tex }; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => labels.forEach(L => { draw(L.c.getContext('2d'), TRI[L.k]); L.tex.needsUpdate = true; }));
 
   /* camera: slow orbit; drag to turn; each passage leans the view toward its part */
@@ -240,7 +272,7 @@ function start() {
 
   function size() {
     const r = host.getBoundingClientRect(); if (!r.width) return;
-    renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    renderer.setSize(r.width, r.height, false); { const w = Math.max(2, Math.round(r.width * pr)), h = Math.max(2, Math.round(r.height * pr)); rt.setSize(w, h); inkM.uniforms.px.value.set(1 / w, 1 / h); inkM.uniforms.k.value = Math.max(.7, pr * .85); } camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(host); size();
 
@@ -279,7 +311,7 @@ function start() {
   let t0 = performance.now() / 1000, prev = t0, slowN = 0, slowT = 0;
   const seen = new WeakSet(), sDir = new Vector3(), lastS = new Vector3(), camDir = new Vector3(), tmp = new Vector3(), rgb = (h) => new Color(h);
   const K = { nz: rgb('#070d18'), nh: rgb('#16243a'), dz: rgb('#2c4d68'), dh: rgb('#86a3b2'), uz: rgb('#2a3d5c'), uh: rgb('#b98463'), gz: rgb('#33434f'), gh: rgb('#5c6f79') };
-  const sunHi = rgb('#fff0d8'), sunLo = rgb('#ffab70'), warmL = new Color();
+  const sunHi = rgb('#fff0d8'), sunLo = rgb('#f7b88c'), warmL = new Color();
 
   function frame() {
     requestAnimationFrame(frame);
@@ -324,7 +356,7 @@ function start() {
     U.zen.value.copy(K.nz).lerp(K.dz, day).lerp(K.uz, dusk * .7).lerp(K.gz, day * rlev * .6); U.hor.value.copy(K.nh).lerp(K.dh, day).lerp(K.uh, dusk * .55 * (sunOn ? 1 : .4)).lerp(K.gh, day * rlev * .6);
     U.sunCol.value.copy(sunLo).lerp(sunHi, ss(se, .05, .5)).multiplyScalar(ss(se, -.12, .06));
     const wa0 = az(S.face); U.drift.value.x += Math.sin(wa0) * (.004 + .02 * gw) * dt; U.drift.value.y -= Math.cos(wa0) * (.004 + .02 * gw) * dt;
-    scene.fog.color.copy(U.hor.value).lerp(U.zen.value, .12); scene.fog.near = 62 - 26 * rlev; scene.fog.far = 235 - 80 * rlev;
+    scene.fog.color.copy(U.hor.value).lerp(U.zen.value, .12); scene.fog.near = 44 - 14 * rlev; scene.fog.far = 200 - 60 * rlev;
     sun.position.copy(sDir).multiplyScalar(55); sun.color.copy(U.sunCol.value); sun.intensity = 3.1 * ss(se, 0, .12) * U.sunOn.value;
     hemi.color.copy(U.zen.value).lerp(U.hor.value, .5).lerp(BONE, .12); hemi.intensity = 1.1 + 1.7 * day + 1.1 * dusk; hemi.groundColor.set('#26231f').multiplyScalar(.4 + .8 * day); moon.intensity = 1.2 * night;
     if (lastS.distanceToSquared(sDir) > .00004) { lastS.copy(sDir); renderer.shadowMap.needsUpdate = true; }
@@ -398,10 +430,10 @@ function start() {
     /* section: in full view the near half can be cut away to look inside */
     secPlane.normal.set(-camDir.x, 0, -camDir.z); secPlane.constant = SECTION && full() ? .6 : 1e6;
 
-    labels.forEach(L => { const act = L.k === S.face, h = L.k === hi; L.s.material.opacity = h ? 1 : act ? .95 : L.k === 4 ? .75 : .5;
+    labels.forEach(L => { const act = L.k === S.face, h = L.k === hi; const back = 1 - .72 * ss(-(Math.sin(az(L.k)) * camDir.x - Math.cos(az(L.k)) * camDir.z), .1, .7); L.s.material.opacity = (h ? 1 : act ? .95 : L.k === 4 ? .75 : .55) * back;
       L.s.material.color.copy(h ? WARM : act ? TEAL : L.k === 4 ? WARM : BONE); });
 
-    renderer.render(scene, camera);
+    inkM.uniforms.foc.value = cd; renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(inkS, inkC); renderer.autoClear = false; renderer.render(labelS, camera); renderer.autoClear = true;
   }
   { const v0 = VIEW[O.focus()] || VIEW.top; camE = v0[1]; camD = v0[2]; if (v0[0] !== null) camA = v0[0]; else if (O.focus() !== 'top') camA = az(O.S[O.cur()].face) + Math.PI + .35; }
   host.style.opacity = '0'; host.style.transition = 'opacity 1.4s ease';
